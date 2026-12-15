@@ -1,0 +1,202 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+
+<BaseLayout title="Del chat a Engram" description="Tres escenas animadas sobre qué guarda un agente en Engram y qué deja afuera." current="parte-3" theme="technical">
+<main id="contenido" class="engram-replays">
+  <header>
+    <span class="kicker">Expedición IA · Parte 3 · Casos animados</span>
+    <h1>Del chat a Engram</h1>
+    <p>Elegí una escena y tocá <strong>Reproducir</strong>, o avanzá paso a paso. A la izquierda ves el trabajo; a la derecha, qué decide guardar el agente. Son ejemplos ficticios: no escriben en Engram.</p>
+  </header>
+  <div class="chooser" role="group" aria-label="Elegir una escena">
+    <button type="button" data-case="0" aria-pressed="true">01 · Resolver un bug</button>
+    <button type="button" data-case="1" aria-pressed="false">02 · Cambiar una decisión</button>
+    <button type="button" data-case="2" aria-pressed="false">03 · Dejar un relevo</button>
+  </div>
+  <section class="stage" aria-label="Reproductor">
+    <div class="stagebar"><p id="scene" class="kicker"></p><p id="phase" role="status"></p></div>
+    <div class="controls">
+      <button type="button" id="play">▶ Reproducir</button>
+      <button type="button" id="step">Avanzar un paso</button>
+      <button type="button" id="reset">Reiniciar</button>
+      <progress id="progress" max="4" value="0" aria-label="Progreso de la escena"></progress>
+    </div>
+    <div class="screens">
+      <section class="panel" aria-labelledby="chat-title">
+        <h2 id="chat-title">💬 Chat de trabajo</h2>
+        <div id="turns" class="turns"></div>
+      </section>
+      <section class="panel memory" aria-labelledby="memory-title">
+        <h2 id="memory-title">🗂️ Bitácora de Engram</h2>
+        <p id="empty" class="placeholder">Todavía no se guardó nada en esta escena.</p>
+        <p id="search" class="tool" hidden></p>
+        <div id="record" class="record" hidden></div>
+        <p id="exclude" class="exclude" hidden></p>
+      </section>
+    </div>
+  </section>
+  <nav aria-label="Navegación de la Parte 3"><a href={`${base}parte-3/nivel-2/#casos-engram`}>← Volver a Engram</a></nav>
+</main>
+</BaseLayout>
+
+<style>
+  .engram-replays { width: min(1100px, calc(100% - 2rem)); margin: 2rem auto 4rem; }
+  .kicker { color: #583787; font-size: .78rem; font-weight: 850; letter-spacing: .09em; text-transform: uppercase; }
+  h1 { font-size: clamp(2.6rem, 8vw, 5rem); line-height: .98; letter-spacing: -.055em; margin: .2em 0; }
+  header p { max-width: 65ch; }
+  .chooser, .controls { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+  button { min-height: 2.75rem; padding: .55rem .85rem; background: #fff; color: #213733; border: 1px solid #aa9eae; border-radius: .8rem; font: inherit; font-weight: 700; cursor: pointer; }
+  button:focus-visible { outline: 3px solid #6b409c; outline-offset: 3px; }
+  button[aria-pressed="true"], #play { background: #213733; color: #fff; border-color: #213733; }
+  button:disabled { opacity: .55; cursor: default; }
+  .stage { margin: 1rem 0; border: 1px solid #c7bbd6; background: #fdfbf7; border-radius: 1.25rem; overflow: hidden; box-shadow: 0 .65rem 1.4rem #24132a17; }
+  .stagebar { background: #eee6fa; display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; padding: .8rem 1.2rem; }
+  .stagebar p { margin: 0; }
+  .screens { display: grid; grid-template-columns: 1fr 1fr; }
+  .panel { padding: clamp(1rem, 3vw, 1.4rem); min-width: 0; }
+  .panel h2 { margin: 0 0 .8rem; font-size: 1.25rem; }
+  .panel.memory { background: #f1eafa; border-left: 1px solid #d8c9e8; }
+  .turns, .record { display: grid; gap: .55rem; }
+  .stage :global(.bubble), .stage :global(.record > div) { border-radius: .85rem; padding: .75rem; border: 1px solid #d8d4cb; background: #fff; }
+  .stage :global(.bubble[data-who="Vos"]) { background: #e4f0ea; border-color: #c0d9cd; }
+  .stage :global(.bubble b) { display: block; font-size: .76rem; color: #583787; }
+  .stage :global(.bubble p) { margin: .2rem 0 0; }
+  .stage :global(.record > div) { border-color: #cbb8df; }
+  .stage :global(.record h3) { font-size: 1.04rem; margin: .2rem 0 .6rem; }
+  .stage :global(.record dl) { margin: 0; }
+  .stage :global(.record dl div + div) { margin-top: .35rem; }
+  .stage :global(dt) { font-weight: 750; }
+  .stage :global(dd) { margin: 0; }
+  .stage :global(code) { overflow-wrap: anywhere; }
+  .tool { background: #241b39; color: #fff; padding: .65rem .75rem; border-radius: .8rem; margin: 0 0 .65rem; }
+  .placeholder, .exclude { margin: .75rem 0 0; color: #584969; }
+  .exclude { padding: .65rem .75rem; border-left: 3px solid #8758b0; }
+  .controls { padding: .85rem 1.2rem; border-bottom: 1px solid #ded4ea; }
+  progress { width: min(12rem, 100%); accent-color: #6b409c; }
+  [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: no-preference) {
+    .stage :global(.enter) { animation: appear 280ms ease-out both; }
+    @keyframes appear { from { opacity: 0; transform: translateY(.4rem); } to { opacity: 1; transform: none; } }
+  }
+  @media (max-width: 680px) {
+    .engram-replays { margin-top: 1rem; }
+    .screens { grid-template-columns: 1fr; }
+    .panel.memory { border-left: 0; border-top: 1px solid #d8c9e8; }
+  }
+</style>
+
+<script is:inline>
+(() => {
+  const cases = [
+    {
+      name: '01 · Resolver un bug',
+      turns: [
+        ['Vos', 'Al cambiar el filtro, a veces vuelven a aparecer los resultados anteriores. Investigalo.'],
+        ['Agente', 'Reproduje el bug con dos búsquedas seguidas: la respuesta vieja llegaba última y pisaba la nueva. Ahora ignoro respuestas obsoletas. La prueba de dos respuestas fuera de orden pasó.'],
+        ['Vos', 'Guardá la causa y cómo comprobar que no vuelva.']
+      ],
+      search: 'mem_search → No hay una observación sobre este bug en el proyecto.',
+      action: 'mem_save · bugfix', key: 'busqueda/respuestas-obsoletas', title: 'Evitar que una respuesta vieja pise un filtro nuevo',
+      fields: [['Qué', 'Sólo la búsqueda más reciente puede actualizar los resultados.'], ['Por qué', 'Las respuestas pueden llegar en un orden distinto al de las consultas.'], ['Dónde y cómo verificar', 'src/search.ts; prueba de dos respuestas fuera de orden (pasó).']],
+      exclude: 'No se guarda: el volcado de respuestas ni los intentos de diagnóstico que no explican el bug.'
+    },
+    {
+      name: '02 · Cambiar una decisión',
+      turns: [
+        ['Vos', 'El informe ya no sale automáticamente el viernes. Ahora sale el lunes, después de revisar los datos.'],
+        ['Agente', 'Dejé documentado el nuevo criterio en docs/reportes.md. La publicación sigue siendo manual: no cambié ni ejecuté ningún envío.'],
+        ['Vos', 'Actualizá la decisión que ya teníamos; no dejes dos instrucciones vigentes.']
+      ],
+      search: 'mem_search → Encontró el tema. mem_get_observation → Leyó la decisión anterior completa.',
+      action: 'mem_update · decision', key: 'reportes/dia-de-envio', title: 'Enviar el informe los lunes después de validarlo',
+      fields: [['Vigente', 'El informe se publica manualmente el lunes, después de validar los datos.'], ['Por qué', 'La revisión de datos tiene que ocurrir antes del envío.'], ['Historial', 'El envío del viernes es una decisión superada. Fuente: docs/reportes.md.']],
+      exclude: 'No se guarda: otra nota que compita con la anterior. Se actualiza la misma observación.'
+    },
+    {
+      name: '03 · Dejar un relevo',
+      turns: [
+        ['Vos', 'Terminemos por hoy la exportación CSV. Mañana la retoma otro agente.'],
+        ['Agente', 'La exportación básica está en src/export.ts y pasa el test base. Falta verificar que un nombre con coma no se parta en dos columnas.'],
+        ['Vos', 'Dejá el estado y el primer paso de mañana. No la marques como terminada.']
+      ],
+      search: 'mem_search → No existe un relevo para esta tarea en el proyecto.',
+      action: 'mem_save · nota de relevo', key: 'exportacion/csv-relevo', title: 'Retomar el caso de nombres con coma en CSV',
+      fields: [['Hecho', 'Exportación básica en src/export.ts; test base pasó.'], ['Pendiente', 'El caso de nombres con coma todavía no se probó.'], ['Próximo paso', 'Agregar un caso como «García, Ana» y comprobar que queda en una sola columna.']],
+      exclude: 'No se guarda: «exportación terminada». La nota distingue lo comprobado de lo pendiente.'
+    }
+  ];
+  const $ = (id) => document.getElementById(id);
+  const stages = ['Para empezar', 'Trabajo realizado', 'Qué vale guardar', 'Buscar el tema', 'Observación persistida'];
+  const delays = [4500, 8000, 6200, 5200];
+  let selected = 0;
+  let stage = 0;
+  let timer = null;
+  const make = (tag, content, className) => {
+    const el = document.createElement(tag);
+    el.textContent = content;
+    if (className) el.className = className;
+    return el;
+  };
+  function render() {
+    const item = cases[selected];
+    $('scene').textContent = item.name;
+    $('phase').textContent = `${stage + 1} / 5 · ${stages[stage]}`;
+    $('progress').value = stage;
+    $('step').disabled = stage === 4;
+    $('empty').hidden = stage >= 3;
+    $('search').hidden = stage < 3;
+    $('record').hidden = stage < 4;
+    $('exclude').hidden = stage < 4;
+    $('search').classList.toggle('enter', stage === 3);
+    $('search').textContent = item.search;
+    $('exclude').textContent = item.exclude;
+    $('turns').replaceChildren(...item.turns.slice(0, stage + 1).map(([who, text], index) => {
+      const bubble = make('div', '', index === stage ? 'bubble enter' : 'bubble');
+      bubble.dataset.who = who;
+      bubble.append(make('b', who), make('p', text));
+      return bubble;
+    }));
+    if (stage === 4) {
+      const card = make('div', '', 'enter');
+      const meta = make('code', `${item.action} · project`);
+      const key = make('code', `topic_key: ${item.key}`);
+      const details = make('dl', '');
+      for (const [label, text] of item.fields) {
+        const group = make('div', '');
+        group.append(make('dt', label), make('dd', text));
+        details.append(group);
+      }
+      card.append(meta, make('h3', item.title), details, key);
+      $('record').replaceChildren(card);
+    } else $('record').replaceChildren();
+  }
+  function stop() {
+    clearTimeout(timer);
+    timer = null;
+    $('play').textContent = stage === 4 ? '↻ Volver a reproducir' : '▶ Reproducir';
+  }
+  function next() {
+    stage = Math.min(stage + 1, 4);
+    render();
+  }
+  function queue() {
+    timer = setTimeout(() => { next(); if (stage === 4) stop(); else queue(); }, delays[stage]);
+  }
+  $('play').addEventListener('click', () => {
+    if (timer !== null) { stop(); return; }
+    if (stage === 4) { stage = 0; render(); }
+    $('play').textContent = 'Ⅱ Pausar';
+    queue();
+  });
+  $('step').addEventListener('click', () => { stop(); next(); stop(); });
+  $('reset').addEventListener('click', () => { stage = 0; stop(); render(); });
+  document.querySelectorAll('[data-case]').forEach(button => button.addEventListener('click', () => {
+    selected = Number(button.dataset.case); stage = 0; stop(); render();
+    document.querySelectorAll('[data-case]').forEach(choice => choice.setAttribute('aria-pressed', String(choice === button)));
+  }));
+  document.addEventListener('visibilitychange', () => { if (document.hidden && timer !== null) stop(); });
+  render();
+})();
+</script>
