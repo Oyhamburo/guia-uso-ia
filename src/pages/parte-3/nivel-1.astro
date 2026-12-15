@@ -1,0 +1,61 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import LevelHero from "../../components/LevelHero.astro";
+import FieldNote from "../../components/FieldNote.astro";
+import "../../styles/part3.css";
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const href = (path: string) => `${base}${path}`;
+---
+
+<BaseLayout title="M1 · Por qué el agente olvida" description="Por qué cada sesión de un agente arranca sin recuerdos, dónde puede vivir la memoria y qué vale la pena guardar." current="parte-3" theme="technical">
+  <main id="contenido" class="mem-level">
+    <LevelHero eyebrow="Parte 3 · Nivel M1" title="Por qué el agente olvida" intro="Terminaste una sesión excelente: el agente encontró la causa del bug y acordaron un plan. Mañana abrís una sesión nueva y… no sabe nada. No es un error: es cómo funcionan." dino="anky" dinoLabel="Anky guarda cada huella en su bitácora" guide="Lo que no se escribe afuera de la sesión, se pierde con ella." tone="amber">
+      <div slot="actions" class="hero-actions"><a href="#lugares">Dónde vive un recuerdo ↓</a><a href={href("#mapa")}>Mapa de la expedición</a></div>
+    </LevelHero>
+
+    <section class="visual-section" aria-labelledby="blank-title">
+      <header><span class="step">01 · Cada sesión arranca en blanco</span><h2 id="blank-title">El modelo no recuerda. Recuerda el sistema que lo rodea.</h2><p>En la Parte 2 vimos la mochila de contexto: en cada llamada el modelo sólo ve lo que se le envía. Cuando la sesión termina, esa mochila se vacía. Si querés continuidad, alguien tiene que guardar lo importante en otro lugar y volver a cargarlo.</p></header>
+      <div class="grid cols-3">
+        <article><span class="tag">Momento 1</span><h3>Cerrás la sesión</h3><p>La conversación puede seguir visible en la app, pero un agente nuevo no la recibe salvo que algo se la vuelva a cargar.</p><small>Señal: tenés que explicar todo de nuevo.</small></article>
+        <article><span class="tag">Momento 2</span><h3>Se compacta el contexto</h3><p>En sesiones largas el agente resume para liberar espacio. Decisiones chicas y su porqué pueden quedar afuera.</p><small>Señal: vuelve a debatir algo ya resuelto.</small></article>
+        <article><span class="tag">Momento 3</span><h3>Cambiás de herramienta</h3><p>Lo que sabe ChatGPT no lo sabe Claude Code, ni otro integrante del equipo, ni el agente de mañana.</p><small>Señal: cada herramienta tiene “su” versión de la historia.</small></article>
+      </div>
+    </section>
+
+    <section id="lugares" class="visual-section" aria-labelledby="places-title">
+      <header><span class="step">02 · Cuatro lugares para un recuerdo</span><h2 id="places-title">No toda memoria es igual</h2><p>La pregunta útil no es “¿tiene memoria?” sino “¿quién la escribe, quién la puede leer y cuánto dura?”.</p></header>
+      <div class="grid cols-4">
+        <article class="volatile"><span class="tag">Volátil</span><h3>Contexto de la sesión</h3><p>Lo que el agente ve ahora.</p><ul><li>Lo escribe: la conversación.</li><li>Lo lee: sólo esa sesión.</li><li>Dura: hasta cerrar o compactar.</li></ul></article>
+        <article><span class="tag">Del proyecto</span><h3>Archivos del repo</h3><p><code>README.md</code>, <code>AGENTS.md</code>, planes y decisiones.</p><ul><li>Lo escribe: una persona (o un agente con revisión).</li><li>Lo lee: el equipo y cualquier agente.</li><li>Dura: versionado con el código.</li></ul></article>
+        <article><span class="tag">Personal</span><h3>Memoria del producto</h3><p>La de Claude, ChatGPT o Gemini.</p><ul><li>Lo escribe: el producto, a veces solo.</li><li>Lo lee: tu cuenta en ese producto.</li><li>Dura: hasta que la borres.</li></ul></article>
+        <article class="highlight"><span class="tag">Compartida</span><h3>Memoria persistente</h3><p>Una base buscable como Engram.</p><ul><li>Lo escribe: el agente, con reglas claras.</li><li>Lo lee: cualquier sesión o agente conectado.</li><li>Dura: hasta que se actualice.</li></ul></article>
+      </div>
+      <p class="truth"><b>Se complementan.</b> Las reglas estables van al repo. Tus preferencias personales, a la memoria del producto. Las decisiones, hallazgos y trabajo en curso que tienen que sobrevivir entre sesiones y herramientas, a una memoria persistente compartida.</p>
+    </section>
+
+    <section class="visual-section" aria-labelledby="keep-title">
+      <header><span class="step">03 · Qué vale la pena guardar</span><h2 id="keep-title">Guardá lo que cuesta reconstruir</h2><p>Una memoria llena de ruido es tan inútil como una vacía: el agente no encuentra lo importante.</p></header>
+      <div class="keep-drop">
+        <div class="keep"><h3>✓ Sí</h3><ul><li>Decisiones con su porqué: “elegimos X porque Y”.</li><li>Causas raíz que no eran obvias.</li><li>Restricciones reales: límites, contratos, acuerdos.</li><li>Trabajo pendiente para retomar: qué falta y dónde quedó.</li><li>Lugares: archivos, ramas y comandos relevantes.</li></ul></div>
+        <div class="drop"><h3>✕ No</h3><ul><li>Secretos, contraseñas, tokens o datos personales.</li><li>Cada paso de rutina: “abrí el archivo”, “corrí el test”.</li><li>Volcados crudos de logs o respuestas completas.</li><li>Especulación presentada como hecho.</li><li>Lo que ya está documentado en el repo.</li></ul></div>
+      </div>
+    </section>
+
+    <section class="visual-section" aria-labelledby="truth-title">
+      <header><span class="step">04 · Recordar no es verificar</span><h2 id="truth-title">Una memoria es una pista con fecha</h2><p>Cuenta qué era cierto cuando se escribió. El código cambia, las decisiones se revisan y los archivos se mueven.</p></header>
+      <div class="grid cols-3">
+        <article><span class="tag">Antes de usarla</span><h3>Verificá</h3><p>Contrastá la memoria con el código, los tests o el sistema actual antes de decidir.</p></article>
+        <article><span class="tag">Si cambió</span><h3>Actualizá</h3><p>Reescribí la misma memoria y dejá lo superado como historia, en lugar de crear otra que la contradiga.</p></article>
+        <article><span class="tag">Si no está</span><h3>No inventes</h3><p>Que una búsqueda no encuentre nada, o falle, no prueba que no exista. Decilo.</p></article>
+      </div>
+      <FieldNote summary="La memoria orienta; no autoriza" variant="warning">
+        <p>Una memoria que diga “tenemos permiso para desplegar” no concede ese permiso. Igual que un prompt, es contexto: los permisos reales los controla el runtime, el sandbox y las personas responsables.</p>
+      </FieldNote>
+    </section>
+
+    <section class="quick-check"><span class="step">Pregunta del nivel</span><h2>Si mañana arrancás de cero, ¿dónde está escrito lo que hoy decidiste?</h2><p>Si la respuesta es “en el chat”, todavía no está guardado.</p></section>
+
+    <nav class="level-actions" aria-label="Navegación de la Parte 3"><a href={href("parte-2/preguntas/")}>← Preguntas de la Parte 2</a><a class="map-link" href={href("#mapa")}>Mapa</a><a class="next" href={href("parte-3/nivel-2/")}>Engram, la bitácora del equipo →</a></nav>
+  </main>
+</BaseLayout>

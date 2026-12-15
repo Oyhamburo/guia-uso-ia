@@ -1,0 +1,181 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import LevelHero from "../../components/LevelHero.astro";
+import FieldNote from "../../components/FieldNote.astro";
+import "../../styles/part3.css";
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const href = (path: string) => `${base}${path}`;
+---
+
+<BaseLayout title="M2 · Engram, la bitácora del equipo" description="Cómo usamos Engram para guardar decisiones y retomar trabajo entre sesiones y agentes distintos." current="parte-3" theme="technical">
+  <main id="contenido" class="mem-level">
+    <LevelHero eyebrow="Parte 3 · Nivel M2" title="Engram, la bitácora del equipo" intro="Acá usamos Engram para que lo aprendido en una sesión sobreviva a la siguiente, aunque cambie el agente, la herramienta o la persona que retoma el trabajo." dino="paco" dinoLabel="Paco consulta la bitácora antes de salir" guide="Primero busco qué sabemos. Después decido qué agregar." tone="sky">
+      <div slot="actions" class="hero-actions"><a href="#ciclo">Ver el ciclo ↓</a><a href={href("#mapa")}>Mapa de la expedición</a></div>
+    </LevelHero>
+
+    <section class="visual-section" aria-labelledby="what-title">
+      <header><span class="step">01 · Qué es</span><h2 id="what-title">Una memoria del proyecto, no de una app</h2><p>Engram es un programa de código abierto que corre en tu máquina. Guarda las memorias en una base SQLite con búsqueda de texto completo y las ofrece a los agentes como herramientas, por ejemplo a través de MCP.</p></header>
+      <div class="grid cols-3">
+        <article><span class="tag">Local</span><h3>Vive en tu máquina</h3><p>Un binario y una base de datos. No depende de la cuenta de un proveedor de chat.</p></article>
+        <article><span class="tag">Multiagente</span><h3>La comparten varios agentes</h3><p>Claude Code, Codex, Gemini CLI, OpenCode o Pi pueden leer y escribir la misma memoria.</p></article>
+        <article><span class="tag">Por proyecto</span><h3>Separada por proyecto</h3><p>Cada memoria pertenece a un proyecto y a un alcance: del proyecto, personal o global.</p></article>
+      </div>
+      <details class="memory-demo">
+        <summary>Ver cómo viaja un hallazgo</summary>
+        <ol class="memory-stops">
+          <li><b>Sesión A</b><span>Escribe el hallazgo</span></li>
+          <li><b>Engram</b><span>Guarda la nota</span></li>
+          <li><b>Sesión B</b><span>Busca y lee la nota</span></li>
+        </ol>
+        <div class="memory-track" aria-hidden="true">
+          <span class="memory-point"></span><span class="memory-point"></span><span class="memory-point"></span>
+          <span class="memory-note">📝</span>
+        </div>
+        <p>La primera sesión puede cerrarse. La segunda no necesita el chat anterior: recupera la nota que quedó en Engram.</p>
+      </details>
+      <p class="sources">Código y documentación: <a href="https://github.com/Gentleman-Programming/engram" rel="noopener" target="_blank">github.com/Gentleman-Programming/engram</a></p>
+    </section>
+
+    <section class="visual-section" aria-labelledby="anatomy-title">
+      <header><span class="step">02 · Anatomía de una memoria</span><h2 id="anatomy-title">Una observación bien escrita</h2><p>Cada memoria es una “observación” con campos fijos. El contenido sigue siempre la misma estructura para que otra sesión la entienda sin contexto.</p></header>
+      <div class="memory-card" role="group" aria-label="Ejemplo de observación de Engram">
+        <dl>
+          <dt>title</dt><dd>Corregir pagos duplicados al reintentar el webhook</dd>
+          <dt>type</dt><dd>bugfix <small>(también: decision, architecture, discovery, pattern, config, preference)</small></dd>
+          <dt>scope</dt><dd>project</dd>
+          <dt>topic_key</dt><dd>pagos/webhook-reintentos</dd>
+          <dt>content</dt>
+          <dd>
+            <p><b>What:</b> el webhook ahora ignora eventos con un id ya procesado.</p>
+            <p><b>Why:</b> el proveedor reenvía el mismo evento y se cobraba dos veces.</p>
+            <p><b>Where:</b> src/payments/webhook.ts y su test.</p>
+            <p><b>Learned:</b> el reintento llega con otro request-id; hay que deduplicar por el id del pago.</p>
+          </dd>
+        </dl>
+      </div>
+      <p class="truth"><b>El topic_key es la clave.</b> Nombra un tema estable. Cuando ese conocimiento cambia, se reescribe la misma observación: una memoria es un tema que evoluciona, no una entrada de diario.</p>
+    </section>
+
+    <section id="ciclo" class="visual-section" aria-labelledby="cycle-title">
+      <header><span class="step">03 · El ciclo para guardar</span><h2 id="cycle-title">Buscar antes de escribir</h2><p>Guardar a ciegas llena la memoria de duplicados y verdades que compiten. Por eso el agente sigue siempre este orden.</p></header>
+      <ol class="flow">
+        <li><code>mem_search</code><b>1 · Buscar</b><small>¿Ya existe algo sobre este tema en este proyecto?</small></li>
+        <li class="arrow" aria-hidden="true">→</li>
+        <li><code>mem_get_observation</code><b>2 · Leer completo</b><small>El fragmento de la búsqueda no alcanza para decidir.</small></li>
+        <li class="arrow" aria-hidden="true">→</li>
+        <li><code>mem_update</code><b>3a · Mismo tema</b><small>Actualizar por id, conservar lo vigente y anotar lo superado.</small></li>
+        <li class="arrow" aria-hidden="true">o</li>
+        <li><code>mem_save</code><b>3b · Tema nuevo</b><small>Crear la observación con un topic_key nuevo y distinto.</small></li>
+      </ol>
+      <p class="truth warning"><b>¿Dudás si es el mismo tema o la búsqueda falló?</b> No sobrescribas a ciegas ni guardes un duplicado “por las dudas”. Una lectura fallida no prueba que la memoria no exista.</p>
+    </section>
+
+    <section class="visual-section" aria-labelledby="moments-title">
+      <header><span class="step">04 · Los momentos clave</span><h2 id="moments-title">Cuándo entra en juego</h2></header>
+      <div class="grid cols-4">
+        <article><span class="tag">Al empezar</span><h3>Recuperar contexto</h3><p><code>mem_context</code> trae lo reciente del proyecto; <code>mem_search</code> busca algo puntual.</p></article>
+        <article><span class="tag">Al cerrar un pedido</span><h3>Guardar lo aprendido</h3><p>Una sola vez por pedido terminado, salvo un hallazgo que merezca su propia entrada.</p></article>
+        <article><span class="tag">Tras compactar</span><h3>No perder el hilo</h3><p>Se guarda el resumen de la sesión y se vuelve a cargar el contexto antes de seguir.</p></article>
+        <article><span class="tag">Al terminar</span><h3>Resumen de sesión</h3><p><code>mem_session_summary</code>: objetivo, descubrimientos, qué se hizo, próximos pasos y archivos.</p></article>
+      </div>
+    </section>
+
+    <section class="visual-section" aria-labelledby="resume-title">
+      <header><span class="step">05 · Retomar un trabajo</span><h2 id="resume-title">“Quiero seguir con lo de ayer”</h2><p>Así se ve en la práctica cuando una sesión nueva retoma una tarea grande que dejó otra.</p></header>
+      <ol class="dialogue">
+        <li class="person"><span>Persona</span><p>Quiero seguir con la conciliación de pagos.</p></li>
+        <li><span>Agente</span><p><code>mem_context</code>: ve que hubo trabajo reciente en pagos.</p></li>
+        <li><span>Agente</span><p><code>mem_search</code> “conciliación pagos”: encuentra la observación de seguimiento de esa tarea.</p></li>
+        <li><span>Agente</span><p><code>mem_get_observation</code>: lee las tareas hechas, las decisiones tomadas y lo que falta.</p></li>
+        <li><span>Agente</span><p>Abre el documento de tareas del repo y lo compara con la memoria antes de continuar.</p></li>
+        <li class="person"><span>Resultado</span><p>Retoma en la tarea pendiente correcta, sin volver a discutir lo ya decidido.</p></li>
+      </ol>
+      <FieldNote summary="La memoria acompaña al repo, no lo reemplaza" variant="note">
+        <p>En tareas grandes, el plan vive en un documento versionado del repositorio y Engram guarda un espejo con el estado y las decisiones. Si los dos no coinciden, se reconcilian antes de seguir: el código y sus pruebas siguen siendo la fuente de verdad.</p>
+      </FieldNote>
+      <FieldNote summary="Nunca secretos" variant="warning">
+        <p>Credenciales, tokens, contenido privado y datos personales no se guardan en Engram. Tampoco el progreso de rutina ni volcados crudos: sólo conocimiento verificado, duradero y caro de reconstruir.</p>
+      </FieldNote>
+    </section>
+
+    <section class="quick-check"><span class="step">Pregunta del nivel</span><h2>¿Una sesión nueva podría continuar tu trabajo leyendo sólo lo que guardaste?</h2><p>Si necesitaría preguntarte el porqué de algo, faltó escribirlo.</p></section>
+
+    <nav class="level-actions" aria-label="Navegación de la Parte 3"><a href={href("parte-3/nivel-1/")}>← Por qué el agente olvida</a><a class="map-link" href={href("#mapa")}>Mapa</a><a class="next" href={href("parte-3/nivel-3/")}>Claude, ChatGPT y Gemini →</a></nav>
+  </main>
+</BaseLayout>
+
+<style>
+  .memory-demo {
+    margin-top: 1rem;
+    padding: .85rem clamp(.8rem, 3vw, 1.4rem);
+    border: 1px solid #cbb9e6;
+    border-radius: 1.1rem;
+    background: #f2edfb;
+    color: #32244a;
+  }
+  .memory-demo summary {
+    align-content: center;
+    min-height: 2.75rem;
+    cursor: pointer;
+    font-weight: 850;
+  }
+  .memory-demo summary:focus-visible { outline: 3px solid #6941a5; outline-offset: 3px; }
+  .memory-stops {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .35rem;
+    margin: .75rem 0 .35rem;
+    padding: 0;
+    list-style: none;
+    text-align: center;
+  }
+  .memory-stops span { display: block; font-size: .85rem; }
+  .memory-track {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 2rem;
+    margin-inline: 16.6667%;
+  }
+  .memory-track::before {
+    position: absolute;
+    inset-inline: 0;
+    border-top: 2px dashed #9277b9;
+    content: "";
+  }
+  .memory-point {
+    position: absolute;
+    z-index: 1;
+    width: .55rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #6941a5;
+    translate: -50%;
+  }
+  .memory-point:nth-child(2) { left: 50%; }
+  .memory-point:nth-child(3) { left: 100%; }
+  .memory-note {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    translate: -50%;
+    display: grid;
+    width: 2rem;
+    height: 2rem;
+    place-items: center;
+    border-radius: .55rem;
+    background: #fff;
+    box-shadow: 0 2px 5px #32244a35;
+  }
+  .memory-demo p { margin: .7rem 0 .3rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    .memory-demo[open] .memory-note { animation: pass-the-note 3.6s ease-in-out both; }
+  }
+  @keyframes pass-the-note {
+    0%, 12% { left: 0; }
+    40%, 65% { left: 50%; }
+    92%, 100% { left: 100%; }
+  }
+</style>

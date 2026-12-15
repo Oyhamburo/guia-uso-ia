@@ -1,0 +1,118 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import LevelHero from "../../components/LevelHero.astro";
+import FieldNote from "../../components/FieldNote.astro";
+import "../../styles/part3.css";
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const href = (path: string) => `${base}${path}`;
+---
+
+<BaseLayout title="M3 · Cómo recuerdan Claude, ChatGPT y Gemini" description="Comparación de la memoria entre sesiones de Claude, ChatGPT y Gemini, y cómo se relaciona con Engram y los archivos del repositorio." current="parte-3" theme="technical">
+  <main id="contenido" class="mem-level">
+    <LevelHero eyebrow="Parte 3 · Nivel M3" title="Cómo recuerdan Claude, ChatGPT y Gemini" intro="Los tres productos ya recuerdan cosas entre conversaciones. Pero cada uno a su manera, en su propia nube, y ninguno le pasa lo que sabe al otro." dino="cera" dinoLabel="Cera compara huellas de tres manadas" guide="Antes de confiar en una memoria, preguntá quién la escribió y quién más la puede leer." tone="fern">
+      <div slot="actions" class="hero-actions"><a href="#comparacion">Ir a la comparación ↓</a><a href={href("#mapa")}>Mapa de la expedición</a></div>
+    </LevelHero>
+
+    <section class="visual-section" aria-labelledby="families-title">
+      <header><span class="step">01 · Dos familias de memoria</span><h2 id="families-title">El chat recuerda a la persona. El agente de código recuerda el proyecto.</h2></header>
+      <div class="grid cols-2">
+        <article><span class="tag">Apps de chat</span><h3>Memoria personal en la nube</h3><p>El producto aprende de tus conversaciones: preferencias, contexto de trabajo, proyectos en curso. La guarda el proveedor, ligada a tu cuenta.</p><small>Ideal para: cómo te gusta que te respondan.</small></article>
+        <article><span class="tag">Agentes de código</span><h3>Archivos junto al repositorio</h3><p>Instrucciones en archivos como <code>CLAUDE.md</code>, <code>AGENTS.md</code> o <code>GEMINI.md</code>, y a veces notas que el agente toma solo.</p><small>Ideal para: reglas y convenciones del proyecto.</small></article>
+      </div>
+    </section>
+
+    <section class="visual-section" aria-labelledby="products-title">
+      <header><span class="step">02 · Producto por producto</span><h2 id="products-title">Qué guarda cada uno</h2><p>Los nombres y menús cambian seguido y dependen del plan, la región y el tipo de cuenta. Si no ves una opción, puede no estar disponible para vos todavía.</p></header>
+      <div class="grid cols-3">
+        <article class="product">
+          <div class="product-head"><h3>Claude</h3><span>Anthropic</span></div>
+          <div class="split">
+            <div><b>En la app</b><ul>
+              <li>Busca en tus chats anteriores cuando se lo pedís (planes pagos).</li>
+              <li>Genera memoria a partir de los chats, guardada por temas; también podés decirle “recordá esto”.</li>
+              <li>Cada proyecto tiene su propia memoria.</li>
+              <li>La revisás y editás en Configuración; el chat incógnito no se guarda ni crea memoria.</li>
+            </ul></div>
+            <div><b>Claude Code</b><ul>
+              <li><code>CLAUDE.md</code>: reglas que escribís vos y se cargan en cada sesión. También puede leer <code>AGENTS.md</code>.</li>
+              <li>Auto memory: notas que Claude toma de tus correcciones, en un <code>MEMORY.md</code> por repositorio.</li>
+              <li><code>/memory</code> para verlas y activarlas o desactivarlas.</li>
+            </ul></div>
+          </div>
+        </article>
+        <article class="product">
+          <div class="product-head"><h3>ChatGPT</h3><span>OpenAI</span></div>
+          <div class="split">
+            <div><b>En la app</b><ul>
+              <li>Memorias guardadas: lo que le pedís que recuerde o lo que guarda como útil.</li>
+              <li>Referencia al historial de chats para personalizar respuestas.</li>
+              <li>Resumen de memoria e instrucciones personalizadas en Configuración › Personalización.</li>
+              <li>El chat temporal no crea ni actualiza memorias. Borrar un chat no borra la memoria guardada a partir de él.</li>
+            </ul></div>
+            <div><b>Codex</b><ul>
+              <li>Lee las instrucciones del proyecto desde <code>AGENTS.md</code>.</li>
+              <li>Lo que sepa la app de ChatGPT no reemplaza esa documentación del repo.</li>
+            </ul></div>
+          </div>
+        </article>
+        <article class="product">
+          <div class="product-head"><h3>Gemini</h3><span>Google</span></div>
+          <div class="split">
+            <div><b>En la app</b><ul>
+              <li>Memoria de tus chats pasados, en Configuración › Personal Intelligence.</li>
+              <li>Resumen de memoria para ver, corregir y borrar lo que entiende de vos.</li>
+              <li>Requiere cuenta personal, ser mayor de 18 y la actividad activada; no funciona con cuentas de trabajo o escuela.</li>
+              <li>Para que olvide algo, se borran los chats que lo contienen.</li>
+            </ul></div>
+            <div><b>Gemini CLI</b><ul>
+              <li>Instrucciones en archivos <code>GEMINI.md</code>.</li>
+              <li><code>/memory</code> para ver o agregar datos a esa memoria.</li>
+            </ul></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="comparacion" class="visual-section" aria-labelledby="compare-title">
+      <header><span class="step">03 · Lado a lado</span><h2 id="compare-title">Quién escribe, dónde vive, quién la ve</h2></header>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">Comparación de memorias entre sesiones</caption>
+          <thead><tr><th scope="col">Memoria</th><th scope="col">Quién escribe</th><th scope="col">Dónde vive</th><th scope="col">Alcance</th><th scope="col">Cómo la controlás</th><th scope="col">¿La ve el equipo?</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Claude (app)</th><td>Claude, solo o cuando se lo pedís</td><td>Nube de Anthropic</td><td>Tu cuenta; separada por proyecto</td><td>Configuración, chat incógnito, apagarla por chat</td><td>No</td></tr>
+            <tr><th scope="row">Claude Code</th><td>Vos (<code>CLAUDE.md</code>) y Claude (auto memory)</td><td>Repo y tu máquina</td><td>Proyecto, usuario u organización</td><td>Editando archivos, <code>/memory</code></td><td>Sólo lo que está en el repo</td></tr>
+            <tr><th scope="row">ChatGPT</th><td>ChatGPT, solo o cuando se lo pedís</td><td>Nube de OpenAI</td><td>Tu cuenta; los proyectos pueden aislarla</td><td>Personalización › Memoria, chat temporal</td><td>No</td></tr>
+            <tr><th scope="row">Gemini</th><td>Gemini, a partir de tus chats</td><td>Nube de Google</td><td>Tu cuenta personal</td><td>Personal Intelligence, actividad de Gemini</td><td>No</td></tr>
+            <tr class="ours"><th scope="row">Engram</th><td>El agente, siguiendo reglas</td><td>Tu máquina (SQLite)</td><td>Por proyecto, sin importar la herramienta</td><td>Herramientas <code>mem_*</code>, CLI y TUI</td><td>Si se comparte la base o se sincroniza</td></tr>
+            <tr><th scope="row"><code>AGENTS.md</code> y docs</th><td>Personas, con revisión</td><td>Repositorio</td><td>Proyecto</td><td>Commits y pull requests</td><td>Sí</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="truth"><b>Ninguna memoria de producto viaja a otro.</b> Lo que le contaste a ChatGPT no lo sabe Claude Code. Para que algo sirva a cualquier agente y a cualquier persona del equipo, tiene que vivir en un lugar común.</p>
+    </section>
+
+    <section class="visual-section" aria-labelledby="rule-title">
+      <header><span class="step">04 · Regla práctica</span><h2 id="rule-title">Cada recuerdo en su lugar</h2></header>
+      <div class="grid cols-3">
+        <article><span class="tag">Personal</span><h3>Memoria del producto</h3><p>Tu tono preferido, tu rol, cómo te gusta recibir explicaciones.</p></article>
+        <article><span class="tag">Estable y compartido</span><h3>Repositorio</h3><p>Cómo se levanta el proyecto, convenciones, comandos de prueba, decisiones de arquitectura.</p></article>
+        <article class="highlight"><span class="tag">Entre sesiones y agentes</span><h3>Engram</h3><p>Hallazgos, causas raíz, decisiones recientes y trabajo en curso que hay que retomar.</p></article>
+      </div>
+      <FieldNote summary="Privacidad: revisá qué recuerda cada producto" variant="warning">
+        <p>Todo lo que compartas en un chat puede terminar en su memoria. Revisá el resumen de memoria cada tanto, usá el chat temporal o incógnito para temas delicados y nunca pegues contraseñas, tokens ni datos personales de otras personas.</p>
+      </FieldNote>
+      <p class="sources">Fuentes oficiales (consultadas en diciembre de 2026):
+        <a href="https://support.claude.com/en/articles/11817273" rel="noopener" target="_blank">memoria de Claude</a>,
+        <a href="https://code.claude.com/docs/en/memory" rel="noopener" target="_blank">memoria de Claude Code</a>,
+        <a href="https://help.openai.com/en/articles/8590148-memory-faq" rel="noopener" target="_blank">memoria de ChatGPT</a> y
+        <a href="https://support.google.com/gemini/answer/16598469" rel="noopener" target="_blank">memoria de Gemini</a>.
+      </p>
+    </section>
+
+    <section class="quick-check"><span class="step">Pregunta del nivel</span><h2>Si mañana cambiás de herramienta, ¿qué parte de lo que sabés se queda atrás?</h2><p>Lo que sólo vive en la memoria de un producto no te acompaña.</p></section>
+
+    <nav class="level-actions" aria-label="Navegación de la Parte 3"><a href={href("parte-3/nivel-2/")}>← Engram, la bitácora del equipo</a><a class="map-link" href={href("#mapa")}>Mapa</a><a class="next" href={href("parte-3/preguntas/")}>Completar con preguntas →</a></nav>
+  </main>
+</BaseLayout>

@@ -1,0 +1,40 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import TechnicalQuiz from "../../components/TechnicalQuiz.astro";
+import { memoryQuestions, memoryTopics } from "../../data/part3";
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const href = (path: string) => `${base}${path}`;
+---
+
+<BaseLayout title="Preguntas sobre memoria · Expedición IA" description="Diez escenarios sobre sesiones, Engram y la memoria de Claude, ChatGPT y Gemini." current="parte-3" theme="technical">
+  <main id="contenido" class="quiz-page">
+    <nav class="quiz-nav" aria-label="Navegación del desafío de memoria">
+      <a class="back" href={href("parte-3/nivel-3/")}>← Volver al nivel M3</a>
+      <a href={href("#mapa")}>Mapa de la expedición</a>
+    </nav>
+    <TechnicalQuiz
+      questions={memoryQuestions}
+      topics={memoryTopics}
+      kicker="Bitácora de la manada"
+      title="¿Qué se lleva la próxima sesión?"
+      intro={`${memoryQuestions.length} escenarios. Sin ranking: cada respuesta abre una explicación.`}
+      closing="Lo importante no es recordar todo: es saber qué guardar, dónde y cómo verificarlo antes de usarlo."
+    />
+    <aside class="next-expedition">
+      <div><span>Próxima expedición</span><h2>La manada avanzada</h2><p>Coordinación de varios agentes, roles, delegación, trabajo paralelo y verificación independiente. Todavía está en preparación.</p></div>
+    </aside>
+  </main>
+</BaseLayout>
+
+<style>
+  .quiz-page { width: min(1100px, calc(100% - 2rem)); margin: 0 auto; padding: clamp(1.5rem, 5vw, 4rem) 0 5rem; }
+  .quiz-nav { width: min(940px, 100%); display: flex; justify-content: space-between; gap: 1rem; margin: 0 auto 1.4rem; }
+  .quiz-nav a { color: #375249; font-weight: 850; }
+  .quiz-nav a:focus-visible { outline: 3px solid #d99a1e; outline-offset: 4px; }
+  .next-expedition { width: min(940px, 100%); margin: 2rem auto 0; padding: 1.25rem; border: 1px dashed rgba(105,65,165,.4); border-radius: 1.25rem; background: #f2edfb; }
+  .next-expedition span { color: #5c358f; font-size: .73rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+  .next-expedition h2 { margin: .25rem 0; font-size: clamp(1.4rem, 3vw, 2rem); }
+  .next-expedition p { max-width: 60ch; margin: 0; color: #51605a; }
+  @media(max-width:680px){.quiz-nav{flex-direction:column}}
+</style>

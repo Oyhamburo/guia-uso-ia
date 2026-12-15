@@ -1,54 +1,33 @@
 ---
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import LevelHero from "../../components/LevelHero.astro";
-import ConceptCard from "../../components/ConceptCard.astro";
-
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const target = `${base}parte-3/nivel-1/`;
+const canonical = new URL(target, Astro.site);
 ---
 
-<BaseLayout
-  title="Próxima expedición"
-  description="La futura parte avanzada de Expedición IA sobre coordinación de varios agentes."
-  current="parte-3"
-  theme="technical"
->
-  <main id="contenido">
-    <div class="wrap page-shell">
-      <LevelHero
-        eyebrow="Parte 3 · Próxima expedición"
-        title="La manada avanzada todavía está explorando."
-        intro="Más adelante vamos a entrar en coordinación de varios agentes, delegación y verificación independiente. Por ahora, el recorrido termina en el laboratorio técnico."
-        dino="roco"
-        dinoLabel="Roco"
-        guide="No publicamos una zona nueva hasta poder explicarla y practicarla bien."
-        tone="technical"
-        compact={true}
-      >
-        <a slot="actions" class="button" href={`${base}parte-2/preguntas/`}>← Volver a las preguntas</a>
-        <a slot="actions" class="button secondary" href={`${base}#mapa`}>Ir al mapa principal</a>
-      </LevelHero>
-    </div>
-
-    <section class="section wrap" aria-labelledby="preview-title">
-      <div class="section-heading">
-        <span class="eyebrow">Lo que estamos preparando</span>
-        <h2 id="preview-title">Tres preguntas antes de sumar agentes.</h2>
-      </div>
-      <div class="card-grid">
-        <ConceptCard title="¿Qué delegar?" number="1" accent="violet">
-          <p>Una responsabilidad concreta, no una consigna vaga.</p>
-        </ConceptCard>
-        <ConceptCard title="¿Qué pueden tocar?" number="2" accent="coral">
-          <p>Alcance, permisos y límites explícitos.</p>
-        </ConceptCard>
-        <ConceptCard title="¿Qué evidencia vuelve?" number="3" accent="sky">
-          <p>Hallazgos, cambios y pruebas que otra persona pueda revisar.</p>
-        </ConceptCard>
-      </div>
-    </section>
-  </main>
-</BaseLayout>
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="refresh" content={`0;url=${target}`} />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={canonical} />
+    <title>Comenzando la Parte 3 · Expedición IA</title>
+  </head>
+  <body>
+    <main id="contenido">
+      <p>Parte 3 · Memoria entre sesiones</p>
+      <h1>La bitácora comienza en el Nivel M1</h1>
+      <a href={target}>Continuar al Nivel M1 →</a>
+    </main>
+  </body>
+</html>
 
 <style>
-  .page-shell { padding-block: 1.1rem 0; }
+  :global(*) { box-sizing: border-box; }
+  :global(body) { min-height: 100vh; display: grid; place-items: center; margin: 0; padding: 1rem; background: #edf1f2; color: #172c3a; font-family: system-ui, sans-serif; }
+  main { width: min(620px, 100%); padding: clamp(1.5rem, 6vw, 3rem); border: 2px solid #172c3a; border-radius: 1.5rem; background: #fff; box-shadow: 6px 7px 0 #172c3a; }
+  p { color: #5c358f; font-weight: 850; text-transform: uppercase; letter-spacing: .08em; }
+  h1 { font-size: clamp(2rem, 7vw, 4rem); line-height: .95; }
+  a { min-height: 44px; display: inline-flex; align-items: center; padding: .75rem 1rem; border-radius: 999px; background: #172c3a; color: #fff; font-weight: 850; text-decoration: none; }
 </style>

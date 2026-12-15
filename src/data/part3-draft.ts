@@ -1,6 +1,6 @@
 /**
  * Contenido preservado del antiguo Nivel 4.
- * No se publica todavía: será la base de la tercera parte avanzada.
+ * No se publica todavía: será la base de una futura parte sobre coordinar varios agentes.
  */
 export const part3Draft = {
   title: "Coordinar varios agentes",

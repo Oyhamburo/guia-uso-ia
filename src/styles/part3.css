@@ -1,0 +1,97 @@
+/* Shared layout for Parte 3 · Memoria entre sesiones. Every rule is scoped to .mem-level. */
+.mem-level { width: min(1100px, calc(100% - 2rem)); margin: 0 auto; padding-bottom: 5rem; }
+.mem-level .hero-actions { display: flex; flex-wrap: wrap; gap: .65rem; }
+.mem-level .hero-actions a { min-height: 2.75rem; display: inline-flex; align-items: center; padding: .65rem .9rem; border-radius: .8rem; background: #fff; color: #20302b; text-decoration: none; font-weight: 850; }
+.mem-level .visual-section { padding: clamp(3rem, 8vw, 6.5rem) 0 0; scroll-margin-top: 6rem; }
+.mem-level .visual-section > header { max-width: 820px; margin-bottom: 1.25rem; }
+.mem-level .step { display: block; color: #5c358f; font-size: .75rem; font-weight: 900; letter-spacing: .11em; text-transform: uppercase; }
+.mem-level h2 { margin: .35rem 0 .6rem; font-size: clamp(2rem, 5vw, 4rem); line-height: 1; letter-spacing: -.035em; }
+.mem-level header p, .mem-level article p { color: #51605a; }
+
+.mem-level .grid { display: grid; gap: .75rem; margin-top: 1rem; }
+.mem-level .grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+.mem-level .grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.mem-level .grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+.mem-level .grid article { padding: 1.1rem; border: 1px solid rgba(32, 48, 43, .14); border-radius: 1.1rem; background: #fff; }
+.mem-level .grid article > span.tag { color: #5c358f; font-size: .72rem; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+.mem-level .grid h3 { margin: .45rem 0 .25rem; }
+.mem-level .grid p { margin: 0; }
+.mem-level .grid ul { margin: .6rem 0 0; padding-left: 1.1rem; color: #51605a; }
+.mem-level .grid li + li { margin-top: .3rem; }
+.mem-level .grid small { display: block; margin-top: .7rem; color: #5c358f; font-weight: 750; }
+.mem-level .grid article.volatile { border-style: dashed; background: #f6f7f7; }
+.mem-level .grid article.highlight { border-color: rgba(105, 65, 165, .35); background: #f2edfb; }
+
+.mem-level .keep-drop { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.mem-level .keep-drop > div { padding: 1.15rem; border-radius: 1.1rem; }
+.mem-level .keep-drop .keep { background: #dff3e9; }
+.mem-level .keep-drop .drop { background: #fff0ec; }
+.mem-level .keep-drop h3 { margin: 0 0 .5rem; }
+.mem-level .keep-drop ul { margin: 0; padding-left: 1.1rem; color: #375249; }
+.mem-level .keep-drop li + li { margin-top: .35rem; }
+
+.mem-level .truth { margin: 1rem 0 0; padding: 1rem 1.15rem; border-left: 4px solid #6941a5; border-radius: 0 1rem 1rem 0; background: #f2edfb; color: #4f5d58; }
+.mem-level .truth.warning { border-color: #d99a1e; background: #fff7e5; }
+
+.mem-level .flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; gap: .55rem; align-items: stretch; margin: 0; padding: 0; list-style: none; }
+.mem-level .flow li { padding: 1rem; border: 1px solid rgba(105, 65, 165, .22); border-radius: 1rem; background: #fff; }
+.mem-level .flow li.arrow { display: grid; place-items: center; padding: 0; border: 0; background: none; color: #6941a5; font-weight: 900; }
+.mem-level .flow code { color: #5c358f; font-size: .82rem; font-weight: 900; }
+.mem-level .flow b { display: block; margin: .3rem 0 .2rem; }
+.mem-level .flow small { color: #51605a; }
+
+.mem-level .memory-card { max-width: 760px; padding: 1.2rem 1.3rem; border: 2px solid #172c3a; border-radius: 1.2rem; background: #fffdf7; box-shadow: 6px 7px 0 #172c3a; }
+.mem-level .memory-card dl { display: grid; grid-template-columns: auto 1fr; gap: .45rem 1rem; margin: 0; }
+.mem-level .memory-card dt { color: #5c358f; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .85rem; font-weight: 900; }
+.mem-level .memory-card dd { margin: 0; color: #20302b; }
+.mem-level .memory-card dd p { margin: 0 0 .35rem; }
+.mem-level .memory-card dd b { color: #176b55; }
+
+.mem-level .dialogue { display: grid; gap: .6rem; max-width: 820px; margin: 0; padding: 0; list-style: none; }
+.mem-level .dialogue li { display: grid; grid-template-columns: 7.5rem 1fr; gap: .8rem; align-items: start; padding: .85rem 1rem; border-radius: 1rem; background: #fff; border: 1px solid rgba(32, 48, 43, .12); }
+.mem-level .dialogue li > span { color: #5c358f; font-size: .75rem; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; }
+.mem-level .dialogue li.person { background: #172c3a; color: #fff; border-color: #172c3a; }
+.mem-level .dialogue li.person > span { color: #f4a38f; }
+.mem-level .dialogue p { margin: 0; }
+.mem-level .dialogue code { color: inherit; font-weight: 800; }
+
+.mem-level .table-wrap { overflow-x: auto; border: 1px solid rgba(32, 48, 43, .14); border-radius: 1.1rem; background: #fff; }
+.mem-level table { width: 100%; min-width: 760px; border-collapse: collapse; font-size: .92rem; }
+.mem-level th, .mem-level td { padding: .8rem .9rem; border-bottom: 1px solid rgba(32, 48, 43, .1); text-align: left; vertical-align: top; }
+.mem-level thead th { background: #172c3a; color: #fff; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; }
+.mem-level tbody th { color: #5c358f; white-space: nowrap; }
+.mem-level tbody tr:last-child th, .mem-level tbody tr:last-child td { border-bottom: 0; }
+.mem-level tbody tr.ours { background: #f2edfb; }
+
+.mem-level .product-head { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; }
+.mem-level .product-head h3 { margin: 0; font-size: 1.5rem; }
+.mem-level .product-head span { color: #51605a; font-size: .8rem; font-weight: 800; }
+.mem-level .product .split { display: grid; gap: .6rem; margin-top: .8rem; }
+.mem-level .product .split > div { padding: .8rem .9rem; border-radius: .85rem; background: #f0f4f2; }
+.mem-level .product .split b { display: block; margin-bottom: .3rem; color: #172c3a; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; }
+.mem-level .product .split ul { margin: 0; }
+
+.mem-level .sources { margin-top: 1rem; color: #51605a; font-size: .88rem; }
+.mem-level .sources a { color: #5c358f; font-weight: 750; }
+
+.mem-level .quick-check { margin: clamp(3rem, 8vw, 6rem) 0 2rem; padding: clamp(1.3rem, 4vw, 2.4rem); border-radius: 1.5rem; background: #172c3a; color: #fff; }
+.mem-level .quick-check .step { color: #c9b4f0; }
+.mem-level .quick-check h2 { max-width: 25ch; }
+.mem-level .quick-check p { color: #dce6e8; font-size: 1.05rem; }
+.mem-level .level-actions { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1.5rem; }
+.mem-level .level-actions a { color: #375249; font-weight: 850; }
+.mem-level .level-actions .map-link { margin-inline: auto; }
+.mem-level .level-actions .next { color: #5c358f; }
+.mem-level a:focus-visible { outline: 3px solid #d99a1e; outline-offset: 4px; }
+
+@media (max-width: 900px) {
+  .mem-level .grid.cols-3, .mem-level .grid.cols-4 { grid-template-columns: 1fr 1fr; }
+  .mem-level .flow { grid-template-columns: 1fr; }
+  .mem-level .flow li.arrow { transform: rotate(90deg); }
+}
+@media (max-width: 560px) {
+  .mem-level .grid.cols-2, .mem-level .grid.cols-3, .mem-level .grid.cols-4, .mem-level .keep-drop { grid-template-columns: 1fr; }
+  .mem-level .dialogue li { grid-template-columns: 1fr; gap: .3rem; }
+  .mem-level .memory-card dl { grid-template-columns: 1fr; }
+  .mem-level .level-actions { flex-direction: column; }
+}
