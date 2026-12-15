@@ -9,6 +9,8 @@ document.querySelectorAll("[data-technical-quiz]").forEach((root) => {
   const dataNode = root.querySelector("[data-quiz-data]");
   const questions = JSON.parse(dataNode?.textContent || "[]");
   if (!questions.length) return;
+  const names = root.dataset.topics ? JSON.parse(root.dataset.topics) : topicNames;
+  const closing = root.dataset.closing || "Lo importante no es memorizar etiquetas: es poder explicar qué control, contexto o evidencia necesitás.";
 
   const stage = root.querySelector("[data-quiz-stage]");
   const finish = root.querySelector("[data-quiz-finish]");
@@ -28,11 +30,11 @@ document.querySelectorAll("[data-technical-quiz]").forEach((root) => {
   const finishTitle = root.querySelector("[data-quiz-finish-title]");
   let index = 0;
   let correct = 0;
-  const topicScores = Object.fromEntries(Object.keys(topicNames).map((key) => [key, { right: 0, total: 0 }]));
+  const topicScores = Object.fromEntries(Object.keys(names).map((key) => [key, { right: 0, total: 0 }]));
 
   const render = ({ moveFocus = false } = {}) => {
     const question = questions[index];
-    topic.textContent = topicNames[question.topic] || question.topic;
+    topic.textContent = names[question.topic] || question.topic;
     prompt.textContent = question.prompt;
     counter.textContent = `Pregunta ${index + 1} de ${questions.length}`;
     progress.style.width = `${((index + 1) / questions.length) * 100}%`;
@@ -76,12 +78,12 @@ document.querySelectorAll("[data-technical-quiz]").forEach((root) => {
   const showFinish = () => {
     stage.hidden = true;
     finish.hidden = false;
-    summary.textContent = `Resolviste ${correct} de ${questions.length} escenarios. Lo importante no es memorizar etiquetas: es poder explicar qué control, contexto o evidencia necesitás.`;
+    summary.textContent = `Resolviste ${correct} de ${questions.length} escenarios. ${closing}`;
     recap.replaceChildren();
     Object.entries(topicScores).forEach(([key, score]) => {
       const chip = document.createElement("span");
       chip.className = "recap-chip";
-      chip.textContent = `${topicNames[key]}: ${score.right}/${score.total}`;
+      chip.textContent = `${names[key]}: ${score.right}/${score.total}`;
       recap.append(chip);
     });
     finishTitle?.focus();

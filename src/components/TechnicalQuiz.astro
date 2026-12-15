@@ -1,20 +1,35 @@
 ---
-import type { TechnicalQuestion } from "../data/part2";
+import type { QuizQuestion } from "../data/quiz";
 
 interface Props {
-  questions: TechnicalQuestion[];
+  questions: QuizQuestion[];
+  /** Topic key → visible label. Defaults to the Part 2 topics in technical-quiz.js. */
+  topics?: Record<string, string>;
+  kicker?: string;
+  title?: string;
+  intro?: string;
+  /** Sentence appended to the final score summary. */
+  closing?: string;
 }
 
-const { questions } = Astro.props;
+const {
+  questions,
+  topics,
+  kicker = "Bitácora técnica",
+  title = "¿Qué aprendiste debajo del capó?",
+  intro = "Doce escenarios. Sin ranking: cada respuesta abre una explicación.",
+  closing
+} = Astro.props;
 const payload = JSON.stringify(questions).replaceAll("<", "\\u003c");
+const topicsAttr = topics ? JSON.stringify(topics) : undefined;
 ---
 
-<section class="technical-quiz" data-technical-quiz aria-labelledby="quiz-title">
+<section class="technical-quiz" data-technical-quiz data-topics={topicsAttr} data-closing={closing} aria-labelledby="quiz-title">
   <header class="quiz-head">
     <div>
-      <span class="kicker">Bitácora técnica</span>
-      <h1 id="quiz-title">¿Qué aprendiste debajo del capó?</h1>
-      <p>Doce escenarios. Sin ranking: cada respuesta abre una explicación.</p>
+      <span class="kicker">{kicker}</span>
+      <h1 id="quiz-title">{title}</h1>
+      <p>{intro}</p>
     </div>
     <div class="quiz-progress" aria-live="polite">
       <span data-quiz-counter>Pregunta 1 de {questions.length}</span>
