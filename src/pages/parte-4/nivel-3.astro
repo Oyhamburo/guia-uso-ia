@@ -7,6 +7,7 @@ import { packLevels } from "../../data/part4";
 import "../../styles/pack-level.css";
 
 const level = packLevels[2];
+const next = packLevels[3];
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const href = (path: string) => `${base.replace(/\/?$/, "/")}${path}`;
 
@@ -20,8 +21,8 @@ const failures = [
 
 <BaseLayout title={`A3 · ${level.title}`} description="Fallas típicas de la coordinación, costos, cuándo no delegar y quién cierra la decisión." current="parte-4" theme="technical">
   <main id="contenido" class="pack-level">
-    <LevelHero eyebrow="Parte 4 · Nivel avanzado 3" title={level.title} intro="Más minions no siempre es mejor. Estas son las señales de que la manada se está perdiendo." dino={level.dino} dinoLabel="Bruna vigila la manada" guide={level.tagline} tone="coral">
-      <div slot="actions" class="hero-actions"><a href="#no-delegar">¿Cuándo no delegar? ↓</a><a href={href("#mapa")}>Mapa de la expedición</a></div>
+    <LevelHero eyebrow="Isla de los patrones · Etapa A3" title={level.title} intro="Más minions no siempre es mejor. Estas son las señales de que la manada se está perdiendo." dino={level.dino} dinoLabel="Bruna vigila la manada" guide={level.tagline} tone="coral">
+      <div slot="actions" class="hero-actions"><a href="#no-delegar">¿Cuándo no delegar? ↓</a><a href={href("parte-4/")}>Volver a la isla</a></div>
     </LevelHero>
 
     <section class="visual-section" aria-labelledby="fail-title">
@@ -103,7 +104,7 @@ const failures = [
 
     <section class="quick-check"><span class="step">Pregunta del nivel</span><h2>Antes de armar la manada: ¿quién cierra la decisión?</h2><p>Si no hay un nombre, todavía no hay manada: hay ruido.</p></section>
 
-    <nav class="level-actions" aria-label="Navegación del recorrido avanzado"><a href={href("parte-4/nivel-2/")}>← Ruta de la manada</a><a class="map-link" href={href("#mapa")}>Mapa</a><a class="next" href={href("parte-4/practica/")}>Práctica final →</a></nav>
+    <nav class="level-actions" aria-label="Navegación del recorrido avanzado"><a href={href("parte-4/nivel-2/")}>← Ruta de la manada</a><a class="map-link" href={href("parte-4/")}>Mapa</a><a class="next" href={href(next.href)}>{next.title} →</a></nav>
   </main>
 </BaseLayout>
 

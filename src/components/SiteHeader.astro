@@ -5,18 +5,22 @@ interface Props {
 }
 
 const { current = "home", showPresentation = true } = Astro.props;
+import { packLevels, packPracticeHref } from "../data/part4";
+const inPattern=current === "parte-4" && !Astro.url.pathname.endsWith("/parte-4/");
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const href = (path: string) => `${base}${path.replace(/^\//, "")}`;
+const level = inPattern ? packLevels.find(item => href(item.href) === Astro.url.pathname) : undefined;
+const zone = level?.number ?? (Astro.url.pathname === href(packPracticeHref) ? packLevels.length : 1);
 ---
 
 <header class="site-header">
   <nav class="top-nav wrap" aria-label="Navegación principal">
-    <a class="home-link" href={`${href("")}#mapa`} aria-current={current === "home" ? "page" : undefined}>
+    <a class="home-link" href={href(inPattern ? `parte-4/#zona-${zone}` : "")} aria-current={current === "home" ? "page" : undefined}>
       <span class="brand">
         <span class="brand-footprint" aria-hidden="true">◆</span>
         <span><strong>Expedición IA</strong><small>Aprender sin perder el criterio</small></span>
       </span>
-      <span class="map-cta"><span aria-hidden="true">⌂</span> Mapa del recorrido</span>
+      <span class="map-cta"><span aria-hidden="true">⌂</span> {current === "parte-4" ? (Astro.url.pathname.endsWith("/parte-4/") ? "Mapa 1 · Bases" : "Isla de los patrones") : "Mapa del recorrido"}</span>
     </a>
     {showPresentation && (
       <button

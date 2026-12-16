@@ -28,8 +28,8 @@ const artifacts = [
 
 <BaseLayout title={`A2 · ${level.title}`} description="Paralelo o en fila, el flujo explorar, planear, escribir y verificar, y la evidencia que deja cada paso." current="parte-4" theme="technical">
   <main id="contenido" class="pack-level">
-    <LevelHero eyebrow="Parte 4 · Nivel avanzado 2" title={level.title} intro="El orquestador decide qué minions salen juntos y cuáles esperan su turno. En los dos casos, cada minion deja algo que se pueda revisar." dino={level.dino} dinoLabel="Vera marca la ruta" guide={level.tagline} tone="sky">
-      <div slot="actions" class="hero-actions"><a href="#flujo">Ver el flujo ↓</a><a href={href("#mapa")}>Mapa de la expedición</a></div>
+    <LevelHero eyebrow="Isla de los patrones · Etapa A2" title={level.title} intro="El orquestador decide qué minions salen juntos y cuáles esperan su turno. En los dos casos, cada minion deja algo que se pueda revisar." dino={level.dino} dinoLabel="Vera marca la ruta" guide={level.tagline} tone="sky">
+      <div slot="actions" class="hero-actions"><a href="#flujo">Ver el flujo ↓</a><a href={href("parte-4/")}>Volver a la isla</a></div>
     </LevelHero>
 
     <section class="visual-section" aria-labelledby="lanes-title">
@@ -129,8 +129,8 @@ y qué especificaciones quedaron cubiertas.</code></pre>
     </section>
 
     <section class="visual-section" aria-labelledby="case-title">
-      <header><span class="step">04 · Caso real</span><h2 id="case-title">Así se armó esta Parte 4</h2><p>Lo que se planeó y lo que pasó, sin adornos.</p></header>
-      <ol class="flow case" aria-label="Cómo se construyó la Parte 4, en cuatro pasos">
+      <header><span class="step">04 · Caso real</span><h2 id="case-title">Así se armó este recorrido</h2><p>Lo que se planeó y lo que pasó, sin adornos.</p></header>
+      <ol class="flow case" aria-label="Cómo se construyó este recorrido, en cuatro pasos">
         <li class="changed"><b>1 · Explorar</b><small><b>Plan:</b> un minion explorer mapea la Parte 3 en solo lectura.</small><small><b>Realidad:</b> el minion no pudo arrancar (el repo estaba fuera de su zona permitida) y el orquestador mapeó directo.</small><span class="artifact">Mapa con archivo:línea</span></li>
         <li class="arrow" aria-hidden="true">→</li>
         <li><b>2 · Planear</b><small>Un documento con especificaciones y las palabras exactas de la persona.</small><span class="artifact">Plan + especificaciones</span></li>
@@ -148,7 +148,7 @@ y qué especificaciones quedaron cubiertas.</code></pre>
 
     <section class="quick-check"><span class="step">Pregunta del nivel</span><h2>¿Tu próxima tarea va en paralelo o en fila?</h2><p>Si una salida cambia la pregunta siguiente, va en fila. Y cada paso deja algo que se pueda revisar.</p></section>
 
-    <nav class="level-actions" aria-label="Navegación del recorrido avanzado"><a href={href("parte-4/nivel-1/")}>← Orquestador y minions</a><a class="map-link" href={href("#mapa")}>Mapa</a><a class="next" href={href("parte-4/nivel-3/")}>Cuando la manada se pierde →</a></nav>
+    <nav class="level-actions" aria-label="Navegación del recorrido avanzado"><a href={href("parte-4/nivel-1/")}>← Orquestador y minions</a><a class="map-link" href={href("parte-4/")}>Mapa</a><a class="next" href={href("parte-4/nivel-3/")}>Cuando la manada se pierde →</a></nav>
   </main>
 </BaseLayout>
 

@@ -21,8 +21,8 @@ const roles = [
 
 <BaseLayout title={`A1 · ${level.title}`} description="El patrón orquestador + minions: un agente coordina y reparte tareas chicas a subagentes con contexto limpio y cinco roles con salidas distintas." current="parte-4" theme="technical">
   <main id="contenido" class="pack-level">
-    <LevelHero eyebrow="Parte 4 · Nivel avanzado 1" title={level.title} intro="Un agente sostiene la conversación con vos y reparte encargos chicos a otros agentes que trabajan aparte y vuelven con un resumen. Así funciona el patrón orquestador + minions." dino={level.dino} dinoLabel="Roco orquesta la manada" guide={level.tagline} tone="technical">
-      <div slot="actions" class="hero-actions"><a href="#roles">Ver los cinco roles ↓</a><a href={href("#mapa")}>Mapa de la expedición</a></div>
+    <LevelHero eyebrow="Isla de los patrones · Etapa A1" title={level.title} intro="Un agente sostiene la conversación con vos y reparte encargos chicos a otros agentes que trabajan aparte y vuelven con un resumen. Así funciona el patrón orquestador + minions." dino={level.dino} dinoLabel="Roco orquesta la manada" guide={level.tagline} tone="technical">
+      <div slot="actions" class="hero-actions"><a href="#roles">Ver los cinco roles ↓</a><a href={href("parte-4/")}>Volver a la isla</a></div>
     </LevelHero>
 
     <section class="visual-section" aria-labelledby="coord-title">
@@ -113,7 +113,7 @@ dónde (archivo:línea) y qué no pudiste confirmar.</code></pre>
 
     <section class="quick-check"><span class="step">Pregunta del nivel</span><h2>¿Podés decir en una línea qué entrega cada minion?</h2><p>Si dos minions devuelven lo mismo, sobra uno.</p></section>
 
-    <nav class="level-actions" aria-label="Navegación del recorrido avanzado"><a href={href("parte-3/preguntas/")}>← Preguntas de la Parte 3</a><a class="map-link" href={href("#mapa")}>Mapa</a><a class="next" href={href("parte-4/nivel-2/")}>Ruta de la manada →</a></nav>
+    <nav class="level-actions" aria-label="Navegación del recorrido avanzado"><a href={href("parte-4/")}>← Isla de los patrones</a><a class="map-link" href={href("parte-4/")}>Mapa</a><a class="next" href={href("parte-4/nivel-2/")}>Ruta de la manada →</a></nav>
   </main>
 </BaseLayout>
 

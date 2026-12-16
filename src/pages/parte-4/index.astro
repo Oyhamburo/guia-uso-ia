@@ -1,33 +1,238 @@
 ---
-const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
-const target = `${base}parte-4/nivel-1/`;
-const canonical = new URL(target, Astro.site);
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DinoAvatar from '../../components/DinoAvatar.astro';
+import { zones } from '../../data/atlas';
+import { packLevels, packPracticeHref } from '../../data/part4';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const present = (path: string) => `${base}${path}#presentar`;
+const stops = zones.map((zone, i) => ({ ...zone, level: packLevels[i] }));
+const coast='M70 360Q70 299 180 276T278 205Q243 137 348 109Q385 50 513 74T659 127Q712 156 782 92T924 47Q1025 20 1082 86Q1164 104 1124 197T1142 289Q1197 341 1060 355T895 428Q905 491 781 502Q648 540 566 466T388 462Q311 573 189 524T70 444Q29 411 70 360Z';
+const trail='M170 396 C180 315 345 373 332 304 S259 206 431 178 C551 160 529 293 623 285 S688 387 747 350 C807 313 797 208 889 223 S939 131 1010 156';
+const groves = [[119,330],[207,275],[250,291],[270,422],[316,434],[375,381],[402,311],[526,382],[534,410],[657,166],[763,193],[799,120],[839,106],[902,95],[1043,287],[1087,279],[933,342],[965,327],[859,402],[883,388],[649,446],[604,432]];
 ---
+<BaseLayout title="La isla de los patrones" current="parte-4" description="Segundo mapa de Expedición IA. Recorré cuatro etapas de Orquestador y minions y practicá en el campamento.">
+<main id="contenido">
+<section class="island" id="mapa" aria-labelledby="island-title">
+  <header>
+    <div><small>Mapa 02 · Orquestador y minions</small><h1 id="island-title">La isla de los patrones</h1><p>{stops.length} paradas de la manada · Práctica final en el campamento.</p></div>
+    <a class="back" href={base}>← Mapa 1 · Las bases</a>
+  </header>
+  <div class="board">
+  <div class="scene">
+    <svg viewBox="0 0 1200 570" aria-hidden="true" class="terrain">
+      <defs>
+        <linearGradient id="ocean" x2=".4" y2="1"><stop stop-color="#137987"/><stop offset="1" stop-color="#064c66"/></linearGradient>
+        <linearGradient id="grass" x2=".3" y2="1"><stop stop-color="#d3dc75"/><stop offset=".6" stop-color="#a7cf66"/><stop offset="1" stop-color="#73b867"/></linearGradient>
+        <pattern id="waves" width="159" height="81" patternUnits="userSpaceOnUse"><path d="M10 30q10 5 20 0t20 0m42 35h25m8 0h8" fill="none" stroke="#ade8db" opacity=".38" stroke-linecap="round" stroke-width="3"/></pattern>
+        <pattern id="tufts" width="65" height="43" patternUnits="userSpaceOnUse"><path d="M5 21l5 4 3-8m22 16h3m16-24h2" fill="none" stroke-linecap="round" stroke="#568743" opacity=".38" stroke-width="3"/></pattern>
+        <g id="tree" stroke="#19493e" stroke-linejoin="round" stroke-width="3">
+          <ellipse rx="22" ry="7" cy="1" stroke="none" fill="#305730" opacity=".31"/>
+          <path d="M-3 0q8-15 2-36l7 2q7 13-1 34Z" fill="#bf8150"/>
+          <path d="M2-35Q-21-60-30-26L-15-33Q-21-25-14-14L4-34Q17-19 21-19Q24-30 13-37L33-32Q25-55 6-43Q1-64-13-59Z" fill="#218161"/>
+          <path d="M-25-35Q-15-48 1-37M6-40Q16-49 25-41" fill="none" stroke="#91c755"/>
+        </g>
+        <g id="peak" stroke="#52433a" stroke-width="4" stroke-linejoin="round">
+          <path fill="#ae7051" d="M-82 0L-38-57L-23-104L22-101L36-64L74-14L85 4Q18 33-82 0Z"/>
+          <path fill="#774959" stroke="none" d="M-13-99L-19-51L-54 6L-31-7L-20 10L5 15L3-41L46 12L82 2L35-62L18-99Z"/>
+          <path d="M-24-101L-34-66L-11-79L-3-61L7-86L33-71L22-101Z" fill="#ff9b4e"/>
+          <ellipse cy="-101" rx="23" ry="7" fill="#e45239"/>
+          <path d="M1-117q-21-11 0-22q16-7 4-16" fill="none" stroke="#fff6cc" stroke-width="9" stroke-linecap="round" opacity=".8"/>
+        </g>
+        <g id="ship" stroke="#462f2a" stroke-width="4" stroke-linejoin="round"><path d="M-34 0L33 0L21 13H-19Z" fill="#d48a48"/><path d="M0 0V-51M5-48L29-8H5ZM-6-42L-28-8H-6Z" fill="#fff3ca"/><path d="M0-51V-65l-21 7Z" fill="#ff6a4d"/></g>
+        <path id="shore" d={coast}/>
+      </defs>
+      <rect width="1200" height="570" fill="url(#ocean)"/><rect width="1200" height="570" fill="url(#waves)"/>
+      <g stroke-linejoin="round"><use href="#shore" stroke="#30a6aa" stroke-width="68"/><use href="#shore" stroke="#81ded0" stroke-width="42"/><use href="#shore" stroke="#e3ffdc" stroke-width="31"/>
+      <use href="#shore" transform="translate(0 11)" stroke="#a86b43" stroke-width="20"/><use href="#shore" stroke="#ffe096" stroke-width="26" fill="#ffe096"/><use href="#shore" stroke="#fde399" stroke-width="21" fill="url(#grass)"/><use href="#shore" fill="url(#tufts)"/></g>
+      <g fill="none" stroke="#528854" stroke-width="3" opacity=".5"><path d="M128 360Q150 283 235 301M355 139Q485 38 600 170M350 408Q476 343 553 430M860 166Q962 39 1067 122M735 273Q684 182 602 198"/><path d="M359 154Q482 65 586 185M876 176Q967 64 1068 140M359 418Q463 364 550 444"/></g>
+      <path d="M599 107Q570 163 620 213T592 322T633 498" fill="none" stroke="#437d56" stroke-width="46"/><path d="M599 107Q570 163 620 213T592 322T633 498" fill="none" stroke="#39bdcb" stroke-width="36"/>
+      <path d="M599 107Q570 163 620 213T592 322T633 498" fill="none" stroke="#affeea" stroke-dasharray="10 22 35 22" stroke-linecap="round" stroke-width="4"/>
+      <path d="M841 294q35-41 82-21t42 46q-13 20-53 19t-41 31q-51 30-60-9t30-66" fill="#39b6bf" stroke="#387b57" stroke-width="6"/><path d="M849 303l30-9m-30 50h16m30-32h34" fill="none" stroke="#bbffea" stroke-width="4" stroke-linecap="round"/>
+      <use href="#peak" transform="translate(470 397) scale(.84)"/><use href="#peak" transform="translate(698 246) scale(.83)"/>
+      {groves.map(([x,y],i)=><use href="#tree" transform={`translate(${x} ${y}) scale(${i%2 ? -.75:1} ${.76+i%3*.1})`}/>)}
+      <g transform="translate(116 116)" stroke="#caf7de" fill="none" opacity=".83"><circle r="50" stroke-dasharray="1 6" stroke-width="5"/><circle r="43"/><path d="M0-57L10-10L56 0L10 10L0 56L-10 10L-56 0L-10-10Z"/><path fill="#fff5c0" d="M0-57L10-10L0 0L-10 10L-56 0H0V56L10 10L0 0H56L10-10L0 0Z"/><text fill="#fff5c0" stroke="none" text-anchor="middle" y="-66" font-size="18" font-weight="800">N</text></g>
+      <use href="#ship" transform="translate(1040 467) rotate(7)"/>
+      <g fill="none" stroke-linecap="round"><path d={trail} stroke="#bb894f" stroke-width="28"/><path d={trail} stroke="#fff0ad" stroke-width="23"/><path d={trail} stroke="#914837" stroke-width="5" stroke-dasharray="7 12"/></g>
+      <g transform="translate(618 284) rotate(5)" stroke="#5a402f" stroke-width="3">{Array.from({length:8},(_,i)=><rect x={i*10-40} y="-17" width="10" height="34" rx="2" fill="#e4ae68"/>)}<path d="M-44-14h88m-88 28h88"/></g>
+      <g transform="translate(913 170)" stroke="#543835" stroke-linejoin="round" stroke-width="4"><path d="M-34 0L-6-49L29-48L55 1L17 8Z" fill="#ff9848"/><path d="M-34 0L-6-49L17 8Z" fill="#ffcf69"/><path d="M-19 2L-7-27L1 4Z" fill="#432d2b"/><path d="M-6-49V-89L29-79L-6-68" fill="#f25d3a"/></g>
+    </svg>
+    <div class="scout" aria-hidden="true"><DinoAvatar name="bruna" size="sm" /></div>
+    <div class="guide" aria-hidden="true"><DinoAvatar name="roco" size="sm" /></div>
+    <ol aria-label="Paradas de la isla">
+      {stops.map(({ name, level, x, y }, i)=><li style={`left:${x/12}%;top:${y/5.7}%`}>
+        <a data-zone={i} href={present(level.href)} aria-label={`A${level.number} · ${name} · ${level.title}`}>
+          <b>A{level.number}</b><span>{name}</span>
+        </a>
+      </li>)}
+    </ol>
+  </div>
+  <div class="log" aria-label="Itinerario de la manada">
+    {stops.map(({ name, question, level }, i)=><article id={`zona-${level.number}`} tabindex="-1">
+      <small>Parada {level.number} de {stops.length} · {name}</small>
+      <h2>{question}</h2>
+      <a data-pattern-route={`nivel-${level.number}`} href={present(level.href)}>
+        <b>A{level.number}</b><span>{level.title}<em>{level.tagline}</em></span><i aria-hidden="true">→</i>
+      </a>
+      {i === stops.length - 1 && <a data-pattern-route="practica" href={present(packPracticeHref)}>
+        <b aria-hidden="true">⛺</b><span>Campamento · Práctica final<em>Juego de roles y quiz de la manada.</em></span><i aria-hidden="true">→</i>
+      </a>}
+    </article>)}
+    <div class="zone-nav"><a data-prev href="#zona-4" aria-label="Parada anterior">←</a><span>Explorar paradas</span><a data-next href="#zona-2" aria-label="Parada siguiente">→</a></div>
+  </div>
+  </div>
+  <div class="foot"><span>Las paradas se abren en modo presentación.</span><a href={`${base}parte-3/preguntas/`}>Revisar la bitácora de Engram</a></div>
+  <nav class="level-actions" hidden><a href={`${base}parte-3/preguntas/`}>Bitácora</a><a class="next" href={present(stops[0].level.href)}>Empezar</a></nav>
+</section>
+</main>
+</BaseLayout>
+<script>
+  const regions = [...document.querySelectorAll<HTMLElement>('.log article')];
+  const pins = [...document.querySelectorAll<HTMLAnchorElement>('[data-zone]')];
+  function selectZone(move = false) {
+    const n=Math.max(0,regions.findIndex(x=>'#'+x.id===location.hash));
+    regions.forEach((region,i)=>{
+      region.hidden=i!==n;
+      pins[i].setAttribute('aria-current',i===n?'location':'false');
+    });
+    const link=(i:number)=>'#'+regions[(i+regions.length)%regions.length].id;
+    document.querySelector<HTMLAnchorElement>('[data-prev]')!.href=link(n-1);
+    document.querySelector<HTMLAnchorElement>('[data-next]')!.href=link(n+1);
+    document.querySelector<HTMLAnchorElement>('.level-actions .next')!.href=regions[n].querySelector('a')!.href;
+    if(move) {
+      regions[n].focus({preventScroll:true});
+      if(matchMedia('(max-width: 880px)').matches) regions[n].scrollIntoView({block:'nearest'});
+    }
+  }
+  selectZone();
+  window.addEventListener('hashchange',()=>selectZone(true));
+  document.querySelectorAll<HTMLAnchorElement>('.zone-nav a').forEach(a=>a.addEventListener('click',e=>{
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();history.replaceState(null,'',a.hash);selectZone(true);
+  }));
 
-<!doctype html>
-<html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="refresh" content={`0;url=${target}`} />
-    <meta name="robots" content="noindex" />
-    <link rel="canonical" href={canonical} />
-    <title>Comenzando la Parte 4 · Expedición IA</title>
-  </head>
-  <body>
-    <main id="contenido">
-      <p>Parte 4 · La manada</p>
-      <h1>La manada arranca en el Nivel avanzado 1</h1>
-      <a href={target}>Continuar al Nivel avanzado 1 →</a>
-    </main>
-  </body>
-</html>
+  const routeLinks = [...document.querySelectorAll<HTMLAnchorElement>('[data-pattern-route]')];
+  const nextRoute = document.querySelector<HTMLAnchorElement>('.level-actions .next')!;
+  const islandPath = location.pathname;
+  const islandLayers = document.querySelectorAll<HTMLElement>('.site-header, #contenido, [data-presentation-controls]');
+  let deck: HTMLIFrameElement | null = null;
 
+  function closeDeck() {
+    deck?.remove();
+    deck = null;
+    islandLayers.forEach(layer => { layer.inert = false; });
+  }
+
+  function leaveDeck() {
+    if (!deck) return;
+    const child = deck.contentDocument;
+    const url = !deck.hidden && child ? new URL(child.URL) : null;
+    closeDeck();
+    document.querySelector<HTMLButtonElement>('[data-presentation-exit]')?.click();
+    if (url?.origin !== location.origin) return;
+    if (url.hash === '#presentar') url.hash = '';
+    location.assign(url.href);
+  }
+
+  function openDeck(href: string, opener: Element | null) {
+    if (!document.fullscreenElement || !document.body.classList.contains('is-presenting')) return false;
+    const url = new URL(href);
+    if (url.origin !== location.origin || !routeLinks.some(link => link.href === url.href)) return false;
+    if (deck) return true;
+
+    // Keep the document that owns fullscreen mounted; only the real deck navigates.
+    const frame = document.createElement('iframe');
+    deck = frame;
+    frame.className = 'island-deck';
+    frame.title = 'Presentación de la isla de los patrones';
+    frame.hidden = true;
+    frame.addEventListener('load', () => {
+      if (deck !== frame) return;
+      const child = frame.contentDocument;
+      if (child?.URL === 'about:blank') return;
+      const destination = child && new URL(child.URL);
+      if (!destination || destination.origin !== location.origin) {
+        closeDeck();
+        return;
+      }
+      if (destination.pathname === islandPath) {
+        closeDeck();
+        if (regions.some(region => `#${region.id}` === destination.hash)) {
+          history.replaceState(history.state, '', destination.hash);
+          selectZone();
+        }
+        const focusTarget = opener instanceof HTMLElement && !opener.closest('[hidden]')
+          ? opener : pins.find(pin => pin.getAttribute('aria-current') === 'location');
+        focusTarget?.focus({preventScroll:true});
+        return;
+      }
+      if (!child.body.classList.contains('is-presenting')) {
+        closeDeck();
+        location.assign(destination.href);
+        return;
+      }
+
+      child.addEventListener('presentation:restored', () => queueMicrotask(leaveDeck), {once:true});
+      frame.hidden = false;
+      islandLayers.forEach(layer => { layer.inert = true; });
+      frame.focus({preventScroll:true});
+    });
+    frame.src = url.href;
+    document.body.append(frame);
+    return true;
+  }
+
+  window.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>('a[data-zone][href], a[data-pattern-route][href]');
+    if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
+    if (!openDeck(link.href, link)) return;
+    event.preventDefault();
+    event.stopPropagation();
+  }, {capture:true});
+
+  // The shared controls use location.assign at a deck boundary, for both buttons and keys.
+  window.navigation?.addEventListener('navigate', event => {
+    if (!event.cancelable || !event.canIntercept || event.navigationType !== 'push' || event.downloadRequest !== null || event.formData) return;
+    if (event.destination.url === nextRoute.href && openDeck(nextRoute.href, document.activeElement)) event.preventDefault();
+  });
+  document.addEventListener('presentation:restored', () => { if (deck) queueMicrotask(leaveDeck); });
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) leaveDeck(); });
+</script>
 <style>
-  :global(*) { box-sizing: border-box; }
-  :global(body) { min-height: 100vh; display: grid; place-items: center; margin: 0; padding: 1rem; background: #edf1f2; color: #172c3a; font-family: system-ui, sans-serif; }
-  main { width: min(620px, 100%); padding: clamp(1.5rem, 6vw, 3rem); border: 2px solid #172c3a; border-radius: 1.5rem; background: #fff; box-shadow: 6px 7px 0 #172c3a; }
-  p { color: #5c358f; font-weight: 850; text-transform: uppercase; letter-spacing: .08em; }
-  h1 { font-size: clamp(2rem, 7vw, 4rem); line-height: .95; }
-  a { min-height: 44px; display: inline-flex; align-items: center; padding: .75rem 1rem; border-radius: 999px; background: #172c3a; color: #fff; font-weight: 850; text-decoration: none; }
+  :global(.island-deck){position:fixed;inset:0;width:100%;height:100%;border:0;z-index:101;background:#f7f3e8}
+  :global(.island-deck[hidden]){display:none}
+  main{width:min(1500px,96%);margin:auto;padding:1.25rem 0}
+  header,.foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+  h1{font-size:clamp(2rem,4vw,3.5rem);margin:.2rem 0;color:#123e3c}
+  small{font-weight:900;letter-spacing:.14em;color:#904629;text-transform:uppercase;font-size:.73rem}
+  p{margin:0;color:#315751;font-weight:750}
+  a{font-weight:850;text-decoration:none}
+  .back{padding:.7rem 1rem;border:2px solid #174c45;border-radius:14px;box-shadow:0 3px #174c45;background:#fffbeb;color:#143e38}
+  .back:hover{background:#ffe399}
+  .scene{position:relative;isolation:isolate;margin:1rem 0;border-radius:24px;border:3px solid #143e42;box-shadow:0 5px #143e42,0 12px 28px #2c544937;background:#12667b}
+  svg.terrain{display:block;width:100%;border-radius:20px}
+  .guide,.scout{position:absolute;width:9%;pointer-events:none;filter:drop-shadow(0 3px 0 #335a384a)}
+  .scout{top:56%;left:26%}.guide{top:9%;left:40%}
+  ol{padding:0;margin:0;list-style:none}
+  li{position:absolute;translate:-50% -50%;width:clamp(43px,4vw,59px);aspect-ratio:1}
+  li a{position:absolute;inset:0;color:#fff;transition:translate .18s}
+  li a:hover{translate:0 -5px}
+  li a:focus-visible{outline:5px solid white;border-radius:50%;outline-offset:5px}
+  li b{display:grid;place-content:center;width:100%;height:100%;border-radius:50%;background:#97412b;border:3px solid #ffedbe;color:#fff;box-shadow:0 0 0 3px #462f25,0 7px 0 1px #462f25;font:900 clamp(1.1rem,1.8vw,1.5rem) var(--round,ui-rounded,system-ui)}
+  li a[aria-current=location] b{background:#ffbc49;color:#372716}li a[aria-current=location] span{background:#ffe196}
+  li span{display:block;position:absolute;top:calc(100% + 12px);left:50%;translate:-50%;width:max-content;max-width:clamp(125px,13vw,200px);padding:.45rem .7rem;background:#fff3cd;color:#422e26;border:2px solid #54392c;border-radius:10px;box-shadow:2px 3px #54392c;line-height:1.12;font-size:clamp(.76rem,1.1vw,1rem);text-align:center;text-wrap:balance}
+  li a:hover span{background:#ffdc80}.foot{font-size:.91rem;color:#49605a}.foot a{text-decoration:underline;padding:.6rem 0}
+  .board{display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,28vw,420px);align-items:center;gap:1.2rem;margin:1rem 0}
+  .scene{margin:0}.log{background:repeating-linear-gradient(#fff9e6 0 29px,#ede7ce 29px 30px);border:2px solid #64452e;border-radius:12px 26px 26px 12px;padding:1.1rem 1.2rem .8rem;box-shadow:0 4px #dfcda3,0 6px #664328,inset 6px 0 #ebb97b}
+  article{scroll-margin-top:90px}article:focus-visible{outline:3px solid #1e5849;outline-offset:4px}h2{font-size:clamp(1.38rem,2vw,1.9rem);margin:.4rem 0 .8rem;min-height:2.15em}
+  article a{display:flex;align-items:center;gap:.65rem;border-top:1px dashed #ac956c;padding:.7rem .15rem;line-height:1.2;color:#183f37}
+  article a:hover{background:#ffedb8}article b{display:grid;place-items:center;background:#17594f;color:white;font-family:var(--font-mono);border-radius:50%;min-width:36px;height:36px;font-size:.87rem}
+  article span{flex:1}article em{display:block;font-style:normal;color:#50615b;font-size:.76rem;font-weight:600;margin-top:.25rem}article i{font-style:normal;font-size:1.2rem}
+  .zone-nav{display:flex;justify-content:space-between;align-items:center;gap:.7rem;font-size:.9rem;font-weight:800;margin-top:.5rem}.zone-nav a{display:grid;place-items:center;width:46px;height:44px;border-radius:50%;background:#184d47;color:white;font-size:1.25rem}
+  .zone-nav a:hover{background:#973e26}
+  :global(body.is-presenting) h1{font-size:1.9rem}:global(body.is-presenting) .foot{display:none}
+  @media(max-width:1100px){li span{font-size:.75rem;padding:.25rem .4rem}li{width:40px}.board{gap:.8rem}.log{padding:.85rem 1rem}}
+  @media(max-width:880px){.board{grid-template-columns:1fr}.log{margin-top:.45rem}h2{min-height:0}.scene{width:100%}li{width:46px}header,.foot{gap:.5rem}.back{font-size:.86rem}.foot>span{display:none}}
+  @media(max-width:600px){header{align-items:flex-start;flex-direction:column}.scene{border-radius:15px}svg.terrain{border-radius:12px}li{width:44px}li b{font-size:1rem;scale:.8}li span{display:none}header p{font-size:.92rem}main{padding-top:.6rem}.board{margin:.7rem 0}.log article a{padding:.6rem 0}}
+  @media(prefers-reduced-motion:reduce){li a{transition:none}}
 </style>

@@ -1,0 +1,76 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import LevelHero from "../../components/LevelHero.astro";
+import DinoAvatar from "../../components/DinoAvatar.astro";
+import { packLevels, packPracticeHref } from "../../data/part4";
+import "../../styles/pack-level.css";
+
+const level = packLevels[3];
+const previous = packLevels[2];
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const map = `${base}parte-4/#zona-${level.number}`;
+const agentExample = `---
+name: revisor-de-accesos
+description: Revisa casos límite en cambios de permisos.
+model: sonnet
+effort: high
+---
+
+Contrastá los permisos esperados con las pruebas.
+Devolvé los casos sin cubrir y citá archivo y línea.`;
+---
+
+<BaseLayout title={`A4 · ${level.title}`} description="Elegí el modelo y el esfuerzo de razonamiento de cada minion cuando tu sistema lo permita." current="parte-4" theme="technical">
+  <main id="contenido" class="pack-level">
+    <LevelHero eyebrow="Isla de los patrones · Etapa A4" title={level.title} intro="En algunos sistemas podés elegir qué modelo usa cada minion y cuánto esfuerzo de razonamiento le pedís." dino={level.dino} dinoLabel="Anky ajusta el equipo" guide={level.tagline} tone="amber">
+      <div slot="actions"><a href="#mision">Ver una misión ↓</a><a href={map}>Volver a la isla</a></div>
+    </LevelHero>
+
+    <section class="visual-section" aria-labelledby="ajustes-title">
+      <header><span class="step">01 · Dos ajustes distintos</span><h2 id="ajustes-title">¿Qué modelo? ¿Cuánto esfuerzo?</h2></header>
+      <div class="card-row pair">
+        <article><span>Modelo</span><h3>Quién hace el trabajo</h3><p>Elegís el modelo que va a responder. Pueden cambiar sus capacidades, velocidad y precio.</p></article>
+        <article><span>Esfuerzo de razonamiento</span><h3>Cuánto le pedís que razone</h3><p>Si ese modelo lo admite, elegís cuánto esfuerzo puede dedicarle al problema. Podés usar el mismo modelo con distintos niveles.</p></article>
+      </div>
+    </section>
+
+    <section id="mision" class="visual-section" aria-labelledby="mision-title">
+      <header><span class="step">02 · Una misión, dos encargos</span><h2 id="mision-title">Revisar un cambio de permisos</h2></header>
+      <div class="card-row pair mission">
+        <article>
+          <DinoAvatar name="vera" size="sm" />
+          <div><h3>Vera · Explorer</h3><p><b>Modelo liviano y esfuerzo bajo:</b> que liste los archivos y las pruebas que mencionan esos permisos. Es una búsqueda concreta; alcanza con devolver archivo y línea.</p></div>
+        </article>
+        <article>
+          <DinoAvatar name="bruna" size="sm" />
+          <div><h3>Bruna · Reviewer</h3><p><b>Modelo más capaz y esfuerzo alto:</b> que contraste los permisos esperados con los que se heredan y señale casos límite sin cubrir. Tiene que cruzar varias reglas.</p></div>
+        </article>
+      </div>
+      <p class="truth">Más esfuerzo puede llevar más tiempo y sumar costo. No garantiza aciertos: pedí evidencia y comprobá los casos importantes con pruebas.</p>
+    </section>
+
+    <section class="visual-section" aria-labelledby="config-title">
+      <header><span class="step">03 · Ejemplo de configuración</span><h2 id="config-title">Anotá los ajustes del minion</h2></header>
+      <div class="split">
+        <div>
+          <p>En Claude Code, el encabezado YAML de <code>.claude/agents/revisor-de-accesos.md</code> puede definir <code>model</code> y <code>effort</code> para ese subagente.</p>
+          <p><b>Chequeá la compatibilidad:</b> no todos los sistemas permiten elegir los dos ajustes, y los valores válidos dependen del modelo y de la versión. La herramienta también puede aplicar una configuración que los reemplace.</p>
+          <p><a href="https://code.claude.com/docs/en/sub-agents#choose-an-effort-level">Guía oficial de Claude Code</a> · <a href="https://developers.openai.com/codex/subagents/">Guía oficial de Codex</a> (usa <code>model</code> y <code>model_reasoning_effort</code> en TOML).</p>
+        </div>
+        <pre class="code-card"><code>{agentExample}</code></pre>
+      </div>
+    </section>
+
+    <section class="quick-check"><span class="step">Pregunta del nivel</span><h2>¿A cuál le darías más esfuerzo?</h2><p>¿Al que enumera las pruebas o al que cruza reglas de permisos para encontrar un caso sin cubrir? Reservá más esfuerzo para el segundo si lo necesita y comprobá lo que vuelve.</p></section>
+
+    <nav class="level-actions" aria-label="Navegación del recorrido avanzado"><a href={base + previous.href}>← {previous.title}</a><a class="map-link" href={map}>Mapa</a><a class="next" href={base + packPracticeHref}>Práctica final →</a></nav>
+  </main>
+</BaseLayout>
+
+<style>
+  .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mission article { display: grid; grid-template-columns: 70px 1fr; align-items: center; gap: .75rem; }
+  .mission article h3 { margin-top: 0; }
+  .split p:first-child { margin-top: 0; }
+  @media (max-width: 560px) { .pair { grid-template-columns: 1fr; } }
+</style>

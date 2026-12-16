@@ -5,27 +5,23 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const href = (path: string) => `${base}${path.replace(/^\//, "")}`;
 
 const stops = [
-  { marker: "01", part: "Parte 1", title: "¿Qué es la IA?", path: "parte-1/nivel-1/", x: 13, y: 84, mx: 25, my: 5.7 },
-  { marker: "02", part: "Parte 1", title: "¿Cómo la uso?", path: "parte-1/nivel-2/", x: 28, y: 70, mx: 72, my: 12.1 },
-  { marker: "03", part: "Parte 1", title: "Usala con criterio", path: "parte-1/nivel-3/", x: 46, y: 78, mx: 27, my: 18.6 },
-  { marker: "04", part: "Parte 1", title: "¿Qué puede hacer hoy?", path: "parte-1/nivel-4/", x: 52, y: 56, mx: 70, my: 25 },
-  { marker: "★", part: "Cierre · Parte 1", title: "Juegos", path: "parte-1/juegos/", x: 68, y: 67, mx: 28, my: 31.4, finale: true },
-  { marker: "T1", part: "Parte 2", title: "Anatomía del agente", path: "parte-2/nivel-1/", x: 77, y: 47, mx: 70, my: 37.9 },
-  { marker: "T2", part: "Parte 2", title: "Mochila de contexto", path: "parte-2/nivel-2/", x: 89, y: 55, mx: 28, my: 44.3 },
-  { marker: "T3", part: "Parte 2", title: "Trabajo confiable", path: "parte-2/nivel-3/", x: 84, y: 30, mx: 70, my: 50.7 },
-  { marker: "★", part: "Cierre · Parte 2", title: "Preguntas", path: "parte-2/preguntas/", x: 91, y: 13, mx: 28, my: 57.1, finale: true },
-  { marker: "M", part: "Parte 3", title: "Memoria entre sesiones", path: "parte-3/nivel-1/", x: 74, y: 13, mx: 45, my: 65 },
-  { marker: "A1", part: "Parte 4", title: "Orquestador", path: "parte-4/nivel-1/", x: 60, y: 14, mx: 70, my: 72.9, advanced: true },
-  { marker: "A2", part: "Parte 4", title: "Ruta de la manada", path: "parte-4/nivel-2/", x: 44, y: 24, mx: 28, my: 80, advanced: true },
-  { marker: "A3", part: "Parte 4", title: "Cuando se pierde", path: "parte-4/nivel-3/", x: 28, y: 14, mx: 70, my: 87.1, advanced: true },
-  { marker: "★", part: "Cierre · Parte 4", title: "Práctica", path: "parte-4/practica/", x: 12, y: 24, mx: 28, my: 94.3, finale: true }
+  { marker: "01", part: "Parte 1", title: "¿Qué es la IA?", path: "parte-1/nivel-1/", x: 13, y: 84, mx: 25, my: 8 },
+  { marker: "02", part: "Parte 1", title: "¿Cómo la uso?", path: "parte-1/nivel-2/", x: 28, y: 70, mx: 72, my: 17 },
+  { marker: "03", part: "Parte 1", title: "Usala con criterio", path: "parte-1/nivel-3/", x: 46, y: 78, mx: 27, my: 26 },
+  { marker: "04", part: "Parte 1", title: "¿Qué puede hacer hoy?", path: "parte-1/nivel-4/", x: 52, y: 56, mx: 70, my: 35 },
+  { marker: "★", part: "Cierre · Parte 1", title: "Juegos", path: "parte-1/juegos/", x: 68, y: 67, mx: 28, my: 44, finale: true },
+  { marker: "T1", part: "Parte 2", title: "Anatomía del agente", path: "parte-2/nivel-1/", x: 77, y: 47, mx: 70, my: 53 },
+  { marker: "T2", part: "Parte 2", title: "Mochila de contexto", path: "parte-2/nivel-2/", x: 89, y: 55, mx: 28, my: 62 },
+  { marker: "T3", part: "Parte 2", title: "Trabajo confiable", path: "parte-2/nivel-3/", x: 84, y: 30, mx: 70, my: 71 },
+  { marker: "★", part: "Cierre · Parte 2", title: "Preguntas", path: "parte-2/preguntas/", x: 91, y: 13, mx: 28, my: 80, finale: true },
+  { marker: "M", part: "Parte 3", title: "Memoria y Engram", path: "parte-3/nivel-1/", x: 74, y: 13, mx: 45, my: 91 }
 ] as const;
 ---
 
 <section class="expedition-map" id="mapa" aria-labelledby="map-title">
   <header class="map-heading">
     <span class="map-kicker">Cuaderno de campo · Expedición IA</span>
-    <h1 id="map-title">Mapa de la expedición</h1>
+    <h1 id="map-title">Mapa de las bases</h1>
     <p>Elegí una huella. Después, el camino sigue de a una parada.</p>
     <span class="map-legend"><i aria-hidden="true"></i> Camino recomendado</span>
   </header>
@@ -97,18 +93,18 @@ const stops = [
         <path d="M-34-13v26m17-26v26M0-13v26m17-26v26m17-26v26" stroke="#d7ad63" stroke-width="5" />
       </g>
 
-      <path d="M156 672C224 658 264 583 336 560s130 57 216 64c62 5 45-140 72-176s128 45 192 88c65-5 62-118 108-160s106 13 156 64c38-54-11-153-72-200 12-65 73-111 84-136C1040 104 956 104 888 104C820 100 780 130 720 112S600 200 528 192S400 100 336 112S200 200 144 192" fill="none" stroke="#85452f" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" />
-      <path d="M156 672C224 658 264 583 336 560s130 57 216 64c62 5 45-140 72-176s128 45 192 88c65-5 62-118 108-160s106 13 156 64c38-54-11-153-72-200 12-65 73-111 84-136C1040 104 956 104 888 104C820 100 780 130 720 112S600 200 528 192S400 100 336 112S200 200 144 192" fill="none" stroke="#e36f42" stroke-width="19" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M156 672C224 658 264 583 336 560s130 57 216 64c62 5 45-140 72-176s128 45 192 88c65-5 62-118 108-160s106 13 156 64c38-54-11-153-72-200 12-65 73-111 84-136C1040 104 956 104 888 104" fill="none" stroke="#85452f" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M156 672C224 658 264 583 336 560s130 57 216 64c62 5 45-140 72-176s128 45 192 88c65-5 62-118 108-160s106 13 156 64c38-54-11-153-72-200 12-65 73-111 84-136C1040 104 956 104 888 104" fill="none" stroke="#e36f42" stroke-width="19" stroke-linecap="round" stroke-linejoin="round" />
     </svg>
 
-    <svg class="map-art map-art-mobile" viewBox="0 0 360 2380" preserveAspectRatio="none" aria-hidden="true">
+    <svg class="map-art map-art-mobile" viewBox="0 0 360 1700" preserveAspectRatio="none" aria-hidden="true">
       <defs>
         <linearGradient id="sand-mobile" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stop-color="#ead28f" />
           <stop offset="1" stop-color="#cfa35e" />
         </linearGradient>
       </defs>
-      <rect width="360" height="2380" fill="url(#sand-mobile)" />
+      <rect width="360" height="1700" fill="url(#sand-mobile)" />
       <g fill="none" stroke="#8e672f" stroke-width="3" opacity=".2">
         <path d="M-80 220c151-95 303-82 520 15" />
         <path d="M-80 256c160-83 306-65 520 32" />
@@ -122,8 +118,6 @@ const stops = [
       </g>
       <g fill="#5e5c50" stroke="#3c3e39" stroke-width="4"><path d="m273 945 22-38 43 8 16 41-31 20-42-9Z" /><path d="m15 1480 25-41 46 7 19 44-34 23-47-9Z" /></g>
       <g transform="translate(245 1110)" stroke="#5f4933" stroke-width="5"><path d="m0 55 34-54 40 54Z" fill="#2f7196" /><path d="M34 1v54M-8 57h91" /></g>
-      <path d="M90 1564C10 1608 180 1680 252 1734S101 1820 101 1904S252 1990 252 2074S101 2160 101 2244" fill="none" stroke="#85452f" stroke-width="27" stroke-linecap="round" stroke-linejoin="round" />
-      <path d="M90 1564C10 1608 180 1680 252 1734S101 1820 101 1904S252 1990 252 2074S101 2160 101 2244" fill="none" stroke="#e36f42" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" />
       <path d="M90 1564C170 1520 210 1432 259 1394S148 1260 97 1224s92-112 155-170S126 940 101 884s96-116 151-170S139 596 101 544s107-108 151-170S205 201 162 153" fill="none" stroke="#85452f" stroke-width="27" stroke-linecap="round" stroke-linejoin="round" />
       <path d="M90 1564C170 1520 210 1432 259 1394S148 1260 97 1224s92-112 155-170S126 940 101 884s96-116 151-170S139 596 101 544s107-108 151-170S205 201 162 153" fill="none" stroke="#e36f42" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" />
     </svg>
@@ -136,7 +130,7 @@ const stops = [
 
     <ol class="map-stops" aria-label="Paradas de la expedición">
       {stops.map((stop) => (
-        <li style={`--x:${stop.x}%;--y:${stop.y}%;--mx:${stop.mx}%;--my:${stop.my}%;`} class:list={[{ finale: "finale" in stop, future: "future" in stop, advanced: "advanced" in stop }]}>
+        <li style={`--x:${stop.x}%;--y:${stop.y}%;--mx:${stop.mx}%;--my:${stop.my}%;`} class:list={[{ finale: "finale" in stop, future: "future" in stop }]}>
           <a href={href(stop.path)} aria-label={`${stop.part}: ${stop.title}`}>
             <span class="marker" aria-hidden="true">{stop.marker}</span>
             <span class="stop-label"><small>{stop.part}</small><strong>{stop.title}</strong></span>
@@ -174,8 +168,6 @@ const stops = [
   .map-stops .finale .marker { border-color: #245641; background: #3e8966; box-shadow: 0 5px 0 #245641, 0 8px 18px rgb(35 75 58 / 25%); }
   .map-stops .future .marker { border-style: dashed; border-color: #573784; background: #7651ad; box-shadow: 0 5px 0 #573784; }
   .map-stops .future .stop-label { border-style: dashed; border-color: #573784; background: #f4eafa; }
-  .map-stops .advanced .marker { border-color: #573784; background: #7651ad; box-shadow: 0 5px 0 #573784, 0 8px 18px rgb(58 36 92 / 25%); }
-  .map-stops .advanced .stop-label { border-color: #573784; background: #f4eafa; }
   .map-stamp { position: absolute; z-index: 2; display: inline-flex; align-items: center; gap: .4rem; padding: .42rem .65rem; border: 2px solid rgb(89 53 29 / 58%); border-radius: .45rem; background: rgb(255 238 185 / 72%); color: #70432a; font-family: var(--font-display); font-size: .78rem; font-weight: 850; text-transform: uppercase; transform: rotate(-3deg); }
   .map-stamp b { display: grid; width: 1.4rem; height: 1.4rem; place-items: center; border-radius: 50%; background: #70432a; color: #ffeec4; }
   .stamp-one { left: 4%; bottom: 28%; }
@@ -192,7 +184,7 @@ const stops = [
     .map-heading h1 { font-size: clamp(2rem, 10vw, 3.2rem); }
     .map-heading p { max-width: 30ch; font-size: .92rem; }
     .map-legend { position: static; width: max-content; margin-top: .7rem; }
-    .map-canvas { height: 2492px; min-height: 0; border-radius: 1.35rem; box-shadow: 5px 6px 0 #553c27; }
+    .map-canvas { height: 1780px; min-height: 0; border-radius: 1.35rem; box-shadow: 5px 6px 0 #553c27; }
     .map-art-desktop { display: none; }
     .map-art-mobile { display: block; }
     .map-stops li { top: var(--my); left: var(--mx); width: 142px; transform: translate(-50%, -30px); }

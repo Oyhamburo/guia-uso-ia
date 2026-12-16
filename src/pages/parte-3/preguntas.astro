@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import DinoAvatar from "../../components/DinoAvatar.astro";
 import TechnicalQuiz from "../../components/TechnicalQuiz.astro";
 import { memoryQuestions, memoryTopics } from "../../data/part3";
 
@@ -7,7 +8,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const href = (path: string) => `${base}${path}`;
 ---
 
-<BaseLayout title="Preguntas sobre memoria · Expedición IA" description="Diez escenarios sobre sesiones, Engram y la memoria de Claude, ChatGPT y Gemini." current="parte-3" theme="technical">
+<BaseLayout title="Preguntas sobre memoria" description="Diez escenarios sobre sesiones, Engram y la memoria de Claude, ChatGPT y Gemini." current="parte-3" theme="technical">
   <main id="contenido" class="quiz-page">
     <nav class="quiz-nav" aria-label="Navegación del desafío de memoria">
       <a class="back" href={href("parte-3/nivel-3/")}>← Volver al nivel M3</a>
@@ -21,10 +22,25 @@ const href = (path: string) => `${base}${path}`;
       intro={`${memoryQuestions.length} escenarios. Sin ranking: cada respuesta abre una explicación.`}
       closing="Lo importante no es recordar todo: es saber qué guardar, dónde y cómo verificarlo antes de usarlo."
     />
-    <aside class="next-expedition">
-      <div><span>Siguiente expedición</span><h2>Parte 4 · Orquestador y minions</h2><p>Un agente coordina y reparte tareas chicas a subagentes: roles, delegación, trabajo en paralelo y verificación independiente.</p></div>
-      <a href={href("parte-4/nivel-1/")}>Empezar la Parte 4 →</a>
-    </aside>
+    <section class="logbook">
+      <span>Fin del mapa 1 · La bitácora de Engram</span>
+      <h2>Tres huellas que nos trajeron hasta acá</h2>
+      <div class="tracks">
+        <article><DinoAvatar name="vera" size="sm" /><h3>Preguntar</h3><p>Aprendimos a decir qué buscamos y a comprobar la respuesta.</p></article>
+        <article><DinoAvatar name="paco" size="sm" /><h3>Dar contexto</h3><p>Vimos qué lleva un agente en su mochila y qué herramientas puede usar.</p></article>
+        <article><DinoAvatar name="anky" size="sm" /><h3>Recordar</h3><p>Con Engram dejamos pistas para que la próxima sesión no empiece de cero.</p></article>
+      </div>
+    </section>
+    <section class="next-expedition">
+      <div><span>Diario de expedición · El hallazgo</span>
+        <h2>Hay otra isla detrás de la última página.</h2>
+        <p>Al cerrar la bitácora, Roco encontró un mapa doblado. En la costa había tres rastros distintos que llevaban al mismo campamento.</p>
+        <p><strong>¿Cómo hicieron para llegar juntos sin seguir las mismas huellas?</strong></p>
+        <a href={href("parte-4/")}>Navegar a la isla de los patrones →</a>
+        <a class="home" href={base}>← Volver al mapa de las bases</a>
+      </div>
+      <div class="boat" aria-hidden="true"><DinoAvatar name="roco" size="medium" /><svg viewBox="0 0 300 110"><path fill="#c76d37" stroke="#412c29" stroke-width="6" d="M10 10Q145 40 290 10L245 73H50Z"/><path fill="none" stroke="#ffcf75" stroke-width="7" d="M30 28Q150 55 270 28"/><path fill="none" stroke="#8ce3dd" stroke-linecap="round" stroke-width="8" d="M10 70q20-15 40 0t40 0t40 0t40 0t40 0t40 0t40 0M88 96h95"/></svg></div>
+    </section>
   </main>
 </BaseLayout>
 
@@ -33,11 +49,14 @@ const href = (path: string) => `${base}${path}`;
   .quiz-nav { width: min(940px, 100%); display: flex; justify-content: space-between; gap: 1rem; margin: 0 auto 1.4rem; }
   .quiz-nav a { color: #375249; font-weight: 850; }
   .quiz-nav a:focus-visible { outline: 3px solid #d99a1e; outline-offset: 4px; }
-  .next-expedition { width: min(940px, 100%); display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center; margin: 2rem auto 0; padding: 1.25rem; border: 1px solid rgba(105,65,165,.23); border-radius: 1.25rem; background: #f2edfb; }
-  .next-expedition span { color: #5c358f; font-size: .73rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
-  .next-expedition h2 { margin: .25rem 0; font-size: clamp(1.4rem, 3vw, 2rem); }
-  .next-expedition p { max-width: 60ch; margin: 0; color: #51605a; }
-  .next-expedition a { min-height: 2.8rem; display: inline-flex; align-items: center; padding: .7rem .9rem; border-radius: .85rem; background: #20302b; color: #fff; text-decoration: none; font-weight: 850; white-space: nowrap; }
-  .next-expedition a:focus-visible { outline: 3px solid #d99a1e; outline-offset: 4px; }
-  @media(max-width:680px){.quiz-nav{flex-direction:column}.next-expedition{grid-template-columns:1fr}}
+  section{max-width:940px;margin:2rem auto 0;border-radius:26px;padding:clamp(1.4rem,4vw,3rem)}
+  .logbook{background:#fff3ce;border:2px solid #624032;box-shadow:4px 6px #654533}
+  section span{font-size:.75rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#8b442e}
+  section h2{font-size:clamp(1.8rem,4.5vw,3.3rem);margin:.6rem 0 1.4rem}
+  .tracks{display:grid;gap:1.5rem;grid-template-columns:repeat(3,1fr)}article p{margin:.6rem 0 0} article :global(svg){max-height:115px}
+  .next-expedition{display:grid;align-items:center;grid-template-columns:1.6fr 1fr;gap:1rem;background:linear-gradient(125deg,#103444,#12605c);color:#fff9de}
+  .next-expedition span{color:#ffdb86}.boat svg{display:block;margin-top:-9%;position:relative}
+  .next-expedition a{display:inline-flex;align-items:center;min-height:44px;color:#152f32;background:#ffcc70;border-radius:14px;padding:.7rem 1rem;text-decoration:none;font-weight:850}
+  .next-expedition a.home{background:none;padding-left:0;color:white;font-size:.9rem;display:flex}
+  @media(max-width:680px){.quiz-nav{flex-direction:column}.next-expedition,.tracks{grid-template-columns:1fr}.boat{width:145px;margin:auto;grid-row:1}}
 </style>

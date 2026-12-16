@@ -305,7 +305,10 @@
   });
 
   updateToggles();
-  if (storage.get(STORAGE_KEY) === "true") {
+  if (location.hash === "#presentar") {
+    storage.set(EDGE_KEY, "first");
+    void enterPresentation({ requestFullscreen: false, focus: false });
+  } else if (storage.get(STORAGE_KEY) === "true") {
     void enterPresentation({ requestFullscreen: false, focus: false });
   }
 </script>

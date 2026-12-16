@@ -9,7 +9,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
       <p>Una guía viva, visual y sin promesas mágicas.</p>
     </div>
     <nav aria-label="Enlaces del pie">
-      <a href={`${base}#mapa`}>Volver al mapa ↑</a>
+      <a href={Astro.url.pathname.includes("/parte-4/") && !Astro.url.pathname.endsWith("/parte-4/") ? `${base}parte-4/` : base}>Volver al mapa ↑</a>
     </nav>
   </div>
 </footer>

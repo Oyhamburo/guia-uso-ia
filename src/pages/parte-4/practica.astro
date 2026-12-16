@@ -3,23 +3,26 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import ManadaGame from "../../components/ManadaGame.astro";
 import TechnicalQuiz from "../../components/TechnicalQuiz.astro";
 import DinoAvatar from "../../components/DinoAvatar.astro";
-import { packQuestions, packTopics } from "../../data/part4";
+import { packLevels, packQuestions, packTopics } from "../../data/part4";
+
+const lastLevel = packLevels[packLevels.length - 1];
+const map = `parte-4/#zona-${lastLevel.number}`;
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const href = (path: string) => `${base.replace(/\/?$/, "/")}${path}`;
 ---
 
-<BaseLayout title="Práctica final · Parte 4" description="Armá la manada: asigná tareas a roles y cerrá con escenarios de coordinación de agentes." current="parte-4" theme="technical">
+<BaseLayout title="Práctica final · Orquestador y minions" description="Armá la manada: asigná tareas a roles y cerrá con escenarios de coordinación de agentes." current="parte-4" theme="technical">
   <main id="contenido" class="quiz-page">
     <nav class="quiz-nav" aria-label="Navegación de la práctica final">
-      <a class="back" href={href("parte-4/nivel-3/")}>← Volver al nivel avanzado 3</a>
-      <a href={href("#mapa")}>Mapa de la expedición</a>
+      <a class="back" href={href(lastLevel.href)}>← A{lastLevel.number} · {lastLevel.title}</a>
+      <a href={href(map)}>Volver a la isla</a>
     </nav>
 
     <header class="practice-intro">
       <div class="intro-dino" aria-hidden="true"><DinoAvatar name="anky" mood="alert" size="medium" /></div>
       <div>
-        <span>Parte 4 · Práctica final</span>
+        <span>Campamento · Práctica final</span>
         <h1>Dos pruebas para la manada</h1>
         <p>Primero repartí tareas entre los roles. Después, escenarios para decidir qué delegar, a qué minion, en qué orden y con qué evidencia.</p>
       </div>
@@ -37,8 +40,8 @@ const href = (path: string) => `${base.replace(/\/?$/, "/")}${path}`;
     />
 
     <aside class="next-expedition">
-      <div><span>Expedición completa</span><h2>Recorriste las cuatro partes</h2><p>De la primera pregunta a un orquestador con su manada de minions. Lo que no cambia: una persona entiende, decide y responde por el resultado.</p></div>
-      <a href={href("#mapa")}>Volver al mapa →</a>
+      <div><span>Fin de la ruta</span><h2>¡Ruta de la manada completada!</h2><p>De la primera pregunta a un orquestador con su manada de minions. Lo que no cambia: una persona entiende, decide y responde por el resultado.</p></div>
+      <a href={href(map)}>Volver a la isla →</a>
     </aside>
   </main>
 </BaseLayout>

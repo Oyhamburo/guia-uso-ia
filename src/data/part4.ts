@@ -10,8 +10,11 @@ export type PackLevel = {
 export const packLevels: PackLevel[] = [
   { id: "manada", number: 1, title: "Orquestador y minions", tagline: "Un agente orquesta; los minions toman encargos chicos y vuelven con un resumen.", dino: "roco", href: "parte-4/nivel-1/" },
   { id: "ruta", number: 2, title: "Ruta de la manada", tagline: "Paralelo o en fila, siempre con evidencia.", dino: "vera", href: "parte-4/nivel-2/" },
-  { id: "limites", number: 3, title: "Cuando la manada se pierde", tagline: "Fallas, costos y cuándo no delegar.", dino: "bruna", href: "parte-4/nivel-3/" }
+  { id: "limites", number: 3, title: "Cuando la manada se pierde", tagline: "Fallas, costos y cuándo no delegar.", dino: "bruna", href: "parte-4/nivel-3/" },
+  { id: "modelo-esfuerzo", number: 4, title: "Modelo y esfuerzo por minion", tagline: "Ajustá cada minion al encargo, no al revés.", dino: "anky", href: "parte-4/nivel-4/" }
 ];
+
+export const packPracticeHref = "parte-4/practica/";
 
 export type PackQuestion = {
   prompt: string;
