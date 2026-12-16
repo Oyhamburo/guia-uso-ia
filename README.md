@@ -13,6 +13,7 @@ El botón **Presentar** del navbar transforma la ruta actual en diapositivas a p
 - **Parte 1 · Primeras huellas:** cuatro niveles para personas sin conocimientos técnicos y un campamento con cuatro juegos.
 - **Parte 2 · Territorio técnico:** agentes, contexto y trabajo confiable, con una evaluación final.
 - **Parte 3 · Memoria entre sesiones:** por qué los agentes olvidan, cómo usamos Engram y cómo recuerdan Claude, ChatGPT y Gemini, con preguntas finales.
+- **Parte 4 · Orquestador y minions:** un agente coordinador que reparte tareas chicas a subagentes de contexto limpio, cuándo ir en paralelo o en fila, qué evidencia pedir y cuándo no delegar, con el juego "Armá la manada" y preguntas de cierre.
 
 [IAventuras](https://oyhamburo.github.io/iaventuras/) sigue siendo un juego independiente y vive en su propio repositorio.
 

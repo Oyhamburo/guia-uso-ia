@@ -1,0 +1,66 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ManadaGame from "../../components/ManadaGame.astro";
+import TechnicalQuiz from "../../components/TechnicalQuiz.astro";
+import DinoAvatar from "../../components/DinoAvatar.astro";
+import { packQuestions, packTopics } from "../../data/part4";
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const href = (path: string) => `${base.replace(/\/?$/, "/")}${path}`;
+---
+
+<BaseLayout title="Práctica final · Parte 4 · Expedición IA" description="Armá la manada: asigná tareas a roles y cerrá con escenarios de coordinación de agentes." current="parte-4" theme="technical">
+  <main id="contenido" class="quiz-page">
+    <nav class="quiz-nav" aria-label="Navegación de la práctica final">
+      <a class="back" href={href("parte-4/nivel-3/")}>← Volver al nivel avanzado 3</a>
+      <a href={href("#mapa")}>Mapa de la expedición</a>
+    </nav>
+
+    <header class="practice-intro">
+      <div class="intro-dino" aria-hidden="true"><DinoAvatar name="anky" mood="alert" size="medium" /></div>
+      <div>
+        <span>Parte 4 · Práctica final</span>
+        <h1>Dos pruebas para la manada</h1>
+        <p>Primero repartí tareas entre los roles. Después, nueve escenarios para decidir qué delegar, en qué orden y con qué evidencia.</p>
+      </div>
+    </header>
+
+    <div class="practice-block"><ManadaGame /></div>
+
+    <TechnicalQuiz
+      questions={packQuestions}
+      topics={packTopics}
+      kicker="Bitácora de la manada"
+      title="¿Sabés coordinar la manada?"
+      intro="Nueve escenarios. Sin ranking: cada respuesta abre una explicación."
+      closing="Lo importante es saber qué delegar, a qué minion, en qué orden y con qué evidencia."
+    />
+
+    <aside class="next-expedition">
+      <div><span>Expedición completa</span><h2>Recorriste las cuatro partes</h2><p>De la primera pregunta a un orquestador con su manada de minions. Lo que no cambia: una persona entiende, decide y responde por el resultado.</p></div>
+      <a href={href("#mapa")}>Volver al mapa →</a>
+    </aside>
+  </main>
+</BaseLayout>
+
+<style>
+  .quiz-page { width: min(1100px, calc(100% - 2rem)); margin: 0 auto; padding: clamp(1.5rem, 5vw, 4rem) 0 5rem; }
+  .quiz-nav { width: min(940px, 100%); display: flex; justify-content: space-between; gap: 1rem; margin: 0 auto 1.4rem; }
+  .quiz-nav a { color: #375249; font-weight: 850; }
+  .quiz-nav a:focus-visible, .next-expedition a:focus-visible { outline: 3px solid #d99a1e; outline-offset: 4px; }
+  .practice-intro { width: min(940px, 100%); display: grid; grid-template-columns: 150px 1fr; gap: 1rem; align-items: center; margin: 0 auto 1.5rem; }
+  .intro-dino { width: 150px; }
+  .practice-intro span { color: #5c358f; font-size: .75rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+  .practice-intro h1 { margin: .35rem 0 .5rem; font-size: clamp(2rem, 5vw, 4rem); line-height: .95; }
+  .practice-intro p { max-width: 60ch; margin: 0; color: #51605a; }
+  .practice-block { width: min(940px, 100%); margin: 0 auto 3rem; }
+  .next-expedition { width: min(940px, 100%); display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center; margin: 2rem auto 0; padding: 1.25rem; border: 1px solid rgba(105,65,165,.23); border-radius: 1.25rem; background: #f2edfb; }
+  .next-expedition span { color: #5c358f; font-size: .73rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+  .next-expedition h2 { margin: .25rem 0; font-size: clamp(1.4rem, 3vw, 2rem); }
+  .next-expedition p { max-width: 60ch; margin: 0; color: #51605a; }
+  .next-expedition a { min-height: 2.8rem; display: inline-flex; align-items: center; padding: .7rem .9rem; border-radius: .85rem; background: #20302b; color: #fff; text-decoration: none; font-weight: 850; white-space: nowrap; }
+  :global(body.is-presenting) .practice-intro { grid-template-columns: 100px 1fr; }
+  :global(body.is-presenting) .intro-dino { width: 100px; }
+  :global(body.is-presenting) .practice-block { margin-bottom: 0; }
+  @media(max-width:680px){.quiz-nav{flex-direction:column}.next-expedition{grid-template-columns:1fr}.practice-intro{grid-template-columns:1fr}.intro-dino{width:110px}}
+</style>

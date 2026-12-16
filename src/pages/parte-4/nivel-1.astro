@@ -1,0 +1,118 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import LevelHero from "../../components/LevelHero.astro";
+import FieldNote from "../../components/FieldNote.astro";
+import DinoAvatar from "../../components/DinoAvatar.astro";
+import { packLevels } from "../../data/part4";
+import "../../styles/pack-level.css";
+
+const level = packLevels[0];
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const href = (path: string) => `${base.replace(/\/?$/, "/")}${path}`;
+
+const roles = [
+  { dino: "vera", name: "Explorer", does: "Mira sin tocar.", gives: "Mapa con archivo y línea" },
+  { dino: "roco", name: "Planner", does: "Ordena el camino.", gives: "Enfoque, dependencias, riesgos y criterios de aceptación" },
+  { dino: "paco", name: "Writer", does: "Hace el cambio.", gives: "Un diff con un responsable y un alcance explícito" },
+  { dino: "anky", name: "Verifier", does: "Lo pone a prueba.", gives: "Pruebas reproducibles e independientes" },
+  { dino: "bruna", name: "Reviewer", does: "Lo mira con ojos nuevos.", gives: "Hallazgos priorizados: riesgo, diseño, mantenibilidad" }
+] as const;
+---
+
+<BaseLayout title={`A1 · ${level.title}`} description="Coordinador, subagentes y cinco roles con salidas distintas." current="parte-4" theme="technical">
+  <main id="contenido" class="pack-level">
+    <LevelHero eyebrow="Parte 4 · Nivel avanzado 1" title={level.title} intro="Más agentes aumentan la capacidad, pero también el costo de coordinarlos. Primero, quién es quién." dino={level.dino} dinoLabel="Roco organiza la manada" guide={level.tagline} tone="technical">
+      <div slot="actions" class="hero-actions"><a href="#roles">Ver los cinco roles ↓</a><a href={href("#mapa")}>Mapa de la expedición</a></div>
+    </LevelHero>
+
+    <section class="visual-section" aria-labelledby="coord-title">
+      <header><span class="step">01 · Coordinador y subagente</span><h2 id="coord-title">Uno sostiene el objetivo. Los demás toman una parte.</h2></header>
+      <div class="pack-diagram" role="img" aria-label="Un coordinador en el centro reparte tres tareas acotadas a tres subagentes, y cada uno le devuelve un resultado">
+        <div class="coord"><DinoAvatar name="roco" mood="thinking" size="small" /><b>Coordinador</b><small>objetivo global · divide · sintetiza</small></div>
+        <div class="lines" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="subs">
+          <div><DinoAvatar name="vera" size="sm" /><b>Subagente</b><small>una responsabilidad acotada</small></div>
+          <div><DinoAvatar name="paco" size="sm" /><b>Subagente</b><small>una responsabilidad acotada</small></div>
+          <div><DinoAvatar name="anky" size="sm" /><b>Subagente</b><small>una responsabilidad acotada</small></div>
+        </div>
+      </div>
+      <div class="card-row">
+        <article><span>Coordinador</span><h3>No pierde el norte</h3><p>Conserva el objetivo global, divide el trabajo y junta los resultados.</p></article>
+        <article><span>Subagente</span><h3>No es un modelo especial</h3><p>Es el mismo tipo de agente con un encargo más chico y límites más claros.</p></article>
+        <article><span>Lo que no viaja solo</span><h3>Cada uno, su mochila</h3><p>El contexto, la memoria y los permisos <b>no se comparten automáticamente</b>.</p><small>Lo que no está en el pedido, el subagente no lo sabe.</small></article>
+      </div>
+    </section>
+
+    <section id="roles" class="visual-section" aria-labelledby="roles-title">
+      <header><span class="step">02 · Roles con salidas distintas</span><h2 id="roles-title">Cinco dinos, cinco entregas</h2><p>Un rol se reconoce por lo que devuelve, no por su nombre.</p></header>
+      <div class="card-row five role-cards">
+        {roles.map((role) => (
+          <article>
+            <span>{role.name}</span>
+            <div class="role-dino" aria-hidden="true"><DinoAvatar name={role.dino} size="sm" /></div>
+            <h3>{role.does}</h3>
+            <p>Entrega: <b>{role.gives}</b></p>
+          </article>
+        ))}
+      </div>
+      <p class="truth">El Explorer trabaja <b>en modo solo lectura</b>. Si un rol que sólo tenía que mirar empieza a editar, ya no es el mismo rol.</p>
+    </section>
+
+    <section class="visual-section" aria-labelledby="real-title">
+      <header><span class="step">03 · Ejemplo real</span><h2 id="real-title">Un subagente en Claude Code</h2><p>En Claude Code, un subagente es un archivo Markdown en <code>.claude/agents/</code>. El encabezado dice quién es y qué herramientas puede usar. El cuerpo, cómo trabajar.</p></header>
+      <div class="split">
+        <pre class="code-card" aria-label="Ejemplo de archivo .claude/agents/explorer.md"><code><span class="c"># .claude/agents/explorer.md</span>
+<span class="k">---</span>
+<span class="k">name:</span> explorer
+<span class="k">description:</span> Mapea el código en solo lectura
+  y devuelve archivo:línea como evidencia.
+<span class="k">tools:</span> Read, Grep, Glob
+<span class="k">---</span>
+Nunca edites archivos.
+Respondé con un mapa breve: qué encontraste,
+dónde (archivo:línea) y qué no pudiste confirmar.</code></pre>
+        <div class="card-row one-col">
+          <article><span class="icon" aria-hidden="true">🎒</span><h3>Su propio contexto</h3><p>Trabaja en una ventana de contexto separada: no llena la conversación principal.</p></article>
+          <article><span class="icon" aria-hidden="true">🔧</span><h3>Herramientas elegidas</h3><p>Sólo lee y busca. Sin herramientas de edición, no puede escribir aunque quiera.</p></article>
+          <article><span class="icon" aria-hidden="true">📬</span><h3>Devuelve un resultado</h3><p>Al terminar, le entrega su respuesta a la conversación principal.</p></article>
+        </div>
+      </div>
+      <FieldNote summary="¿Y otras herramientas?" variant="note">
+        <p>Otras herramientas como Codex también pueden repartir trabajo entre agentes. Los nombres, archivos y opciones cambian de un producto a otro: revisá la documentación de la que uses. La idea es la misma: un encargo acotado, herramientas limitadas y un resultado revisable.</p>
+      </FieldNote>
+    </section>
+
+    <section class="visual-section" aria-labelledby="handoff-title">
+      <header><span class="step">04 · El pedido</span><h2 id="handoff-title">Delegar es escribir un buen encargo</h2><p>Como el subagente no comparte tu mochila, el pedido tiene que llevar lo esencial.</p></header>
+      <div class="card-row four">
+        <article><span>1</span><h3>Objetivo</h3><p>Qué tiene que lograr, en una frase.</p></article>
+        <article><span>2</span><h3>Alcance</h3><p>Qué puede tocar y qué no.</p></article>
+        <article><span>3</span><h3>Dónde mirar</h3><p>Archivos, documentos o decisiones previas.</p></article>
+        <article><span>4</span><h3>Qué devuelve</h3><p>La evidencia que esperás: mapa, diff, comandos, resultados.</p></article>
+      </div>
+      <p class="truth warning"><b>Pedido vago, resultado vago.</b> “Mirá el login” no es lo mismo que “listá los archivos que usan el login, sin editar, con archivo:línea”.</p>
+    </section>
+
+    <section class="quick-check"><span class="step">Pregunta del nivel</span><h2>¿Podés decir en una línea qué entrega cada rol?</h2><p>Si dos roles devuelven lo mismo, sobra uno.</p></section>
+
+    <nav class="level-actions" aria-label="Navegación del recorrido avanzado"><a href={href("parte-2/preguntas/")}>← Preguntas de la Parte 2</a><a class="map-link" href={href("#mapa")}>Mapa</a><a class="next" href={href("parte-4/nivel-2/")}>Ruta de la manada →</a></nav>
+  </main>
+</BaseLayout>
+
+<style>
+  .pack-diagram { display: grid; justify-items: center; gap: .4rem; margin-bottom: 1rem; padding: 1.25rem; border: 1px solid rgba(105,65,165,.22); border-radius: 1.4rem; background: radial-gradient(circle at 50% 0%, #efe7fd, #fff 70%); }
+  .pack-diagram b, .pack-diagram small { display: block; text-align: center; }
+  .pack-diagram small { color: #51605a; font-size: .8rem; }
+  .coord { display: grid; justify-items: center; width: min(260px, 100%); padding: .8rem; border: 2px solid #5c358f; border-radius: 1.2rem; background: #fff; box-shadow: 4px 5px 0 #5c358f; }
+  .coord :global(svg), .subs :global(svg) { max-height: 90px; }
+  .lines { display: flex; justify-content: space-around; width: min(620px, 100%); height: 2.2rem; }
+  .lines i { width: 3px; background: repeating-linear-gradient(#6941a5 0 8px, transparent 8px 14px); animation: flow 1.4s linear infinite; }
+  .subs { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; width: min(720px, 100%); }
+  .subs > div { display: grid; justify-items: center; padding: .7rem; border: 1px dashed #6941a5; border-radius: 1rem; background: #fff; }
+  .role-cards article { display: grid; align-content: start; justify-items: start; }
+  .role-dino { width: 84px; }
+  .one-col { grid-template-columns: 1fr !important; }
+  @keyframes flow { to { background-position: 0 14px; } }
+  @media (prefers-reduced-motion: reduce) { .lines i { animation: none; } }
+  @media (max-width: 560px) { .subs { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,162 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import LevelHero from "../../components/LevelHero.astro";
+import FieldNote from "../../components/FieldNote.astro";
+import DinoAvatar from "../../components/DinoAvatar.astro";
+import { packLevels } from "../../data/part4";
+import "../../styles/pack-level.css";
+
+const level = packLevels[2];
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const href = (path: string) => `${base.replace(/\/?$/, "/")}${path}`;
+
+const failures = [
+  { icon: "🧩", name: "Contexto fragmentado", text: "Cada agente ve un pedazo y nadie ve el todo.", signal: "Dos respuestas se contradicen y nadie lo nota." },
+  { icon: "🔁", name: "Trabajo duplicado", text: "Dos agentes resuelven lo mismo sin saberlo.", signal: "Dos informes responden la misma pregunta." },
+  { icon: "💥", name: "Ediciones en conflicto", text: "Varios writers tocan los mismos archivos.", signal: "Los diffs se pisan al integrarlos." },
+  { icon: "🤷", name: "Autoridad difusa", text: "Nadie sabe quién decide.", signal: "“Pensé que lo aprobabas vos.”" }
+] as const;
+---
+
+<BaseLayout title={`A3 · ${level.title}`} description="Fallas típicas de la coordinación, costos, cuándo no delegar y quién cierra la decisión." current="parte-4" theme="technical">
+  <main id="contenido" class="pack-level">
+    <LevelHero eyebrow="Parte 4 · Nivel avanzado 3" title={level.title} intro="Más agentes no siempre es mejor. Estas son las señales de que la manada se está perdiendo." dino={level.dino} dinoLabel="Bruna vigila la manada" guide={level.tagline} tone="coral">
+      <div slot="actions" class="hero-actions"><a href="#no-delegar">¿Cuándo no delegar? ↓</a><a href={href("#mapa")}>Mapa de la expedición</a></div>
+    </LevelHero>
+
+    <section class="visual-section" aria-labelledby="fail-title">
+      <header><span class="step">01 · Fallas típicas</span><h2 id="fail-title">Cuatro formas de perderse</h2><p>Cada una deja una señal. Aprendé a verla temprano.</p></header>
+      <div class="card-row four">
+        {failures.map((item) => (
+          <article><span class="icon" aria-hidden="true">{item.icon}</span><h3>{item.name}</h3><p>{item.text}</p><small>Señal: {item.signal}</small></article>
+        ))}
+      </div>
+    </section>
+
+    <section class="visual-section" aria-labelledby="agree-title">
+      <header><span class="step">02 · Coincidir no es verificar</span><h2 id="agree-title">Tres “sí” no son una prueba</h2><p>Varios agentes pueden coincidir por compartir modelo, datos o supuestos.</p></header>
+      <div class="agree" role="img" aria-label="Comparación: tres agentes iguales dicen que está bien, frente a una prueba reproducible que cualquiera puede volver a correr">
+        <div class="votes">
+          <div class="clones">
+            {[1, 2, 3].map(() => (
+              <div><span class="tick">✓</span><DinoAvatar name="paco" size="sm" /></div>
+            ))}
+          </div>
+          <b>Tres agentes iguales</b>
+          <small>mismo modelo · mismos datos · mismos supuestos</small>
+          <small class="blind">= el mismo punto ciego, tres veces</small>
+        </div>
+        <span class="vs">vs</span>
+        <div class="test">
+          <pre><code>$ npm test
+✓ pasa</code></pre>
+          <b>Una prueba reproducible</b>
+          <small>Cualquiera la corre y ve lo mismo.</small>
+        </div>
+      </div>
+      <p class="truth">Un voto repetido no suma evidencia. <b>Una verificación independiente sí.</b></p>
+    </section>
+
+    <section class="visual-section" aria-labelledby="cost-title">
+      <header><span class="step">03 · Coordinar cuesta</span><h2 id="cost-title">La manada no es gratis</h2><p>Coordinar también cuesta tokens, latencia y atención humana.</p></header>
+      <div class="card-row">
+        <article><span class="icon" aria-hidden="true">🪙</span><h3>Tokens</h3><p>Cada agente lee y escribe su propio contexto.</p></article>
+        <article><span class="icon" aria-hidden="true">⏳</span><h3>Latencia</h3><p>Repartir, esperar y juntar resultados lleva tiempo.</p></article>
+        <article><span class="icon" aria-hidden="true">👀</span><h3>Atención humana</h3><p>Alguien tiene que leer todo lo que vuelve.</p></article>
+      </div>
+      <div class="hidden-summary" role="img" aria-label="Un resumen dice: listo, todo funciona. Debajo, lo que no dice: se salteó una prueba que fallaba">
+        <div class="front"><span class="tag">Resumen</span><p>“Listo, todo funciona ✓”</p></div>
+        <div class="behind"><span class="tag">Lo que no dice</span><p>🙈 Se salteó una prueba que fallaba.</p></div>
+      </div>
+      <p class="truth warning">Un resumen sin <b>citas, comandos o evidencia</b> puede ocultar lo importante.</p>
+    </section>
+
+    <section id="no-delegar" class="visual-section" aria-labelledby="nodelegate-title">
+      <header><span class="step">04 · Cuándo NO delegar</span><h2 id="nodelegate-title">A veces, lo mejor es hacerlo vos</h2></header>
+      <p class="truth danger">No delegar tareas <b>pequeñas</b>, <b>muy acopladas</b> o con un <b>objetivo todavía confuso</b>.</p>
+      <div class="decision" role="img" aria-label="Camino de decisión: si la tarea es chica y clara, hacela directo; si tiene partes independientes, en paralelo; si una parte depende de otra, en fila">
+        <span class="question">¿Cómo es la tarea?</span>
+        <div class="branches">
+          <div><span class="cond">Chica y clara</span><span class="down">↓</span><b class="out direct">Hacela directo</b></div>
+          <div><span class="cond">Partes independientes</span><span class="down">↓</span><b class="out">En paralelo</b></div>
+          <div><span class="cond">Una depende de otra</span><span class="down">↓</span><b class="out">En fila</b></div>
+        </div>
+      </div>
+      <FieldNote summary="¿Y si el objetivo todavía es confuso?" variant="warning">
+        <p>Primero aclaralo. Repartir una pregunta borrosa multiplica la confusión: cada agente la interpreta a su manera.</p>
+      </FieldNote>
+    </section>
+
+    <section class="visual-section" aria-labelledby="close-title">
+      <header><span class="step">05 · Alguien cierra</span><h2 id="close-title">Toda manada necesita quien cierre</h2><p>La delegación necesita una persona o agente responsable de cerrar la decisión.</p></header>
+      <div class="closer" role="img" aria-label="El mapa del explorer, las pruebas del verifier y un riesgo del reviewer llegan a un único responsable, que decide y cierra">
+        <div class="inputs">
+          <span>🗺️ Mapa del explorer</span>
+          <span>✅ Pruebas del verifier</span>
+          <span>⚠️ Un riesgo del reviewer</span>
+        </div>
+        <span class="into">→</span>
+        <div class="owner"><DinoAvatar name="bruna" mood="thinking" size="sm" /><b>Responsable</b><small>decide, acepta el riesgo y cierra</small></div>
+      </div>
+      <p class="truth">Si nadie cierra, la manada sigue dando vueltas.</p>
+    </section>
+
+    <section class="quick-check"><span class="step">Pregunta del nivel</span><h2>Antes de armar la manada: ¿quién cierra la decisión?</h2><p>Si no hay un nombre, todavía no hay manada: hay ruido.</p></section>
+
+    <nav class="level-actions" aria-label="Navegación del recorrido avanzado"><a href={href("parte-4/nivel-2/")}>← Ruta de la manada</a><a class="map-link" href={href("#mapa")}>Mapa</a><a class="next" href={href("parte-4/practica/")}>Práctica final →</a></nav>
+  </main>
+</BaseLayout>
+
+<style>
+  .agree { display: grid; grid-template-columns: 1.3fr auto 1fr; align-items: center; gap: .75rem; padding: 1.2rem; border: 1px solid rgba(32,48,43,.14); border-radius: 1.4rem; background: #fff; }
+  .agree b, .agree small { display: block; text-align: center; }
+  .agree small { color: #51605a; font-size: .85rem; }
+  .agree .blind { margin-top: .3rem; color: #9b3f30; font-weight: 800; }
+  .clones { display: grid; grid-template-columns: repeat(3, 1fr); gap: .3rem; margin-bottom: .4rem; }
+  .clones > div { display: grid; justify-items: center; }
+  .clones :global(svg) { max-height: 62px; }
+  .tick { display: grid; width: 1.8rem; height: 1.8rem; place-items: center; border-radius: 50%; background: #e7f4ec; color: #1e5b42; font-weight: 900; animation: nod 1.6s ease-in-out infinite; }
+  .clones > div:nth-child(2) .tick { animation-delay: .2s; }
+  .clones > div:nth-child(3) .tick { animation-delay: .4s; }
+  .test pre { margin: 0 0 .5rem; padding: .9rem 1rem; border-radius: .9rem; background: #172c3a; color: #9fd9c5; font-size: .95rem; }
+  .test code { color: inherit; }
+  .vs { color: #6941a5; font-weight: 900; text-align: center; }
+
+  .hidden-summary { display: grid; grid-template-columns: 1fr 1fr; margin-top: 1rem; border-radius: 1.2rem; overflow: hidden; border: 1px solid rgba(32,48,43,.14); }
+  .hidden-summary > div { padding: 1rem 1.15rem; }
+  .hidden-summary p { margin: .3rem 0 0; font-weight: 800; }
+  .hidden-summary .tag { font-size: .72rem; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+  .front { background: #eef1f0; color: #20302b; }
+  .front .tag { color: #1e5b42; }
+  .behind { background: repeating-linear-gradient(135deg, #fff0ec 0 12px, #ffe6df 12px 24px); color: #7d2e22; }
+  .behind .tag { color: #9b3f30; }
+
+  .decision { display: grid; justify-items: center; gap: .6rem; margin-top: 1rem; padding: 1.2rem; border: 1px solid rgba(32,48,43,.14); border-radius: 1.4rem; background: #fff; }
+  .question { padding: .6rem 1rem; border: 2px solid #5c358f; border-radius: 999px; background: #f5f1ff; font-weight: 900; }
+  .branches { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; width: 100%; }
+  .branches > div { display: grid; justify-items: center; gap: .3rem; padding-top: .6rem; border-top: 3px solid #d7cbee; }
+  .cond { font-weight: 800; color: #51605a; text-align: center; }
+  .down { color: #6941a5; font-weight: 900; }
+  .out { padding: .5rem .8rem; border-radius: .8rem; background: #f1ecfb; color: #5c358f; text-align: center; }
+  .out.direct { background: #e7f4ec; color: #1e5b42; box-shadow: 3px 4px 0 #3e8966; }
+  .decision + :global(.field-note) { margin-top: 1rem; }
+
+  .closer { display: grid; grid-template-columns: 1.2fr auto 1fr; align-items: center; gap: .75rem; padding: 1.2rem; border: 1px solid rgba(32,48,43,.14); border-radius: 1.4rem; background: radial-gradient(circle at 85% 50%, #efe7fd, #fff 65%); }
+  .inputs { display: grid; gap: .45rem; }
+  .inputs span { padding: .55rem .8rem; border: 1px dashed #6941a5; border-radius: .8rem; background: #fff; font-weight: 800; }
+  .into { color: #6941a5; font-size: 1.8rem; font-weight: 900; }
+  .owner { display: grid; justify-items: center; padding: .9rem; border: 2px solid #5c358f; border-radius: 1.2rem; background: #fff; box-shadow: 4px 5px 0 #5c358f; text-align: center; }
+  .owner :global(svg) { max-height: 80px; }
+  .owner small { color: #51605a; }
+
+  @keyframes nod { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+  @media (prefers-reduced-motion: reduce) { .tick { animation: none; } }
+  @media (max-width: 900px) {
+    .agree, .closer { grid-template-columns: 1fr; }
+    .into { transform: rotate(90deg); justify-self: center; }
+  }
+  @media (max-width: 560px) {
+    .branches, .hidden-summary { grid-template-columns: 1fr; }
+    .clones :global(svg) { max-height: 48px; }
+  }
+</style>

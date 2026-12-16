@@ -7,7 +7,7 @@ import PresentationMode from "../components/PresentationMode.astro";
 interface Props {
   title: string;
   description?: string;
-  current?: "home" | "parte-1" | "juegos" | "parte-2" | "parte-3";
+  current?: "home" | "parte-1" | "juegos" | "parte-2" | "parte-3" | "parte-4";
   theme?: "field" | "technical";
   hideChrome?: boolean;
   presentation?: boolean;
@@ -28,7 +28,8 @@ const current = currentProp ?? (
   Astro.url.pathname.includes("/parte-1/juegos") ? "juegos" :
   Astro.url.pathname.includes("/parte-1") ? "parte-1" :
   Astro.url.pathname.includes("/parte-2") ? "parte-2" :
-  Astro.url.pathname.includes("/parte-3") ? "parte-3" : "home"
+  Astro.url.pathname.includes("/parte-3") ? "parte-3" :
+  Astro.url.pathname.includes("/parte-4") ? "parte-4" : "home"
 );
 ---
 

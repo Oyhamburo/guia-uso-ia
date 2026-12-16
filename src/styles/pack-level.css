@@ -1,0 +1,66 @@
+/* Shared layout for the Part 3 level pages (scoped under .pack-level). */
+.pack-level { width: min(1100px, calc(100% - 2rem)); margin: 0 auto; padding-bottom: 5rem; }
+.pack-level .hero-actions { display: flex; flex-wrap: wrap; gap: .65rem; }
+.pack-level .hero-actions a { min-height: 2.75rem; display: inline-flex; align-items: center; padding: .65rem .9rem; border-radius: .8rem; background: #fff; color: #20302b; text-decoration: none; font-weight: 850; }
+.pack-level .visual-section { padding: clamp(3rem, 8vw, 6.5rem) 0 0; scroll-margin-top: 6rem; }
+.pack-level .visual-section > header { max-width: 820px; margin-bottom: 1.25rem; }
+.pack-level .step { display: block; color: #5c358f; font-size: .75rem; font-weight: 900; letter-spacing: .11em; text-transform: uppercase; }
+.pack-level h2 { margin: .35rem 0 .6rem; font-size: clamp(2rem, 5vw, 4rem); line-height: 1; letter-spacing: -.035em; }
+.pack-level header p, .pack-level article p { color: #51605a; }
+.pack-level h3 { margin: .45rem 0 .25rem; }
+.pack-level code { color: #5c358f; font-weight: 800; }
+
+/* Cards */
+.pack-level .card-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; }
+.pack-level .card-row.four { grid-template-columns: repeat(4, 1fr); }
+.pack-level .card-row.five { grid-template-columns: repeat(5, 1fr); }
+.pack-level .card-row article { position: relative; padding: 1.1rem; border: 1px solid rgba(32,48,43,.14); border-radius: 1.1rem; background: #fff; }
+.pack-level .card-row article > span:first-child { color: #5c358f; font-size: .72rem; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+.pack-level .card-row article p { margin: 0; }
+.pack-level .card-row small { display: block; margin-top: .7rem; color: #9b3f30; font-weight: 750; }
+.pack-level .icon { display: grid; width: 3rem; height: 3rem; place-items: center; margin-bottom: .4rem; border-radius: .9rem; background: #f1ecfb; font-size: 1.6rem; }
+
+/* Callouts */
+.pack-level .truth { margin: 1rem 0 0; padding: 1rem 1.15rem; border-left: 4px solid #6941a5; border-radius: 0 1rem 1rem 0; background: #f5f1ff; color: #4f5d58; }
+.pack-level .truth.warning { border-color: #d99a1e; background: #fff7e5; }
+.pack-level .truth.danger { border-color: #c9573f; background: #fff0ec; }
+
+/* Flow track: step → step → step */
+.pack-level .flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; gap: .55rem; align-items: stretch; margin: 0; padding: 0; list-style: none; }
+.pack-level .flow li { padding: 1rem; border: 1px solid rgba(32,48,43,.14); border-radius: 1rem; background: #fff; }
+.pack-level .flow li.arrow { display: grid; place-items: center; padding: 0; border: 0; background: none; color: #6941a5; font-size: 1.4rem; font-weight: 900; }
+.pack-level .flow b { display: block; }
+.pack-level .flow small { display: block; margin-top: .3rem; color: #51605a; }
+.pack-level .flow .artifact { display: inline-block; margin-top: .6rem; padding: .25rem .5rem; border-radius: .5rem; background: #f1ecfb; color: #5c358f; font-size: .78rem; font-weight: 850; }
+
+/* Code sample */
+.pack-level .code-card { margin: 0; padding: 1.1rem 1.2rem; border-radius: 1.1rem; background: #172c3a; color: #e8f0f2; font-size: .9rem; line-height: 1.55; overflow-x: auto; }
+.pack-level .code-card code { color: inherit; font-weight: 600; }
+.pack-level .code-card .c { color: #9fd9c5; }
+.pack-level .code-card .k { color: #f5c45f; }
+.pack-level .split { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1rem; align-items: start; }
+
+/* Closing */
+.pack-level .quick-check { margin: clamp(3rem, 8vw, 6rem) 0 2rem; padding: clamp(1.3rem, 4vw, 2.4rem); border-radius: 1.5rem; background: #172c3a; color: #fff; }
+.pack-level .quick-check .step { color: #c9b3f2; }
+.pack-level .quick-check h2 { max-width: 25ch; }
+.pack-level .quick-check p { color: #dce6e8; font-size: 1.05rem; }
+.pack-level .level-actions { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1.5rem; }
+.pack-level .level-actions a { color: #375249; font-weight: 850; }
+.pack-level .level-actions .map-link { margin-inline: auto; }
+.pack-level .level-actions .next { color: #5c358f; }
+.pack-level a:focus-visible { outline: 3px solid #d99a1e; outline-offset: 4px; }
+
+body.is-presenting .pack-level .visual-section { padding-top: 1rem; }
+body.is-presenting .pack-level h2 { font-size: clamp(1.8rem, 3.6vw, 3rem); }
+
+@media (max-width: 900px) {
+  .pack-level .card-row, .pack-level .card-row.four, .pack-level .card-row.five { grid-template-columns: 1fr 1fr; }
+  .pack-level .flow { grid-template-columns: 1fr; }
+  .pack-level .flow li.arrow { transform: rotate(90deg); }
+  .pack-level .split { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .pack-level .card-row, .pack-level .card-row.four, .pack-level .card-row.five { grid-template-columns: 1fr; }
+  .pack-level .level-actions { flex-direction: column; }
+}
