@@ -21,7 +21,7 @@ const href = (path: string) => `${base.replace(/\/?$/, "/")}${path}`;
       <div>
         <span>Parte 4 · Práctica final</span>
         <h1>Dos pruebas para la manada</h1>
-        <p>Primero repartí tareas entre los roles. Después, nueve escenarios para decidir qué delegar, en qué orden y con qué evidencia.</p>
+        <p>Primero repartí tareas entre los roles. Después, escenarios para decidir qué delegar, a qué minion, en qué orden y con qué evidencia.</p>
       </div>
     </header>
 
@@ -31,8 +31,8 @@ const href = (path: string) => `${base.replace(/\/?$/, "/")}${path}`;
       questions={packQuestions}
       topics={packTopics}
       kicker="Bitácora de la manada"
-      title="¿Sabés coordinar la manada?"
-      intro="Nueve escenarios. Sin ranking: cada respuesta abre una explicación."
+      title="¿Sabés orquestar la manada?"
+      intro={`${packQuestions.length} escenarios. Sin ranking: cada respuesta abre una explicación.`}
       closing="Lo importante es saber qué delegar, a qué minion, en qué orden y con qué evidencia."
     />
 

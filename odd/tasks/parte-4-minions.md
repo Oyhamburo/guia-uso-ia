@@ -16,7 +16,7 @@ Branch: `feat/parte-4-minions` (from `main` 8550519). Spanish (Rioplatense) cont
 | ID | Specs | Route | Status | Commit |
 | --- | --- | --- | --- | --- |
 | T1 | S2, S3 | inline: restore La manada files under `parte-4/`, `src/data/part4.ts`, wiring (map, header, layout, Part 3 aside, README), quiz API | done (build: astro check 55 files 0/0, 23 pages) | see git log |
-| T2 | S1, S4, S5 | inline: reorient levels 1-3, practice, game copy and quiz to the minion pattern | pending | |
+| T2 | S1, S4, S5 | inline: reorient levels 1-3, practice, game copy and quiz to the minion pattern | done (build 0/0, 23 pages; quiz 12 questions) | see git log |
 | T3 | S5 | inline: build + visual check, evidence in Log | pending | |
 
 ## Log

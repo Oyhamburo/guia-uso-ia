@@ -8,7 +8,7 @@ export type PackLevel = {
 };
 
 export const packLevels: PackLevel[] = [
-  { id: "manada", number: 1, title: "La manada", tagline: "Un coordinador, varios roles y salidas distintas.", dino: "roco", href: "parte-4/nivel-1/" },
+  { id: "manada", number: 1, title: "Orquestador y minions", tagline: "Un agente orquesta; los minions toman encargos chicos y vuelven con un resumen.", dino: "roco", href: "parte-4/nivel-1/" },
   { id: "ruta", number: 2, title: "Ruta de la manada", tagline: "Paralelo o en fila, siempre con evidencia.", dino: "vera", href: "parte-4/nivel-2/" },
   { id: "limites", number: 3, title: "Cuando la manada se pierde", tagline: "Fallas, costos y cuándo no delegar.", dino: "bruna", href: "parte-4/nivel-3/" }
 ];
@@ -22,7 +22,7 @@ export type PackQuestion = {
 };
 
 export const packTopics: Record<PackQuestion["topic"], string> = {
-  roles: "Roles de la manada",
+  roles: "Tipos de minion",
   delegacion: "Qué delegar",
   coordinacion: "Paralelo o en fila",
   evidencia: "Evidencia y decisión"
@@ -38,17 +38,17 @@ export const packQuestions: PackQuestion[] = [
   },
   {
     topic: "delegacion",
-    prompt: "Le pasás una tarea a un subagente. ¿Qué sabe de la conversación que tuviste con el coordinador?",
-    options: ["Todo: comparten la memoria", "Sólo lo que le escribas en el pedido", "Lo que el modelo recuerde de otras sesiones", "Lo mismo que el coordinador, pero resumido"],
+    prompt: "Le pasás una tarea a un minion. ¿Qué sabe de la conversación que tuviste con el orquestador?",
+    options: ["Todo: comparten la memoria", "Sólo lo que le escribas en el pedido", "Lo que el modelo recuerde de otras sesiones", "Lo mismo que el orquestador, pero resumido"],
     answer: 1,
-    explanation: "Un subagente arranca con su propio contexto. El contexto, la memoria y los permisos no se comparten solos: hay que pasar el objetivo, los límites y dónde mirar."
+    explanation: "Un minion arranca con su propio contexto. El contexto, la memoria y los permisos no se comparten solos: hay que pasar el objetivo, los límites y dónde mirar."
   },
   {
     topic: "coordinacion",
     prompt: "Querés comparar tres librerías de gráficos. Cada análisis no depende de los otros. ¿Cómo lo organizás?",
     options: ["En paralelo, un explorer por librería", "En fila, una después de otra", "Un solo writer que instale las tres", "No se puede delegar"],
     answer: 0,
-    explanation: "La investigación independiente se paraleliza bien. Al final, el coordinador junta los tres mapas y compara."
+    explanation: "La investigación independiente se paraleliza bien. Al final, el orquestador junta los tres mapas y compara."
   },
   {
     topic: "coordinacion",
@@ -66,7 +66,7 @@ export const packQuestions: PackQuestion[] = [
   },
   {
     topic: "evidencia",
-    prompt: "Un subagente responde: “Listo, todo funciona”. ¿Qué te falta?",
+    prompt: "Un minion responde: “Listo, todo funciona”. ¿Qué te falta?",
     options: ["Nada, ya avisó", "Evidencia: diff, comandos que corrió y resultados de las pruebas", "Que lo diga dos veces", "Un resumen más largo"],
     answer: 1,
     explanation: "Un resumen sin citas, comandos ni pruebas puede ocultar lo importante. La coordinación se apoya en artefactos que otra persona pueda revisar."
@@ -91,5 +91,26 @@ export const packQuestions: PackQuestion[] = [
     options: ["El agente que habló último", "El modelo más grande", "Una persona responsable, con la evidencia a la vista", "Se vota entre agentes"],
     answer: 2,
     explanation: "La delegación necesita a alguien que cierre la decisión. Una persona conserva la decisión final y acepta el riesgo."
+  },
+  {
+    topic: "delegacion",
+    prompt: "Para entender un bug hay que leer unos cien archivos. ¿Por qué conviene que los lea un minion y no el orquestador?",
+    options: ["Porque el minion es un modelo más inteligente", "Para que el orquestador reciba sólo el mapa y su mochila de contexto no se llene", "Porque el orquestador no puede leer archivos", "Para que nadie tenga que revisar el resultado"],
+    answer: 1,
+    explanation: "El minion gasta su propio contexto leyendo y devuelve un resumen con archivo:línea. El orquestador queda liviano para seguir la conversación y decidir."
+  },
+  {
+    topic: "evidencia",
+    prompt: "Un minion encontró un dato clave pero no lo puso en su resumen. Terminó su encargo. ¿Qué pasa con ese dato?",
+    options: ["El orquestador lo ve igual, comparten contexto", "Se pierde con la mochila del minion", "Queda guardado en Engram automáticamente", "El próximo minion lo hereda"],
+    answer: 1,
+    explanation: "Cuando el minion termina, su contexto se descarta. Sólo sobrevive lo que devolvió o lo que escribió en un archivo o una memoria. Por eso el encargo dice qué tiene que volver."
+  },
+  {
+    topic: "delegacion",
+    prompt: "Vas a lanzar tres minions writers con partes distintas del mismo pedido. ¿Cómo les pasás el pedido?",
+    options: ["Cada uno recibe un resumen distinto escrito por el orquestador", "Un documento con el pedido escrito una vez, y cada encargo apunta a su tarea", "Les copiás el chat entero", "No hace falta: se lo imaginan"],
+    answer: 1,
+    explanation: "El encargo por referencia evita el teléfono descompuesto: todos leen la misma fuente con las palabras exactas de la persona, y cada uno sabe qué tarea y qué especificaciones le tocan."
   }
 ];

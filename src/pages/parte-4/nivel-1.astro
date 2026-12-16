@@ -19,32 +19,48 @@ const roles = [
 ] as const;
 ---
 
-<BaseLayout title={`A1 · ${level.title}`} description="Coordinador, subagentes y cinco roles con salidas distintas." current="parte-4" theme="technical">
+<BaseLayout title={`A1 · ${level.title}`} description="El patrón orquestador + minions: un agente coordina y reparte tareas chicas a subagentes con contexto limpio y cinco roles con salidas distintas." current="parte-4" theme="technical">
   <main id="contenido" class="pack-level">
-    <LevelHero eyebrow="Parte 4 · Nivel avanzado 1" title={level.title} intro="Más agentes aumentan la capacidad, pero también el costo de coordinarlos. Primero, quién es quién." dino={level.dino} dinoLabel="Roco organiza la manada" guide={level.tagline} tone="technical">
+    <LevelHero eyebrow="Parte 4 · Nivel avanzado 1" title={level.title} intro="Un agente sostiene la conversación con vos y reparte encargos chicos a otros agentes que trabajan aparte y vuelven con un resumen. Así funciona el patrón orquestador + minions." dino={level.dino} dinoLabel="Roco orquesta la manada" guide={level.tagline} tone="technical">
       <div slot="actions" class="hero-actions"><a href="#roles">Ver los cinco roles ↓</a><a href={href("#mapa")}>Mapa de la expedición</a></div>
     </LevelHero>
 
     <section class="visual-section" aria-labelledby="coord-title">
-      <header><span class="step">01 · Coordinador y subagente</span><h2 id="coord-title">Uno sostiene el objetivo. Los demás toman una parte.</h2></header>
-      <div class="pack-diagram" role="img" aria-label="Un coordinador en el centro reparte tres tareas acotadas a tres subagentes, y cada uno le devuelve un resultado">
-        <div class="coord"><DinoAvatar name="roco" mood="thinking" size="small" /><b>Coordinador</b><small>objetivo global · divide · sintetiza</small></div>
+      <header><span class="step">01 · Orquestador y minions</span><h2 id="coord-title">Uno sostiene el objetivo. Los minions toman una parte.</h2></header>
+      <div class="pack-diagram" role="img" aria-label="Un orquestador en el centro reparte tres encargos acotados a tres minions, y cada uno le devuelve un resumen">
+        <div class="coord"><DinoAvatar name="roco" mood="thinking" size="small" /><b>Orquestador</b><small>habla con vos · divide · integra</small></div>
         <div class="lines" aria-hidden="true"><i></i><i></i><i></i></div>
         <div class="subs">
-          <div><DinoAvatar name="vera" size="sm" /><b>Subagente</b><small>una responsabilidad acotada</small></div>
-          <div><DinoAvatar name="paco" size="sm" /><b>Subagente</b><small>una responsabilidad acotada</small></div>
-          <div><DinoAvatar name="anky" size="sm" /><b>Subagente</b><small>una responsabilidad acotada</small></div>
+          <div><DinoAvatar name="vera" size="sm" /><b>Minion</b><small>un encargo · vuelve con un resumen</small></div>
+          <div><DinoAvatar name="paco" size="sm" /><b>Minion</b><small>un encargo · vuelve con un resumen</small></div>
+          <div><DinoAvatar name="anky" size="sm" /><b>Minion</b><small>un encargo · vuelve con un resumen</small></div>
         </div>
       </div>
       <div class="card-row">
-        <article><span>Coordinador</span><h3>No pierde el norte</h3><p>Conserva el objetivo global, divide el trabajo y junta los resultados.</p></article>
-        <article><span>Subagente</span><h3>No es un modelo especial</h3><p>Es el mismo tipo de agente con un encargo más chico y límites más claros.</p></article>
-        <article><span>Lo que no viaja solo</span><h3>Cada uno, su mochila</h3><p>El contexto, la memoria y los permisos <b>no se comparten automáticamente</b>.</p><small>Lo que no está en el pedido, el subagente no lo sabe.</small></article>
+        <article><span>Orquestador</span><h3>No pierde el norte</h3><p>Conserva el objetivo y la conversación con vos, divide el trabajo y junta los resultados.</p></article>
+        <article><span>Minion</span><h3>No es un modelo especial</h3><p>Es un subagente: el mismo tipo de agente, con un encargo más chico y límites más claros.</p></article>
+        <article><span>Lo que no viaja solo</span><h3>Cada uno, su mochila</h3><p>El contexto, la memoria y los permisos <b>no se comparten automáticamente</b>.</p><small>Lo que no está en el encargo, el minion no lo sabe.</small></article>
+      </div>
+    </section>
+
+    <section class="visual-section" aria-labelledby="minion-title">
+      <header><span class="step">02 · La vida de un minion</span><h2 id="minion-title">Entra, hace una cosa y vuelve con lo justo</h2><p>Un minion vive lo que dura su encargo. Eso es lo que lo hace útil.</p></header>
+      <ol class="minion-life">
+        <li><span aria-hidden="true">📨</span><b>Recibe un encargo</b><small>objetivo, alcance y dónde mirar</small></li>
+        <li><span aria-hidden="true">🎒</span><b>Arranca con la mochila vacía</b><small>contexto limpio, sólo lo que le pasaste</small></li>
+        <li><span aria-hidden="true">🔧</span><b>Trabaja con pocas herramientas</b><small>las justas para su rol</small></li>
+        <li><span aria-hidden="true">📬</span><b>Devuelve un resumen</b><small>con evidencia, no todo lo que leyó</small></li>
+        <li><span aria-hidden="true">💨</span><b>Desaparece</b><small>su mochila se descarta</small></li>
+      </ol>
+      <div class="card-row">
+        <article><span>Por qué sirve</span><h3>El orquestador queda liviano</h3><p>Leer cien archivos llena la mochila de quien los lee. Si los lee un minion, al orquestador sólo le llega el mapa. Es la mochila de contexto de la Parte 2, cuidada a propósito.</p></article>
+        <article><span>Por qué sirve</span><h3>Mirada sin prejuicios</h3><p>Un minion que no vio la discusión previa revisa el resultado con ojos nuevos. Para verificar, eso es una ventaja.</p></article>
+        <article><span>Lo que cuesta</span><h3>Todo se le explica</h3><p>Lo que el minion descubre y no está en su resumen se pierde con él. Lo que tiene que durar va a un archivo o a la memoria, como vimos con Engram.</p></article>
       </div>
     </section>
 
     <section id="roles" class="visual-section" aria-labelledby="roles-title">
-      <header><span class="step">02 · Roles con salidas distintas</span><h2 id="roles-title">Cinco dinos, cinco entregas</h2><p>Un rol se reconoce por lo que devuelve, no por su nombre.</p></header>
+      <header><span class="step">03 · Tipos de minion</span><h2 id="roles-title">Cinco dinos, cinco entregas</h2><p>Un minion se reconoce por lo que devuelve, no por su nombre.</p></header>
       <div class="card-row five role-cards">
         {roles.map((role) => (
           <article>
@@ -59,7 +75,7 @@ const roles = [
     </section>
 
     <section class="visual-section" aria-labelledby="real-title">
-      <header><span class="step">03 · Ejemplo real</span><h2 id="real-title">Un subagente en Claude Code</h2><p>En Claude Code, un subagente es un archivo Markdown en <code>.claude/agents/</code>. El encabezado dice quién es y qué herramientas puede usar. El cuerpo, cómo trabajar.</p></header>
+      <header><span class="step">04 · Ejemplo real</span><h2 id="real-title">Un minion en Claude Code</h2><p>En Claude Code, un subagente es un archivo Markdown en <code>.claude/agents/</code>. El encabezado dice quién es, qué herramientas puede usar y, si querés, qué modelo. El cuerpo, cómo trabajar.</p></header>
       <div class="split">
         <pre class="code-card" aria-label="Ejemplo de archivo .claude/agents/explorer.md"><code><span class="c"># .claude/agents/explorer.md</span>
 <span class="k">---</span>
@@ -67,6 +83,7 @@ const roles = [
 <span class="k">description:</span> Mapea el código en solo lectura
   y devuelve archivo:línea como evidencia.
 <span class="k">tools:</span> Read, Grep, Glob
+<span class="k">model:</span> haiku
 <span class="k">---</span>
 Nunca edites archivos.
 Respondé con un mapa breve: qué encontraste,
@@ -75,6 +92,7 @@ dónde (archivo:línea) y qué no pudiste confirmar.</code></pre>
           <article><span class="icon" aria-hidden="true">🎒</span><h3>Su propio contexto</h3><p>Trabaja en una ventana de contexto separada: no llena la conversación principal.</p></article>
           <article><span class="icon" aria-hidden="true">🔧</span><h3>Herramientas elegidas</h3><p>Sólo lee y busca. Sin herramientas de edición, no puede escribir aunque quiera.</p></article>
           <article><span class="icon" aria-hidden="true">📬</span><h3>Devuelve un resultado</h3><p>Al terminar, le entrega su respuesta a la conversación principal.</p></article>
+          <article><span class="icon" aria-hidden="true">🦎</span><h3>Un modelo a medida</h3><p>Para buscar y leer alcanza un modelo más chico y barato; el orquestador puede usar uno más capaz. Si no lo indicás, usa el de la conversación.</p></article>
         </div>
       </div>
       <FieldNote summary="¿Y otras herramientas?" variant="note">
@@ -83,19 +101,19 @@ dónde (archivo:línea) y qué no pudiste confirmar.</code></pre>
     </section>
 
     <section class="visual-section" aria-labelledby="handoff-title">
-      <header><span class="step">04 · El pedido</span><h2 id="handoff-title">Delegar es escribir un buen encargo</h2><p>Como el subagente no comparte tu mochila, el pedido tiene que llevar lo esencial.</p></header>
+      <header><span class="step">05 · El encargo</span><h2 id="handoff-title">Delegar es escribir un buen encargo</h2><p>Como el minion no comparte la mochila del orquestador, el encargo tiene que llevar lo esencial.</p></header>
       <div class="card-row four">
         <article><span>1</span><h3>Objetivo</h3><p>Qué tiene que lograr, en una frase.</p></article>
         <article><span>2</span><h3>Alcance</h3><p>Qué puede tocar y qué no.</p></article>
         <article><span>3</span><h3>Dónde mirar</h3><p>Archivos, documentos o decisiones previas.</p></article>
         <article><span>4</span><h3>Qué devuelve</h3><p>La evidencia que esperás: mapa, diff, comandos, resultados.</p></article>
       </div>
-      <p class="truth warning"><b>Pedido vago, resultado vago.</b> “Mirá el login” no es lo mismo que “listá los archivos que usan el login, sin editar, con archivo:línea”.</p>
+      <p class="truth warning"><b>Encargo vago, resultado vago.</b> “Mirá el login” no es lo mismo que “listá los archivos que usan el login, sin editar, con archivo:línea”.</p>
     </section>
 
-    <section class="quick-check"><span class="step">Pregunta del nivel</span><h2>¿Podés decir en una línea qué entrega cada rol?</h2><p>Si dos roles devuelven lo mismo, sobra uno.</p></section>
+    <section class="quick-check"><span class="step">Pregunta del nivel</span><h2>¿Podés decir en una línea qué entrega cada minion?</h2><p>Si dos minions devuelven lo mismo, sobra uno.</p></section>
 
-    <nav class="level-actions" aria-label="Navegación del recorrido avanzado"><a href={href("parte-2/preguntas/")}>← Preguntas de la Parte 2</a><a class="map-link" href={href("#mapa")}>Mapa</a><a class="next" href={href("parte-4/nivel-2/")}>Ruta de la manada →</a></nav>
+    <nav class="level-actions" aria-label="Navegación del recorrido avanzado"><a href={href("parte-3/preguntas/")}>← Preguntas de la Parte 3</a><a class="map-link" href={href("#mapa")}>Mapa</a><a class="next" href={href("parte-4/nivel-2/")}>Ruta de la manada →</a></nav>
   </main>
 </BaseLayout>
 
@@ -112,6 +130,13 @@ dónde (archivo:línea) y qué no pudiste confirmar.</code></pre>
   .role-cards article { display: grid; align-content: start; justify-items: start; }
   .role-dino { width: 84px; }
   .one-col { grid-template-columns: 1fr !important; }
+  .minion-life { display: grid; grid-template-columns: repeat(5, 1fr); gap: .6rem; margin: 0 0 1rem; padding: 0; list-style: none; counter-reset: life; }
+  .minion-life li { position: relative; display: grid; justify-items: center; gap: .25rem; padding: .9rem .6rem; border: 2px solid #5c358f; border-radius: 1rem; background: #fff; text-align: center; box-shadow: 3px 4px 0 #5c358f; }
+  .minion-life li:not(:last-child)::after { content: "→"; position: absolute; right: -.62rem; top: 50%; translate: 0 -50%; color: #5c358f; font-weight: 900; }
+  .minion-life span { font-size: 1.8rem; }
+  .minion-life small { color: #51605a; font-size: .8rem; }
+  .minion-life li:last-child { border-style: dashed; opacity: .8; }
+  @media (max-width: 760px) { .minion-life { grid-template-columns: 1fr; } .minion-life li:not(:last-child)::after { content: "↓"; right: 50%; top: auto; bottom: -1.1rem; translate: 50% 0; } }
   @keyframes flow { to { background-position: 0 14px; } }
   @media (prefers-reduced-motion: reduce) { .lines i { animation: none; } }
   @media (max-width: 560px) { .subs { grid-template-columns: 1fr; } }
