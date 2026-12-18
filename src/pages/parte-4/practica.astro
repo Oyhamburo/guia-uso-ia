@@ -4,6 +4,7 @@ import ManadaGame from "../../components/ManadaGame.astro";
 import TechnicalQuiz from "../../components/TechnicalQuiz.astro";
 import DinoAvatar from "../../components/DinoAvatar.astro";
 import { packLevels, packQuestions, packTopics } from "../../data/part4";
+import { judgmentStop } from "../../data/atlas";
 
 const lastLevel = packLevels[packLevels.length - 1];
 const map = `parte-4/#zona-${lastLevel.number}`;
@@ -41,7 +42,8 @@ const href = (path: string) => `${base.replace(/\/?$/, "/")}${path}`;
 
     <aside class="next-expedition">
       <div><span>Fin de la ruta</span><h2>¡Ruta de la manada completada!</h2><p>De la primera pregunta a un orquestador con su manada de minions. Lo que no cambia: una persona entiende, decide y responde por el resultado.</p></div>
-      <a href={href(map)}>Volver a la isla →</a>
+      <a href={href(judgmentStop.href + "#presentar")}>Patrón 02 · {judgmentStop.title} →</a>
+      <a class="return-map" href={href(map)}>Volver a la isla</a>
     </aside>
   </main>
 </BaseLayout>
@@ -61,7 +63,8 @@ const href = (path: string) => `${base.replace(/\/?$/, "/")}${path}`;
   .next-expedition span { color: #5c358f; font-size: .73rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
   .next-expedition h2 { margin: .25rem 0; font-size: clamp(1.4rem, 3vw, 2rem); }
   .next-expedition p { max-width: 60ch; margin: 0; color: #51605a; }
-  .next-expedition a { min-height: 2.8rem; display: inline-flex; align-items: center; padding: .7rem .9rem; border-radius: .85rem; background: #20302b; color: #fff; text-decoration: none; font-weight: 850; white-space: nowrap; }
+  .next-expedition a { min-height: 2.8rem; display: inline-flex; align-items: center; padding: .7rem .9rem; border-radius: .85rem; background: #20302b; color: #fff; text-decoration: none; font-weight: 850; }
+  .next-expedition .return-map { grid-column: 1 / -1; justify-self: start; background: transparent; color: #375249; text-decoration: underline; padding: 0; }
   :global(body.is-presenting) .practice-intro { grid-template-columns: 100px 1fr; }
   :global(body.is-presenting) .intro-dino { width: 100px; }
   :global(body.is-presenting) .practice-block { margin-bottom: 0; }

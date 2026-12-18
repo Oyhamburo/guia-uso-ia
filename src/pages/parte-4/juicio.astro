@@ -1,0 +1,522 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LevelHero from '../../components/LevelHero.astro';
+import DinoAvatar from '../../components/DinoAvatar.astro';
+import JudgmentExercise from '../../components/JudgmentExercise.astro';
+import { judgmentStop } from '../../data/atlas';
+import { packPracticeHref } from '../../data/part4';
+import '../../styles/pack-level.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const map = `${base}parte-4/#${judgmentStop.id}`;
+const previous = base + packPracticeHref;
+const family = [
+  { x: 55, skin: '#bd8351', belly: '#ffd68c', crest: '#a35235', kind: 'plates', size: 1 },
+  { x: 121, skin: '#7f9873', belly: '#e5de9d', crest: '#476955', kind: 'spikes', size: .92 },
+  { x: 187, skin: '#9a82b1', belly: '#e3bad5', crest: '#6d5386', kind: 'plates', size: .96 },
+  { x: 253, skin: '#d2a14c', belly: '#ffe2a4', crest: '#a96733', kind: 'spikes', size: .79 },
+];
+
+// Static receipts: the same family palette and jeep profile, without referring to a hidden slide.
+const jeepProof = (requested: 3 | 4, confirmed: boolean) => {
+  const seatCenters = [468, 543, 618];
+  const seats = seatCenters.map((x, i) => `<g data-proof-seat transform="translate(${x} 0)">
+    <rect x="-34" y="121" width="68" height="78" rx="11" fill="#203930"/>
+    <path d="M-22 186v-35q0-8 9-8h16q9 0 10 10l4 29h10v15h-50z" fill="#ecc582" stroke="#785940"/>
+    <circle cy="102" r="14" fill="#fff0c5"/><text y="108" text-anchor="middle" fill="#263d32" stroke="none" font-size="18" font-weight="900">${i + 1}</text>
+  </g>`).join('');
+  const passengers = family.slice(0, requested).map(({ skin, belly, crest, size }, i) => {
+    const rides = confirmed && i < seatCenters.length;
+    const leftOut = confirmed && !rides;
+    const x = rides ? seatCenters[i] - 7 : leftOut ? 367 : 208 + i * 59;
+    return `<g data-proof-dino transform="translate(${x} ${rides ? 203 : 225}) scale(${size * (rides ? .83 : .82)})" stroke="#473e34" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-28-35q-5-17 5-17q6 1 9 10q-1-17 9-17q7 1 7 14q3-12 9-9q5 2 2 17z" fill="${crest}"/>
+      <path d="M-24-38Q-32-31-46-40q-2 16 17 22q5 12 15 13v5h12l1-5q17-1 20-22q2-9 0-15q19 0 20-11q2-8-10-11q-2-16-19-16Q-5-79-8-65q-2 8 2 16Q-16-47-24-38Z" fill="${skin}"/>
+      <path d="M10-44q5 6 1 16Q7-12-4-11q-9 0-13-7 16-2 21-18z" fill="${belly}" stroke="none"/>
+      <circle cx="-18" cy="-31" r="4" fill="${crest}" stroke="none"/>
+      <ellipse cx="15" cy="-65" rx="7" ry="8" fill="#fff5db" stroke="none"/><circle cx="18" cy="-64" r="3.5" fill="#392f2a" stroke="none"/>
+      <path d="${leftOut ? 'M19-49q4-6 11-3' : 'M19-49q6 2 12-2'}" fill="none" stroke-width="2.7"/>
+      ${leftOut ? '<path d="M-13-105h23q6 0 6 6v10q0 6-6 6H3l-7 5v-5h-9q-6 0-6-6v-10q0-6 6-6Z" fill="#fff0c5" stroke="#853f2d"/><path d="m-6-99 9 10m0-10-9 10" stroke="#853f2d"/>' : ''}
+    </g>`;
+  }).join('');
+  return `<svg viewBox="158 82 654 168" aria-hidden="true">
+    <path fill="#f6d8a3" d="M158 82h654v168H158z"/><circle cx="727" cy="120" r="30" fill="#fff0be"/>
+    <path fill="#b3b48c" d="M158 162q88-100 172-32t171 3q61-47 136 4t175-19v132H158z"/>
+    <path fill="#ebbd82" d="M158 210q110-20 227-4t213-3q100-12 214-4v51H158z"/>
+    <path fill="#f7d49c" d="M158 223q100-19 237-3t205-6q100-10 212 2v18q-128-7-222 3t-207-3q-105-9-225 9z"/>
+    <g transform="translate(248 124) rotate(-5)" stroke="#6a513b" stroke-width="2.5" stroke-linejoin="round">
+      <path d="M0 0v24"/><path d="M-47-15h82l14 11-14 11h-82z" fill="#fce0a2"/>
+      <text x="-4" y="0" text-anchor="middle" fill="#5c452e" stroke="none" font-size="12" font-weight="900" letter-spacing="1.5">SAFARI</text>
+    </g>
+    <path d="M197 218q-7-24-27-21 12 8 17 21-15-10-25-8 13 6 35 8zm0 0q1-25 24-29-12 9-16 20 12-7 22-5-17 6-30 14z" fill="#68815c"/>
+    <ellipse cx="615" cy="231" rx="190" ry="10" fill="#88673e" opacity=".28"/>
+    <g stroke="#31473a" stroke-width="3" stroke-linejoin="round">
+      <path d="M424 199v-65a19 19 0 0 1 19-19h214a28 28 0 0 1 23 12l41 48 59 9v15z" fill="#384e41"/>
+      <path d="M661 122q10 1 15 8l38 45h-33l-23-48z" fill="#c6dadd"/>${seats}
+    </g>${passengers}
+    <g stroke="#263e32" stroke-width="3" stroke-linejoin="round">
+      <path d="M416 193h244l22-17h74l35 11v24l-13 11H419l-11-12z" fill="#52725c"/>
+      <path d="M419 194h240l22-17h75l32 10M440 203h230l22-13h78" fill="none" stroke="#a9b18b" stroke-width="2"/>
+      <path d="M401 209h35m345 2h18" fill="none" stroke-width="7" stroke-linecap="round"/>
+      <rect x="779" y="192" width="11" height="11" rx="4" fill="#ffe1a1"/>
+      ${[455, 748].map(x => `<g transform="translate(${x} 222)"><circle r="24" fill="#35443c"/><circle r="18" fill="none" stroke="#78816b" stroke-dasharray="3 4" stroke-width="2"/><circle r="11" fill="#d9b280"/><circle r="3" fill="#526658"/></g>`).join('')}
+    </g>
+  </svg>`;
+};
+---
+
+<BaseLayout title="Patrón 02 · El día del juicio" description="Dos miradas por separado, una sola versión y fallos que se puedan comprobar. Practicá con la reserva de la expedición." current="parte-4" theme="technical">
+  <main id="contenido" class="pack-level judgment-lesson">
+    <LevelHero eyebrow="Patrón 02 · Judgment Day" title="El día del juicio" intro="Quedan tres lugares en la expedición y una familia pide cuatro. ¿Cómo comprobás que la reserva no promete un lugar que no existe?" dino="bruna" dinoLabel="Bruna en el mirador" guide="Acá no votamos: comparamos evidencia." tone="amber" compact>
+      <div slot="actions"><a href={map}>← Volver a la isla</a></div>
+    </LevelHero>
+
+    <section class="visual-section safari-slide" aria-labelledby="juicio-caso">
+      <header class="safari-heading"><span class="step">01 · Expedición de dinosaurios</span><h2 id="juicio-caso">¿Entran los cuatro en el jeep?</h2><p>Una familia de cuatro. Una sola reserva: suben todos o no sube nadie.</p></header>
+      <div class="safari-story" data-safari>
+        <div class="safari-rule">
+          <span data-safari-version>Punto de partida</span>
+          <strong data-safari-rule>Un jeep, tres lugares</strong>
+          <code data-safari-condition></code>
+        </div>
+        <svg class="safari-scene" viewBox="0 22 840 238" role="img" aria-labelledby="safari-title">
+          <title id="safari-title">Una familia de cuatro dinosaurios y un jeep con tres asientos numerados</title>
+          <defs>
+            <linearGradient id="safari-sky" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f6cb8e"/><stop offset="1" stop-color="#fff0cd"/></linearGradient>
+            <linearGradient id="safari-paint" x2="0" y2="1"><stop stop-color="#63836c"/><stop offset="1" stop-color="#355746"/></linearGradient>
+            <g id="safari-frond" fill="currentColor">
+              <path d="M0 0Q-7-22-36-23Q-24-27-19-24Q-19-35-33-44Q-8-45-1-16Q-6-38 10-49Q11-33 5-17Q19-38 34-30Q25-25 18-15Q29-21 40-15Q19-15 0 0Z"/>
+              <path d="M0-2Q-9-19-25-21M2-6Q10-18 23-25" fill="none" stroke="#edcf93" stroke-width="1.4" opacity=".56"/>
+            </g>
+            <g id="safari-wheel" stroke="#263831" stroke-width="3">
+              <circle r="24" fill="#35443c"/><circle r="19" fill="none" stroke="#6c7561" stroke-width="2" stroke-dasharray="3 4"/>
+              <circle r="12" fill="#d9b280"/><circle r="4" fill="#526658" stroke-width="2"/>
+            </g>
+          </defs>
+          <path fill="url(#safari-sky)" d="M0 0h840v260H0z"/>
+          <circle cx="681" cy="71" r="43" fill="#fff1bd"/>
+          <g fill="none" stroke="#fff4d6" stroke-width="3" stroke-linecap="round" opacity=".8">
+            <path d="M95 53h98m-80 9h44m289-19h75m-38 9h68M739 65h73m-53 8h34"/>
+          </g>
+          <path fill="#c8b889" d="M0 147Q58 83 119 101Q165 115 196 137Q224 148 259 110Q317 45 360 94L427 137Q477 152 540 119T649 132Q696 155 732 139T840 105V223H0Z"/>
+          <path d="M246 126Q281 111 312 86Q333 73 353 96L374 108M63 126Q92 104 120 115" fill="none" stroke="#e1ce9f" stroke-width="3" stroke-linecap="round"/>
+          <path fill="#a2a981" d="M0 145Q55 129 99 160T211 166Q264 125 322 155T446 167Q523 137 581 162T712 158Q770 129 840 146V234H0Z"/>
+          <path fill="#839471" d="M0 179Q41 160 80 176T185 181Q240 167 291 176T409 177Q479 163 525 183T675 175Q735 154 840 172v62H0Z"/>
+          <g stroke="#645b42" stroke-linecap="round">
+            <path d="M41 179q7-45 4-76m1 36-13-18m13 11 23-16M365 177q9-26 8-52m1 20 16-12" fill="none" stroke-width="4"/>
+            <path d="M9 122Q15 108 32 106Q28 93 49 94Q58 92 66 100Q88 98 93 113Q81 124 58 119Q31 129 9 122ZM345 133Q352 119 368 119Q378 111 395 119Q406 124 408 131Q393 138 377 133Q358 139 345 133Z" fill="#657d5f" stroke="none"/>
+          </g>
+          <path fill="#e6ba80" d="M0 202Q96 194 174 201T352 201Q603 180 840 198V260H0Z"/>
+          <path fill="#f2cf98" d="M0 215Q142 199 269 216T553 206Q724 197 840 209v27Q715 223 611 233T294 241Q124 218 0 241Z"/>
+          <path d="M16 230l23-3m98 20 35-1m124 2 16 1m80-25 21 2m367 18 21-2m-62 9h17m-282-3 18-1" fill="none" stroke="#b88757" stroke-width="2" stroke-linecap="round" opacity=".65"/>
+          <use href="#safari-frond" transform="translate(22 252) scale(.77)" color="#577656"/>
+          <use href="#safari-frond" transform="translate(829 249) scale(.87)" color="#68815c"/>
+          <use href="#safari-frond" transform="translate(401 192) scale(.45)" color="#6c855d"/>
+          <g transform="translate(346 77) rotate(-5)" stroke="#6a513b" stroke-width="2.5" stroke-linejoin="round">
+            <path d="M0 0v24"/><path d="M-47-15h82l14 11-14 11h-82z" fill="#fce0a2"/>
+            <text x="-4" y="0" text-anchor="middle" fill="#5c452e" stroke="none" font-size="11" font-weight="900" letter-spacing="1.5">SAFARI</text>
+          </g>
+          <ellipse cx="613" cy="231" rx="190" ry="13" fill="#87643d" opacity=".28"/>
+          <g stroke="#31473a" stroke-width="3" stroke-linejoin="round">
+            <!-- Three separate openings; the windshield and hood are not passenger places. -->
+            <path d="M424 199v-65a19 19 0 0 1 19-19h214a28 28 0 0 1 23 12l41 48 59 9v15z" fill="#384e41"/>
+            <path d="M661 122q10 1 15 8l38 45h-33l-23-48z" fill="#c6dadd"/>
+            <path d="m670 134 29 34m-20-27 23 27" fill="none" stroke="#f2f4dc" stroke-width="2"/>
+            {[468, 543, 618].map((x, index) => (
+              <g data-safari-seat={x} transform={`translate(${x} 0)`}>
+                <rect x="-34" y="121" width="68" height="78" rx="11" fill="#203930"/>
+                <path d="M-22 186v-35q0-8 9-8h16q9 0 10 10l4 29h10v15h-50z" fill="#ecc582" stroke="#785940"/>
+                <path d="M-13 152v25m8-25v25" fill="none" stroke="#b38457" stroke-width="2"/>
+                <circle cx="0" cy="102" r="12" fill="#fff0c5"/>
+                <text x="0" y="106" text-anchor="middle" stroke="none" fill="#263d32" font-size="13" font-weight="900">{index + 1}</text>
+              </g>
+            ))}
+          </g>
+          {family.map(({ x, skin, belly, crest, kind, size }, i) => (
+            <g data-safari-dino={`${x} ${size}`} data-safari-littlest={i === 3 || undefined} transform={`translate(${x} 230) scale(${size})`} stroke="#473e34" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse data-safari-shadow cx="-4" cy="1" rx="29" ry="4" fill="#997047" stroke="none" opacity=".38"/>
+              <g data-safari-leg><path d="M-13-21q-5 12-1 18h10q4-3 0-6l-1-13z" fill={crest}/></g>
+              <path d={kind === 'plates' ? 'M-28-35q-5-17 5-17q6 1 9 10q-1-17 9-17q7 1 7 14q3-12 9-9q5 2 2 17z' : 'M-30-34l2-13 9 4 5-13 10 10 9-11 6 20z'} fill={crest}/>
+              <path d="M-24-38Q-32-31-46-40q-2 16 17 22q6 15 24 13q20 0 24-22q2-9 0-15q19 0 20-11q2-8-10-11q-2-16-19-16Q-5-79-8-65q-2 8 2 16Q-16-47-24-38Z" fill={skin}/>
+              <path d="M10-44q5 6 1 16Q7-12-4-11q-9 0-13-7 16-2 21-18z" fill={belly} stroke="none"/>
+              <g fill={crest} stroke="none" opacity=".8"><circle cx="-22" cy="-31" r="3.2"/><circle cx="-13" cy="-36" r="2.5"/><circle cx="-12" cy="-28" r="2"/></g>
+              <path d="M14-31q10-1 12-7m-2 0 5 1" fill="none"/>
+              <g data-safari-leg><path d="M1-21q7 4 4 12l5 2q4 4-2 7H-3q-5-3-1-11" fill={skin}/></g>
+              <ellipse cx="15" cy="-65" rx="7" ry="8" fill="#fff5db" stroke="none"/>
+              <circle cx="18" cy="-64" r="3.5" fill="#392f2a" stroke="none"/>
+              <circle cx="19" cy="-65" r="1" fill="#fff" stroke="none"/>
+              <circle cx="31" cy="-58" r="1.5" fill="#473e34" stroke="none"/>
+              <ellipse cx="17" cy="-53" rx="5" ry="2.5" fill="#ef9e87" stroke="none"/>
+              <path class="safari-smile" d="M19-49q6 2 12-2" fill="none" stroke-width="2"/>
+              <path class="safari-frown" d="M19-50q5-6 11-2M9-73l9 2" fill="none" stroke-width="2"/>
+            </g>
+          ))}
+          <g stroke="#263e32" stroke-width="3" stroke-linejoin="round">
+            <path d="M416 193h244l22-17h74l35 11v24l-13 11H419l-11-12z" fill="url(#safari-paint)"/>
+            <path d="M419 194h240l22-17h75l32 10M440 203h230l22-13h78" fill="none" stroke="#a9b18b" stroke-width="2"/>
+            <path d="M668 203h52m-19-24 11-5h40m-21 28h35" fill="none" stroke="#293f34"/>
+            <path d="M401 209h35m345 2h18" fill="none" stroke-width="7" stroke-linecap="round"/>
+            <rect x="779" y="192" width="11" height="11" rx="4" fill="#ffe1a1"/>
+            <rect x="411" y="195" width="8" height="10" rx="2" fill="#d18a65"/>
+            <path d="M463 203h-12m89 0h-12m88 0h-12" stroke="#e3c499" stroke-width="2" stroke-linecap="round"/>
+            <use href="#safari-wheel" transform="translate(455 222)"/>
+            <use href="#safari-wheel" transform="translate(748 222)"/>
+          </g>
+          <g class="safari-miss" transform="translate(364 138)" fill="#fff3d4" stroke="#853f2d" stroke-width="2.5" stroke-linecap="round">
+            <path d="M-12-18h24q7 0 7 7v11q0 7-7 7H4l-8 6 1-6h-9q-7 0-7-7v-11q0-7 7-7Z"/>
+            <path d="m-4-10 8 9m0-9-8 9"/>
+          </g>
+        </svg>
+        <div class="safari-readout">
+          <p data-safari-status role="status">La familia llega junta.</p>
+          <div class="safari-counts">
+            <span>Asientos libres <b data-safari-seats>3</b></span>
+            <span>Cupo del sistema <b data-safari-counter>3</b></span>
+          </div>
+        </div>
+        <div class="safari-controls" data-safari-controls role="group" aria-label="Controles de la animación" hidden>
+          <button type="button" data-safari-toggle>Seguir</button>
+          <button type="button" data-safari-next aria-label="Paso siguiente de la animación">Paso <span aria-hidden="true">→</span></button>
+          <button type="button" data-safari-replay><span aria-hidden="true">↻</span> Reiniciar</button>
+          <span data-safari-progress aria-label="Paso 1 de 6">1 / 6</span>
+        </div>
+        <noscript><p>Si solo pregunta si queda algún lugar, confirma a los cuatro y el contador da −1: uno queda afuera. Si pregunta si entran los cuatro, nadie sube y los tres lugares siguen libres.</p></noscript>
+      </div>
+    </section>
+
+    <section class="visual-section judgment-chapter" aria-labelledby="juicio-costo">
+      <header class="judgment-heading"><span class="step">02 · Rebobiná al principio</span><h2 id="juicio-costo">Ya viste el arreglo. ¿Cómo lo encontraron?</h2><p>Volvé a la v1: el jeep solo pregunta <strong>«¿Queda algún lugar?»</strong>.</p></header>
+      <div class="judgment-spread rewind-spread">
+        <figure class="judgment-receipt">
+          <div class="receipt-note"><span class="log-label">La prueba de quien escribió la v1</span><blockquote>«Pedí 3 con 3 libres. ¡Funcionó!»</blockquote></div>
+          <div class="judgment-proof" set:html={jeepProof(3, true)} />
+          <figcaption>La v1 confirma y deja 0. <strong>Con ese pedido, el error no se ve.</strong></figcaption>
+        </figure>
+        <div class="judgment-brief">
+          <div class="brief-portraits" aria-hidden="true"><DinoAvatar name="bruna" size="sm" /><DinoAvatar name="anky" size="sm" /></div>
+          <div class="log-label">El día del juicio · Variante de Gentle AI</div>
+          <h3>«Intenten romper la reserva»</h3>
+          <p>Antes de confiar en la v1, el <strong>orquestador les pide a dos agentes de IA</strong> que la prueben por separado: Bruna y Anky.</p>
+          <p>Si uno lee al otro, puede seguirle la pista y probar lo mismo. Por separado buscan pistas propias, aunque igual pueden pasar por alto el mismo caso.</p>
+        </div>
+      </div>
+      <p class="judgment-aside"><strong>¿Vale el tiempo extra?</strong> Sí, si un fallo deja a una familia sin lugar. Para cambiar un color, alcanza una revisión simple.</p>
+    </section>
+
+    <section class="visual-section judgment-chapter" aria-labelledby="juicio-proceso">
+      <header class="judgment-heading"><span class="step">03 · Los dos informes</span><h2 id="juicio-proceso">Mismo jeep, dos pruebas a ciegas</h2><p><strong>Misma v1, al mismo tiempo:</strong> sin editar el código ni ver el informe del otro.</p></header>
+      <p class="judgment-band"><strong>Mismo encargo:</strong> probá el cupo; suben todos o nadie. Si se rechaza, el contador no cambia.</p>
+      <div class="judgment-spread">
+        <figure class="judgment-receipt proof-error">
+          <div class="judge-note"><DinoAvatar name="bruna" size="sm" /><div class="receipt-note"><span class="log-label">Bruna · Informe A</span><blockquote>«Pedí 4 con 3 libres»</blockquote></div></div>
+          <div class="judgment-proof" set:html={jeepProof(4, true)} />
+          <figcaption><strong>Confirmó a los cuatro. Uno quedó afuera.</strong><span class="receipt-counter">Cupo del sistema <b>−1</b></span></figcaption>
+        </figure>
+        <figure class="judgment-receipt">
+          <div class="judge-note"><DinoAvatar name="anky" size="sm" /><div class="receipt-note"><span class="log-label">Anky · Informe B</span><blockquote>«Pedí 3 con 3 libres»</blockquote></div></div>
+          <div class="judgment-proof" set:html={jeepProof(3, true)} />
+          <figcaption><strong>Entraron justo; solo dijo «Listo» (sin cantidad).</strong><span class="receipt-counter">Cupo del sistema <b>0</b></span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="visual-section judgment-chapter" aria-labelledby="juicio-limite">
+      <header class="judgment-heading"><span class="step">04 · La decisión del orquestador</span><h2 id="juicio-limite">No es una votación</h2><p>El orquestador <strong>espera los dos informes</strong>, junta los hallazgos repetidos y fija qué encontró cada prueba.</p></header>
+      <div class="judgment-ledger">
+        <p class="ledger-intro">Bruna y Anky <strong>probaron pedidos distintos</strong>. Si hay daño, <strong>una sola prueba alcanza</strong>.</p>
+        <dl>
+          <div class="ledger-row proof-error"><dt><DinoAvatar name="bruna" size="sm" /><span>Bruna <b>4 con 3</b></span></dt><dd><span class="log-label">CRITICAL · Corregir cupo</span><p>El jeep promete un lugar que no existe: confirma 4 y el contador queda en <strong>−1</strong>.</p></dd></div>
+          <div class="ledger-row"><dt><DinoAvatar name="anky" size="sm" /><span>Anky <b>3 con 3</b></span></dt><dd><span class="log-label">WARNING · Anotar el mensaje</span><p>Los tres tienen lugar. «Listo» es poco claro, pero no cambia el cupo.</p></dd></div>
+        </dl>
+        <div class="ledger-switch"><span><small>Regla original</small> «¿Queda algún lugar?»</span><span aria-hidden="true" class="ledger-arrow">→</span><strong><small>Arreglo que se pide</small> «¿Entra el grupo entero?»</strong></div>
+      </div>
+      <p class="judgment-aside">Los jueces informan; <strong>el orquestador autoriza un arreglo acotado</strong> solo para un <b>BLOCKER</b> o <b>CRITICAL</b>, con aprobación humana cuando corresponda. <b>WARNING</b> y <b>SUGGESTION</b> quedan anotados.</p>
+    </section>
+
+    <section class="visual-section judgment-chapter" aria-labelledby="juicio-veredicto">
+      <header class="judgment-heading"><span class="step">05 · Probá el arreglo y cerrá</span><h2 id="juicio-veredicto">¿Y si rechazamos a los que entran justo?</h2></header>
+      <p class="judgment-band proof-error"><strong>«Solo si hay MÁS lugares que personas»</strong> rechaza a los tres de Anky por error. El test de <strong>4 con 3</strong> pasa igual: rechaza, como esperabas.</p>
+      <p class="proof-caption"><strong>Alcanzan o sobran.</strong> Volvé a empezar con 3 asientos libres en cada prueba.</p>
+      <div class="judgment-spread final-proofs">
+        <figure class="judgment-receipt"><div class="judgment-proof" set:html={jeepProof(3, true)} /><figcaption><strong>3 pedidos · Confirma</strong><span>Quedan 0 asientos</span></figcaption></figure>
+        <figure class="judgment-receipt"><div class="judgment-proof" set:html={jeepProof(4, false)} /><figcaption><strong>4 pedidos · Rechaza</strong><span>Quedan 3 asientos</span></figcaption></figure>
+      </div>
+      <div class="closing-checks">
+        <p><strong>Rechequeo.</strong> Revisá solo lo grave que se mandó corregir y las regresiones del cambio. Si sigue algo grave, hay una segunda ronda como máximo. Si no se resuelve, escalá.</p>
+        <p><strong>Verificación final.</strong> Probá la versión que quedó: <b>APPROVED</b> si pasa y no queda nada grave; <b>ESCALATED</b> si falla o sigue algo grave. El veredicto no publica nada: decide una persona.</p>
+      </div>
+    </section>
+
+    <section id="practica-juicio" class="visual-section" aria-labelledby="juicio-practica">
+      <header><span class="step">06 · Simulación en el mirador</span><h2 id="juicio-practica">Te toca decidir qué corregir</h2><p><strong>Ahora vos sos el orquestador.</strong> Volvé a la v1, antes del arreglo, y decidí qué harías con los dos informes.</p></header>
+      <JudgmentExercise />
+      <nav class="level-actions" aria-label="Navegación entre patrones">
+        <a href={previous}>← Práctica de Minions</a>
+        <a class="next" href={map}>Volver a la isla →</a>
+      </nav>
+    </section>
+  </main>
+</BaseLayout>
+
+<script>
+  const story = document.querySelector<HTMLElement>('[data-safari]');
+  if (story) {
+    const slide = story.closest<HTMLElement>('section')!;
+    const get = <T extends HTMLElement = HTMLElement>(key: string) => story.querySelector<T>(`[data-safari-${key}]`)!;
+    const [version, rule, condition, status, seats, counter, progress, controls] =
+      ['version', 'rule', 'condition', 'status', 'seats', 'counter', 'progress', 'controls'].map(key => get(key));
+    const [toggle, next, replay] = ['toggle', 'next', 'replay'].map(key => get<HTMLButtonElement>(key));
+    const dinos = [...story.querySelectorAll<SVGGElement>('[data-safari-dino]')].map(group => {
+      const [origin, size] = group.dataset.safariDino!.split(' ').map(Number);
+      return { group, origin, size, legs: [...group.querySelectorAll('[data-safari-leg]')], shadow: group.querySelector<SVGElement>('[data-safari-shadow]')! };
+    });
+    const boardingTargets = [...story.querySelectorAll<SVGGElement>('[data-safari-seat]')].map(seat => Number(seat.dataset.safariSeat));
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const beats = [
+      { at: 0, version: 'Punto de partida', rule: 'Un jeep, tres lugares', condition: '', status: 'La familia llega junta.' },
+      { at: 1400, version: 'v1 · La regla original', rule: '¿Queda algún lugar?', condition: 'available > 0', status: 'Hay 3 asientos, pero piden 4.' },
+      { at: 2800, version: 'v1 · La regla original', rule: '¿Queda algún lugar?', condition: 'available > 0', status: 'Confirmó la reserva para los cuatro.' },
+      { at: 4600, version: 'v1 · La regla original', rule: '¿Queda algún lugar?', condition: 'available > 0', status: 'Subieron tres. Uno quedó afuera.' },
+      { at: 6900, version: 'v2 · La regla corregida', rule: '¿Hay lugar para los cuatro?', condition: 'available >= requested', status: 'La misma familia vuelve a intentar.' },
+      { at: 8500, version: 'v2 · La regla corregida', rule: '¿Hay lugar para los cuatro?', condition: 'available >= requested', status: 'Reserva rechazada. No sube nadie.' },
+    ];
+    const last = beats.length - 1;
+    const end = beats[last].at;
+    let time = 0, frame = 0, painted = -1, previous = 0;
+    let started = false, playing = false, inView = false;
+    const visible = () => inView && !slide.hidden && !document.hidden;
+    const fraction = (start: number, duration: number) => Math.max(0, Math.min(1, (time - start) / duration));
+    const ease = (n: number) => n * n * (3 - 2 * n);
+    const put = (node: HTMLElement, value: string) => { if (node.textContent !== value) node.textContent = value; };
+
+    const render = () => {
+      const index = beats.findLastIndex(beat => beat.at <= time);
+      const beat = beats[index];
+      const error = index === 2 || index === 3;
+      const walk = ease(fraction(0, 1220));
+      let boarded = 0;
+      dinos.forEach(({ group, origin, size, legs, shadow }, i) => {
+        const target = boardingTargets[i];
+        const queue = boardingTargets.length - 1 - i;
+        const hop = error && target !== undefined ? fraction(beats[2].at + queue * 285, 1080) : 0;
+        const travel = ease(hop);
+        const leftBehind = error && target === undefined ? ease(fraction(3350, 1050)) : 0;
+        const stride = walk > 0 && walk < 1 ? Math.sin(walk * Math.PI * 7) : 0;
+        const gate = origin + 61;
+        const x = origin + walk * 61 + travel * ((target ?? gate) - gate - 7) + leftBehind * 47;
+        const y = 230 - travel * 27 - Math.sin(hop * Math.PI) * 58 - Math.abs(stride) * 4;
+        group.setAttribute('transform', `translate(${x} ${y}) scale(${size * (1 - travel * .16)})`);
+        shadow.style.opacity = String(1 - travel);
+        legs.forEach((leg, j) => leg.setAttribute('transform', `rotate(${stride * (j ? 20 : -20)} -7 -22)`));
+        if (hop === 1) boarded++;
+      });
+      put(seats, String(3 - boarded));
+      if (painted !== index) {
+        painted = index;
+        story.dataset.safariOutcome = index === 3 ? 'error' : index === 2 ? 'overbooked' : index === last ? 'corrected' : '';
+        put(version, beat.version);
+        put(rule, beat.rule);
+        put(condition, beat.condition);
+        put(status, beat.status);
+        put(counter, error ? '−1' : '3');
+        put(progress, `${index + 1} / ${beats.length}`);
+        progress.setAttribute('aria-label', `Paso ${index + 1} de ${beats.length}`);
+      }
+      toggle.setAttribute('aria-disabled', String(time === end));
+      next.setAttribute('aria-disabled', String(time === end));
+      put(toggle, playing ? 'Pausar' : 'Seguir');
+    };
+
+    const tick = (now: number) => {
+      frame = 0;
+      if (!playing || !visible()) { previous = 0; return; }
+      if (previous) time = Math.min(end, time + now - previous);
+      previous = now;
+      if (time === end) playing = false;
+      render();
+      if (playing) frame = requestAnimationFrame(tick);
+    };
+    const sync = () => {
+      if (!visible() || !playing) {
+        cancelAnimationFrame(frame);
+        frame = previous = 0;
+      } else if (!frame) {
+        frame = requestAnimationFrame(tick);
+      }
+    };
+
+    new IntersectionObserver(([entry]) => {
+      inView = entry.intersectionRatio >= .25;
+      if (visible() && !started) {
+        started = true;
+        playing = !reduced.matches;
+        render();
+      }
+      sync();
+    }, { threshold: .25 }).observe(story);
+    document.addEventListener('visibilitychange', sync);
+    reduced.addEventListener('change', () => {
+      if (!reduced.matches) return;
+      playing = false;
+      time = beats[painted].at;
+      sync();
+      render();
+    });
+    toggle.addEventListener('click', () => {
+      if (time === end) return;
+      started = true;
+      playing = !playing;
+      sync();
+      render();
+    });
+    next.addEventListener('click', () => {
+      if (time === end) return;
+      started = true;
+      playing = false;
+      time = beats[painted + 1].at;
+      sync();
+      render();
+    });
+    replay.addEventListener('click', () => {
+      started = true;
+      time = previous = 0;
+      playing = !reduced.matches;
+      sync();
+      render();
+    });
+    render();
+    controls.hidden = false;
+  }
+</script>
+
+<style>
+  .safari-slide > .safari-heading { margin: 0 auto .75rem; text-align: center; }
+  .safari-heading p { margin: .35rem 0 0; }
+  :global(body.is-presenting #contenido) > .visual-section.safari-slide[data-presentation-slide] { padding-block: .55rem !important; }
+  .safari-story {
+    width: 100%; max-width: 1020px; margin-inline: auto; overflow: hidden;
+    border: 1px solid #cbb390; border-radius: 1.05rem; background: #fff9ec; color: #243c31;
+    box-shadow: 0 8px 22px #77522a1f;
+  }
+  :global(body.is-presenting) .safari-story { width: min(100%, clamp(500px, calc((100dvh - 466px) * 3.53), 1020px)); }
+  :global(body.is-presenting) .safari-heading h2 { font-size: clamp(1.8rem, 4.5vw, 2.65rem); margin-block: .25rem .35rem; }
+  :global(body.is-presenting) .safari-heading p { line-height: 1.35; }
+  .safari-rule { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .2rem .7rem; padding: .45rem .85rem; }
+  .safari-rule span { color: #6c4730; font-weight: 900; font-size: .72rem; letter-spacing: .065em; text-transform: uppercase; }
+  .safari-rule strong { font-size: clamp(1.04rem, 2.15vw, 1.34rem); }
+  .safari-rule code { padding: .18rem .42rem; border-radius: .35rem; background: #f4e9cf; color: #4d442f; font-size: .82rem; }
+  .safari-rule code:empty { display: none; }
+  .safari-scene { display: block; width: 100%; height: auto; background: #f6cc92; }
+  .safari-frown, .safari-miss, [data-safari-outcome='error'] [data-safari-littlest] .safari-smile { display: none; }
+  [data-safari-outcome='error'] .safari-miss, [data-safari-outcome='error'] [data-safari-littlest] .safari-frown { display: inline; }
+  .safari-readout { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .3rem .75rem; padding: .5rem .85rem; background: #f7ecd5; }
+  .safari-readout p { margin: 0; font-weight: 850; }
+  [data-safari-outcome='error'] .safari-readout { background: #f8e3d9; color: #743522; }
+  :is([data-safari-outcome='overbooked'], [data-safari-outcome='error']) [data-safari-counter] { color: #743522; background: #f5d0bc; }
+  [data-safari-outcome='corrected'] .safari-readout { background: #e5edda; color: #264c39; }
+  .safari-counts { display: flex; flex-wrap: wrap; gap: .25rem .8rem; font-size: .82rem; font-weight: 750; }
+  .safari-counts span { display: flex; align-items: center; gap: .35rem; }
+  .safari-counts b { display: grid; place-items: center; min-width: 1.7rem; min-height: 1.7rem; background: #fffdf4; border-radius: .4rem; font: 900 1rem var(--font-mono); }
+  .safari-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; padding: .35rem .65rem; }
+  .safari-controls[hidden] { display: none; }
+  .safari-controls button { min-height: 44px; padding: .3rem .7rem; border-radius: .65rem; border: 1px solid #ab9d80; background: #fffdf4; color: #233c30; font: inherit; font-weight: 800; cursor: pointer; }
+  .safari-controls button:first-child { min-width: 5rem; }
+  .safari-controls button[data-safari-next] { background: #355a48; border-color: #355a48; color: white; }
+  .safari-controls button:hover:not([aria-disabled='true']) { box-shadow: inset 0 0 0 2px currentColor; }
+  .safari-controls button:focus-visible { outline: 2px solid #6e408c; outline-offset: 2px; }
+  .safari-controls button[aria-disabled='true'] { opacity: .6; cursor: default; }
+  [data-safari-progress] { margin-inline-start: auto; font: 800 .8rem var(--font-mono); }
+  @media (min-width: 761px) and (max-height: 690px) {
+    :global(body.is-presenting) .safari-story { display: grid; width: min(100%, 920px); grid-template-columns: minmax(0, 1fr) 15rem; }
+    :global(body.is-presenting) .safari-heading h2 { font-size: clamp(1.8rem, 4vw, 2.25rem); }
+    :global(body.is-presenting) .safari-rule, :global(body.is-presenting) .safari-controls, :global(body.is-presenting) .safari-story noscript { grid-column: 1 / -1; }
+    :global(body.is-presenting) .safari-readout { align-content: center; gap: .6rem; }
+    :global(body.is-presenting) .safari-counts { display: grid; }
+  }
+  @media (max-width: 540px) {
+    :global(body.is-presenting #contenido) > .visual-section.safari-slide[data-presentation-slide] { padding-block: .25rem !important; }
+    .safari-slide > .safari-heading { margin-bottom: .55rem; }
+    .safari-rule { justify-content: flex-start; }
+    .safari-rule span { flex-basis: 100%; }
+    .safari-readout, .safari-rule { padding-inline: .6rem; }
+    .safari-counts { display: grid; width: 100%; grid-template-columns: auto auto; justify-content: space-between; gap: .25rem; font-size: .78rem; }
+    .safari-counts span { gap: .25rem; }
+    .safari-controls { padding-inline: .45rem; }
+    .safari-controls button { padding-inline: .45rem; font-size: .9rem; }
+    .safari-controls button:first-child { min-width: 4.2rem; }
+    .safari-controls button span { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { [data-safari-toggle] { display: none; } }
+  .judgment-chapter { color: #263c31; }
+  :global(body.is-presenting #contenido) > .visual-section:is(.judgment-chapter, #practica-juicio)[data-presentation-slide] { padding-block: .55rem !important; }
+  .judgment-chapter > * { width: min(100%, 1020px); margin-inline: auto; }
+  .judgment-chapter > .judgment-heading { max-width: 1020px; margin: 0 auto .85rem; }
+  .judgment-heading p { margin: .45rem 0 0; line-height: 1.4; }
+  :global(body.is-presenting) .judgment-heading h2 { font-size: clamp(1.85rem, 4.1vw, 2.85rem); }
+  .judgment-spread { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; align-items: stretch; }
+  .judgment-receipt { margin: 0; min-width: 0; display: flex; flex-direction: column; border: 1px solid #cbb390; border-radius: .85rem; overflow: hidden; background: #fff9ec; }
+  .receipt-note { min-width: 0; padding: .62rem .85rem; }
+  .log-label { display: block; color: #6c4730; font-size: .72rem; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; }
+  .receipt-note blockquote { margin: .16rem 0 0; font-size: clamp(1.06rem, 2.4vw, 1.46rem); line-height: 1.2; font-weight: 850; }
+  .judgment-proof { background: #f6d8a3; }
+  .judgment-proof :global(svg) { display: block; width: 100%; height: auto; }
+  .judgment-receipt figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: .2rem .55rem; padding: .62rem .85rem; flex: 1; background: #f6ecd6; line-height: 1.3; }
+  .receipt-counter { font-size: .85rem; font-weight: 800; }
+  .receipt-counter b { display: inline-grid; min-width: 1.65rem; min-height: 1.65rem; margin-left: .2rem; place-items: center; border-radius: .35rem; color: inherit; background: #fffaf0; font-family: var(--font-mono); }
+  .proof-error :is(figcaption, .log-label), .judgment-band.proof-error { color: #743522; }
+  .proof-error figcaption, .judgment-band.proof-error { background: #f8e3d9; }
+  .judgment-brief { align-self: center; padding: .4rem .45rem .4rem .85rem; border-left: 3px solid #a9b78c; }
+  .judgment-brief p { margin: .45rem 0 0; line-height: 1.4; }
+  .brief-portraits { display: flex; align-items: center; gap: .3rem; margin-bottom: .4rem; }
+  .brief-portraits > :global(.dino-avatar) { width: 3rem; }
+  .judge-note { display: grid; grid-template-columns: 3.6rem 1fr; align-items: center; padding-inline-start: .65rem; }
+  .judge-note > :global(.dino-avatar) { width: 3.6rem; }
+  .judgment-aside, .judgment-band { padding: .65rem .85rem; background: #e9eddd; line-height: 1.4; border-inline-start: 3px solid #8b9b73; border-radius: 0 .65rem .65rem 0; }
+  .judgment-aside { margin-block: .85rem 0; }
+  .judgment-band { margin-block: 0 .65rem; }
+  .judgment-band.proof-error { border-color: #b66c51; }
+  .judgment-ledger { background: #fff9ec; border: 1px solid #cbb390; border-radius: .85rem; overflow: hidden; }
+  .ledger-intro { margin: 0; padding: .7rem .85rem; background: #f6ecd6; }
+  .judgment-ledger dl { margin: 0; }
+  .ledger-row { display: grid; grid-template-columns: minmax(9.7rem, 24%) minmax(0, 1fr); gap: .7rem; align-items: center; padding: .6rem .85rem; border-top: 1px dashed #cbb390; }
+  .ledger-row dt { display: flex; align-items: center; gap: .55rem; font-weight: 900; line-height: 1.2; }
+  .ledger-row dt > :global(.dino-avatar) { flex: 0 0 2.75rem; width: 2.75rem; }
+  .ledger-row dt b { display: block; color: #6c4730; font: 850 .9rem var(--font-mono); }
+  .ledger-row dd, .ledger-row p { margin: 0; }
+  .ledger-switch { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .3rem .65rem; padding: .7rem .85rem; border-top: 1px solid #cbb390; background: #e3ead6; font-size: clamp(1rem, 2.2vw, 1.32rem); }
+  .ledger-switch small { display: block; color: #3f5845; font-weight: 800; font-size: .75rem; }
+  .ledger-arrow { font-weight: 900; }
+  .proof-caption { margin-block: .45rem; }
+  .final-proofs .judgment-receipt figcaption { background: #e7edd8; }
+  .closing-checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; margin-block: .65rem 0; }
+  .closing-checks p { margin: 0; padding-inline-start: .6rem; border-inline-start: 3px solid #8b9b73; line-height: 1.35; }
+  #practica-juicio > header p { margin: .4rem 0 0; line-height: 1.35; }
+  @media (min-width: 701px) and (max-height: 680px) {
+    :global(body.is-presenting #contenido) > .visual-section.judgment-chapter[data-presentation-slide] { padding-block: .35rem !important; }
+    :global(body.is-presenting) .judgment-heading h2 { font-size: clamp(1.8rem, 3.4vw, 2.2rem); }
+    :global(body.is-presenting) .judgment-chapter > .judgment-heading { margin-bottom: .55rem; }
+    :global(body.is-presenting) .judgment-chapter > * { width: min(100%, 920px); }
+    :global(body.is-presenting) :is(.closing-checks, .judgment-brief, .judgment-aside) { font-size: .94rem; }
+    :global(body.is-presenting) .judgment-aside { margin-top: .55rem; }
+    :global(body.is-presenting) :is(.judgment-aside, .judgment-band, .ledger-intro, .ledger-switch) { padding-block: .48rem; }
+    :global(body.is-presenting) .brief-portraits > :global(.dino-avatar) { width: 2.3rem; }
+    :global(body.is-presenting) .judge-note { grid-template-columns: 2.8rem 1fr; }
+    :global(body.is-presenting) .judge-note > :global(.dino-avatar) { width: 2.8rem; }
+    :global(body.is-presenting) .receipt-note { padding-block: .42rem; }
+    :global(body.is-presenting) .receipt-note blockquote { font-size: 1.28rem; }
+    :global(body.is-presenting) .judgment-receipt figcaption { padding-block: .48rem; font-size: .94rem; }
+    :global(body.is-presenting) .ledger-row { padding-block: .5rem; }
+  }
+  @media (max-width: 700px) {
+    .judgment-spread, .closing-checks { grid-template-columns: 1fr; gap: .6rem; }
+    .judgment-receipt figcaption { flex: none; }
+    .ledger-row { grid-template-columns: minmax(0, 1fr); gap: .35rem; }
+    .ledger-row dt b { display: inline; margin-inline-start: .4rem; }
+    .ledger-switch { display: grid; }
+    .ledger-arrow { display: none; }
+  }
+  .level-actions a { display: inline-flex; align-items: center; min-height: 44px; width: fit-content; padding: .4rem .7rem; border: 1px solid #c9b9da; border-radius: .75rem; background: #fffdf7; }
+  @media (max-width: 640px) {
+    .judgment-lesson > :global(.level-hero .guide-wrap .dino-avatar) { max-width: 145px; }
+  }
+</style>

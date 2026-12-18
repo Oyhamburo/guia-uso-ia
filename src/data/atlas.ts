@@ -5,3 +5,13 @@ export const zones = [
   { name: 'Laguna de los ecos', question: '¿Cuándo no conviene delegar?', x: 747, y: 350 },
   { name: 'Cumbre del hallazgo', question: '¿Qué modelo y esfuerzo le das a cada minion?', x: 1010, y: 156 }
 ] as const;
+
+// Segundo recorrido de la misma isla, fuera de la numeración de la manada.
+export const judgmentStop = {
+  id: 'zona-juicio',
+  name: 'Mirador del juicio',
+  title: 'El día del juicio',
+  href: 'parte-4/juicio/',
+  x: 505,
+  y: 448
+} as const;

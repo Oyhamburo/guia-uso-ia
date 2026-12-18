@@ -1,20 +1,21 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DinoAvatar from '../../components/DinoAvatar.astro';
-import { zones } from '../../data/atlas';
+import { judgmentStop, zones } from '../../data/atlas';
 import { packLevels, packPracticeHref } from '../../data/part4';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const present = (path: string) => `${base}${path}#presentar`;
 const stops = zones.map((zone, i) => ({ ...zone, level: packLevels[i] }));
 const coast='M70 360Q70 299 180 276T278 205Q243 137 348 109Q385 50 513 74T659 127Q712 156 782 92T924 47Q1025 20 1082 86Q1164 104 1124 197T1142 289Q1197 341 1060 355T895 428Q905 491 781 502Q648 540 566 466T388 462Q311 573 189 524T70 444Q29 411 70 360Z';
 const trail='M170 396 C180 315 345 373 332 304 S259 206 431 178 C551 160 529 293 623 285 S688 387 747 350 C807 313 797 208 889 223 S939 131 1010 156';
+const judgmentTrail = `M947 168Q1030 174 1030 234T972 300Q998 345 937 365T780 416Q678 465 ${judgmentStop.x} ${judgmentStop.y}`;
 const groves = [[119,330],[207,275],[250,291],[270,422],[316,434],[375,381],[402,311],[526,382],[534,410],[657,166],[763,193],[799,120],[839,106],[902,95],[1043,287],[1087,279],[933,342],[965,327],[859,402],[883,388],[649,446],[604,432]];
 ---
-<BaseLayout title="La isla de los patrones" current="parte-4" description="Segundo mapa de Expedición IA. Recorré cuatro etapas de Orquestador y minions y practicá en el campamento.">
+<BaseLayout title="La isla de los patrones" current="parte-4" description="Segundo mapa de Expedición IA. Recorré las cuatro etapas de Orquestador y minions y subí al Mirador del juicio.">
 <main id="contenido">
 <section class="island" id="mapa" aria-labelledby="island-title">
   <header>
-    <div><small>Mapa 02 · Orquestador y minions</small><h1 id="island-title">La isla de los patrones</h1><p>{stops.length} paradas de la manada · Práctica final en el campamento.</p></div>
+    <div><small>Mapa 02 · Expedición IA</small><h1 id="island-title">La isla de los patrones</h1><p>Patrón 01 · Orquestador y minions: {stops.length} paradas y campamento.</p></div>
     <a class="back" href={base}>← Mapa 1 · Las bases</a>
   </header>
   <div class="board">
@@ -53,6 +54,11 @@ const groves = [[119,330],[207,275],[250,291],[270,422],[316,434],[375,381],[402
       <g transform="translate(116 116)" stroke="#caf7de" fill="none" opacity=".83"><circle r="50" stroke-dasharray="1 6" stroke-width="5"/><circle r="43"/><path d="M0-57L10-10L56 0L10 10L0 56L-10 10L-56 0L-10-10Z"/><path fill="#fff5c0" d="M0-57L10-10L0 0L-10 10L-56 0H0V56L10 10L0 0H56L10-10L0 0Z"/><text fill="#fff5c0" stroke="none" text-anchor="middle" y="-66" font-size="18" font-weight="800">N</text></g>
       <use href="#ship" transform="translate(1040 467) rotate(7)"/>
       <g fill="none" stroke-linecap="round"><path d={trail} stroke="#bb894f" stroke-width="28"/><path d={trail} stroke="#fff0ad" stroke-width="23"/><path d={trail} stroke="#914837" stroke-width="5" stroke-dasharray="7 12"/></g>
+      <g fill="none" stroke-linecap="round"><path d={judgmentTrail} stroke="#4b365f" stroke-width="15"/><path d={judgmentTrail} stroke="#eee0ff" stroke-width="9" stroke-dasharray="1 17"/></g>
+      <g transform={`translate(${judgmentStop.x} ${judgmentStop.y - 9})`} stroke="#4b365f" stroke-width="5" stroke-linejoin="round">
+        <path d="M-57 0h114l-11 14h-92z" fill="#ba96d9"/>
+        <path d="M-47 0v-48h19V0m56 0v-48h19V0M-51-47l10-20 16 4 2 15m46 0 8-19 19 7 2 13M-28-40Q0-83 28-40" fill="#f0dbfc"/>
+      </g>
       <g transform="translate(618 284) rotate(5)" stroke="#5a402f" stroke-width="3">{Array.from({length:8},(_,i)=><rect x={i*10-40} y="-17" width="10" height="34" rx="2" fill="#e4ae68"/>)}<path d="M-44-14h88m-88 28h88"/></g>
       <g transform="translate(913 170)" stroke="#543835" stroke-linejoin="round" stroke-width="4"><path d="M-34 0L-6-49L29-48L55 1L17 8Z" fill="#ff9848"/><path d="M-34 0L-6-49L17 8Z" fill="#ffcf69"/><path d="M-19 2L-7-27L1 4Z" fill="#432d2b"/><path d="M-6-49V-89L29-79L-6-68" fill="#f25d3a"/></g>
     </svg>
@@ -64,9 +70,15 @@ const groves = [[119,330],[207,275],[250,291],[270,422],[316,434],[375,381],[402
           <b>A{level.number}</b><span>{name}</span>
         </a>
       </li>)}
+      <li class="judgment-pin" style={`left:${judgmentStop.x/12}%;top:${judgmentStop.y/5.7}%`}>
+        <a data-zone={stops.length} data-pattern-route="juicio" href={present(judgmentStop.href)} aria-label={`Patrón 02 · ${judgmentStop.title} · ${judgmentStop.name}`}>
+          <b>02</b><span>{judgmentStop.name}</span>
+        </a>
+      </li>
     </ol>
   </div>
-  <div class="log" aria-label="Itinerario de la manada">
+  <div class="log" aria-label="Itinerario de la isla">
+    <a class="judgment-index" href={`#${judgmentStop.id}`}>Patrón 02 · {judgmentStop.title}</a>
     {stops.map(({ name, question, level }, i)=><article id={`zona-${level.number}`} tabindex="-1">
       <small>Parada {level.number} de {stops.length} · {name}</small>
       <h2>{question}</h2>
@@ -77,7 +89,14 @@ const groves = [[119,330],[207,275],[250,291],[270,422],[316,434],[375,381],[402
         <b aria-hidden="true">⛺</b><span>Campamento · Práctica final<em>Juego de roles y quiz de la manada.</em></span><i aria-hidden="true">→</i>
       </a>}
     </article>)}
-    <div class="zone-nav"><a data-prev href="#zona-4" aria-label="Parada anterior">←</a><span>Explorar paradas</span><a data-next href="#zona-2" aria-label="Parada siguiente">→</a></div>
+    <article id={judgmentStop.id} tabindex="-1">
+      <small>Patrón 02 · {judgmentStop.name}</small>
+      <h2>¿Qué evidencia alcanza para corregir?</h2>
+      <a data-pattern-route="juicio" href={present(judgmentStop.href)}>
+        <b aria-hidden="true">02</b><span>{judgmentStop.title}<em>Dos jueces por separado. Practicá con la reserva de la expedición.</em></span><i aria-hidden="true">→</i>
+      </a>
+    </article>
+    <div class="zone-nav"><a data-prev href={`#${judgmentStop.id}`} aria-label="Parada anterior">←</a><span>Explorar paradas</span><a data-next href="#zona-2" aria-label="Parada siguiente">→</a></div>
   </div>
   </div>
   <div class="foot"><span>Las paradas se abren en modo presentación.</span><a href={`${base}parte-3/preguntas/`}>Revisar la bitácora de Engram</a></div>
@@ -221,6 +240,10 @@ const groves = [[119,330],[207,275],[250,291],[270,422],[316,434],[375,381],[402
   li b{display:grid;place-content:center;width:100%;height:100%;border-radius:50%;background:#97412b;border:3px solid #ffedbe;color:#fff;box-shadow:0 0 0 3px #462f25,0 7px 0 1px #462f25;font:900 clamp(1.1rem,1.8vw,1.5rem) var(--round,ui-rounded,system-ui)}
   li a[aria-current=location] b{background:#ffbc49;color:#372716}li a[aria-current=location] span{background:#ffe196}
   li span{display:block;position:absolute;top:calc(100% + 12px);left:50%;translate:-50%;width:max-content;max-width:clamp(125px,13vw,200px);padding:.45rem .7rem;background:#fff3cd;color:#422e26;border:2px solid #54392c;border-radius:10px;box-shadow:2px 3px #54392c;line-height:1.12;font-size:clamp(.76rem,1.1vw,1rem);text-align:center;text-wrap:balance}
+  .judgment-pin b{border-radius:16px;background:#583581;border-color:#e9dafa;box-shadow:0 0 0 3px #40264f,0 7px 0 1px #40264f}
+  .judgment-pin span{background:#f0e3ff;border-color:#4b365f;color:#40264f;box-shadow:2px 3px #4b365f}
+  .judgment-index{display:inline-flex;align-items:center;min-height:44px;margin-bottom:.5rem;padding:.4rem .65rem;border:1px solid #9e7bbd;border-radius:.7rem;background:#f0e3ff;color:#43256a;font-size:.86rem}
+  .judgment-index:hover{background:#e4cdfc}.judgment-index:focus-visible{outline:3px solid #5c358f;outline-offset:3px}
   li a:hover span{background:#ffdc80}.foot{font-size:.91rem;color:#49605a}.foot a{text-decoration:underline;padding:.6rem 0}
   .board{display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,28vw,420px);align-items:center;gap:1.2rem;margin:1rem 0}
   .scene{margin:0}.log{background:repeating-linear-gradient(#fff9e6 0 29px,#ede7ce 29px 30px);border:2px solid #64452e;border-radius:12px 26px 26px 12px;padding:1.1rem 1.2rem .8rem;box-shadow:0 4px #dfcda3,0 6px #664328,inset 6px 0 #ebb97b}

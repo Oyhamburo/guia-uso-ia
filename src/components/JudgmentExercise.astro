@@ -1,0 +1,160 @@
+---
+import DinoAvatar from './DinoAvatar.astro';
+
+const reports = [
+  { id: 'a', dino: 'bruna', name: 'Bruna', severity: 'CRITICAL', title: 'Reserva sin cupo',
+    finding: 'Con 3 lugares libres pedí 4. La versión v1 confirmó la reserva y dejó el contador en −1. La condición solo pregunta si queda algún lugar.' },
+  { id: 'b', dino: 'anky', name: 'Anky', severity: 'WARNING', title: 'Confirmación poco clara',
+    finding: 'Al reservar 3 con 3 libres, v1 confirmó y dejó 0 lugares: ese caso funciona. La confirmación solo dice «Listo»; no indica cuántos lugares reservó.' }
+] as const;
+---
+
+<div class="exercise" data-judgment-exercise>
+  <p>Los dos dinos revisaron la misma versión por separado. Abrí sus informes en el orden que quieras y elegí qué corregirías en esta ronda.</p>
+  <div class="reports">
+    {reports.map(report => (
+      <details data-judgment-report={report.id}>
+        <summary>
+          <span class="portrait"><DinoAvatar name={report.dino} size="sm" /></span>
+          Informe de {report.name}
+        </summary>
+        <p><strong>{report.severity} · {report.title}</strong><br />{report.finding}</p>
+      </details>
+    ))}
+  </div>
+
+  <noscript><p>Podés leer ambos informes. Para tomar una decisión y correr las pruebas simuladas, activá JavaScript.</p></noscript>
+  <form data-judgment-form hidden>
+    <p class="hint" data-judgment-hint aria-live="polite">Abrí los dos informes para habilitar la decisión.</p>
+    <fieldset data-judgment-choice disabled>
+      <legend>¿Qué autorizarías a corregir?</legend>
+      <label><input type="checkbox" name="hallazgo" value="cupo" /> El control de cupo</label>
+      <label><input type="checkbox" name="hallazgo" value="mensaje" /> El texto de confirmación</label>
+      <button type="submit" data-judgment-decide>Comprobar mi decisión</button>
+    </fieldset>
+  </form>
+  <p class="feedback" data-judgment-feedback hidden tabindex="-1"></p>
+  <button type="button" data-judgment-run hidden>Probar la corrección</button>
+
+  <div class="result" data-judgment-result hidden tabindex="-1">
+    <h3>Verificación final</h3>
+    <p><code>pedidos &lt;= libres</code> · Cada prueba arranca con 3 lugares. Si no entra el grupo completo, no se reserva nada.</p>
+    <ul>
+      <li data-judgment-case="3"></li>
+      <li data-judgment-case="4"></li>
+    </ul>
+    <strong data-judgment-verdict></strong>
+    <p>Es el veredicto de esta simulación. No autoriza publicar: una persona decide qué hacer con la evidencia.</p>
+    <button type="button" data-judgment-replay>Jugar otra vez</button>
+  </div>
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-judgment-exercise]')) {
+    const reports = [...root.querySelectorAll<HTMLDetailsElement>('[data-judgment-report]')];
+    const form = root.querySelector<HTMLFormElement>('[data-judgment-form]')!;
+    const choices = root.querySelector<HTMLFieldSetElement>('[data-judgment-choice]')!;
+    const hint = root.querySelector<HTMLElement>('[data-judgment-hint]')!;
+    const feedback = root.querySelector<HTMLElement>('[data-judgment-feedback]')!;
+    const run = root.querySelector<HTMLButtonElement>('[data-judgment-run]')!;
+    const result = root.querySelector<HTMLElement>('[data-judgment-result]')!;
+    const verdict = root.querySelector<HTMLElement>('[data-judgment-verdict]')!;
+    const read = new Set<HTMLDetailsElement>();
+
+    form.hidden = false;
+
+    function refresh() {
+      const ready = read.size === reports.length;
+      choices.disabled = !ready;
+      hint.textContent = ready ? 'Ya podés tomar una decisión.' : 'Abrí los dos informes para habilitar la decisión.';
+    }
+
+    for (const report of reports) {
+      report.addEventListener('toggle', () => {
+        if (!report.open || form.hidden || read.has(report)) return;
+        read.add(report);
+        refresh();
+      });
+    }
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (choices.disabled) return;
+      const selected = new FormData(form).getAll('hallazgo');
+      const cupo = selected.includes('cupo');
+      const mensaje = selected.includes('mensaje');
+      const correct = cupo && !mensaje;
+      feedback.textContent = correct
+        ? 'Bien: alcanza el CRITICAL de Bruna. Cuatro sobre tres da −1 y rompe la regla de todo o nada. El WARNING de Anky queda anotado: no cambia el cupo.'
+        : mensaje
+          ? 'El WARNING sobre «Listo» no autoriza una corrección en esta ronda. La prueba de Bruna sí muestra un daño: se confirmaron 4 con 3 lugares.'
+          : 'Dejar todo igual conserva el −1. No hace falta que Anky repita lo que encontró Bruna: ese CRITICAL tiene una prueba concreta.';
+      feedback.hidden = false;
+      if (correct) {
+        form.hidden = true;
+        run.hidden = false;
+      }
+      feedback.focus();
+    });
+
+    run.addEventListener('click', () => {
+      const libres = 3;
+      const reserve = (pedidos: number) => {
+        const confirmed = pedidos <= libres;
+        return { confirmed, remaining: confirmed ? libres - pedidos : libres };
+      };
+      const cases = [
+        { pedidos: 3, confirmed: true, remaining: 0 },
+        { pedidos: 4, confirmed: false, remaining: 3 }
+      ];
+      const checks = cases.map(expected => {
+        const { pedidos } = expected;
+        const outcome = reserve(pedidos);
+        const row = root.querySelector<HTMLElement>(`[data-judgment-case="${pedidos}"]`)!;
+        row.textContent = `${pedidos} pedidos · ${outcome.confirmed ? 'Confirmada' : 'Rechazada'} · ${outcome.remaining} lugares libres`;
+        return outcome.confirmed === expected.confirmed && outcome.remaining === expected.remaining;
+      });
+      verdict.textContent = checks.every(Boolean) ? 'JUDGMENT: APPROVED' : 'JUDGMENT: ESCALATED';
+      run.hidden = true;
+      result.hidden = false;
+      result.focus();
+    });
+
+    root.querySelector('[data-judgment-replay]')!.addEventListener('click', () => {
+      for (const report of reports) report.open = false;
+      read.clear();
+      form.reset();
+      form.hidden = false;
+      feedback.hidden = true;
+      run.hidden = true;
+      result.hidden = true;
+      refresh();
+      reports[0].querySelector('summary')?.focus();
+    });
+  }
+</script>
+
+<style>
+  .exercise { padding: clamp(.9rem, 3vw, 1.45rem); border: 1px solid #c9b9da; border-radius: 1.25rem; background: #f5f1ff; }
+  .exercise [hidden] { display: none !important; }
+  .exercise > p:first-child { margin-top: 0; }
+  .reports { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; align-items: start; }
+  details, fieldset, .result { border: 1px solid #c9b9da; border-radius: .85rem; background: #fffdf7; }
+  summary { min-height: 44px; padding: .4rem .7rem; font-weight: 850; cursor: pointer; }
+  .portrait { display: inline-block; width: 3rem; vertical-align: middle; }
+  details p { margin: 0; padding: .6rem .8rem .8rem; border-top: 1px dashed #c9b9da; }
+  .hint { margin: .75rem 0 .25rem; color: #4d4060; font-size: .9rem; }
+  fieldset { min-inline-size: 0; margin: 0; padding: .45rem .8rem .8rem; }
+  legend { padding: 0 .3rem; font-weight: 850; }
+  label { display: flex; align-items: center; gap: .55rem; min-height: 44px; cursor: pointer; }
+  input { inline-size: 1.2rem; block-size: 1.2rem; accent-color: #5c358f; }
+  button { min-height: 44px; padding: .5rem .8rem; border: 0; border-radius: .7rem; background: #4c2d75; color: #fff; font: inherit; font-weight: 850; cursor: pointer; }
+  button:not(:disabled):hover { background: #362055; }
+  button:disabled { background: #e5dbee; color: #4d405b; cursor: not-allowed; }
+  :is(summary, button, input):focus-visible, :is(.feedback, .result):focus { outline: 3px solid #68429a; outline-offset: 2px; }
+  .feedback { margin: .85rem 0; padding: .7rem .85rem; border-left: 4px solid #6941a5; background: #fffdf7; }
+  .result { margin-top: .75rem; padding: .7rem .9rem; }
+  .result p { margin: .4rem 0 .7rem; }
+  .result ul { padding-inline-start: 1.25rem; }
+  @media (max-width: 560px) { .reports { grid-template-columns: 1fr; } }
+</style>
